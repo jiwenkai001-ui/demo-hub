@@ -12,7 +12,8 @@ async function loadRelease(){
  const response=await fetch('downloads/release.json',{cache:'no-cache'});
  if(!response.ok)throw Error('下载信息暂时不可用，请稍后重试。');
  const data=await response.json();
- if(data.version!=='1.0.6'||!Array.isArray(data.parts)||!data.parts.length||!Number.isSafeInteger(data.bytes)||data.bytes<=0)throw Error('下载信息有误，请联系维护人员。');
+ const displayedVersion=document.querySelector('#release-version').textContent.trim();
+ if(`v${data.version}`!==displayedVersion||!Array.isArray(data.parts)||!data.parts.length||!Number.isSafeInteger(data.bytes)||data.bytes<=0)throw Error('下载信息有误，请联系维护人员。');
  for(const part of data.parts)if(!/^client\.part\d+\.json$/.test(part.file)||!['downloads/'+part.file,'../xiaoqi-client-downloads/downloads/'+part.file,'../xiaoqi-client-downloads-2/downloads/'+part.file].includes(part.path)||!Number.isSafeInteger(part.bytes)||part.bytes<=0||!Number.isSafeInteger(part.downloadBytes)||part.downloadBytes<=0||!/^[a-f0-9]{64}$/.test(part.sha256))throw Error('下载文件信息有误，请联系维护人员。');
  if(data.parts.reduce((total,part)=>total+part.bytes,0)!==data.bytes)throw Error('下载文件大小信息不一致。');
  release=data;
