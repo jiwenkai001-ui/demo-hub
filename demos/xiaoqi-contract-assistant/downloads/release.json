@@ -1,79 +1,79 @@
 {
-  "version": "1.0.11",
-  "filename": "合同小助手_在线安装包_v1.0.11.zip",
+  "version": "1.0.12",
+  "filename": "合同小助手_在线安装包_v1.0.12.zip",
   "type": "online-installer",
-  "bytes": 5113685,
-  "sha256": "613bc1063f9482da3dd38ec9651eb45ef368632afceb10585e07c9d53b24f931",
+  "bytes": 5115118,
+  "sha256": "36c9ed98a3c2b047f9fe5990edc0b90fd073dc76087fdf8ce6859d353a8bc516",
   "parts": [
     {
       "file": "client.part1.json",
       "path": "downloads/client.part1.json",
       "bytes": 524288,
       "downloadBytes": 699065,
-      "sha256": "3ba66ec9c0257578737780f2292d54f5014810bfb8f2c4bc0798e0556af08c60"
+      "sha256": "caee2057add17255b7763d2150a157330008563df7a4bc80fe90a398934b53df"
     },
     {
       "file": "client.part2.json",
       "path": "downloads/client.part2.json",
       "bytes": 524288,
       "downloadBytes": 699065,
-      "sha256": "67361e63d1d84e17a2d4dadba21021f0438ab0dff32d7bee42b398bfcf83d47a"
+      "sha256": "3db5ff1750a6643450f51ed9c7e3aa178fa5e896f1e038def32684ad9bd71dc4"
     },
     {
       "file": "client.part3.json",
       "path": "downloads/client.part3.json",
       "bytes": 524288,
       "downloadBytes": 699065,
-      "sha256": "9902d2fc86156272ebf18e0cfc97ab56abe866f08c42ac44fef7d891e0839783"
+      "sha256": "67b6805eb30a8e0c7eaa0d95121fe5ffc16926dc7fa44c888b9d020fe044254f"
     },
     {
       "file": "client.part4.json",
       "path": "downloads/client.part4.json",
       "bytes": 524288,
       "downloadBytes": 699065,
-      "sha256": "5050d5168b37c5dbeac4100d9599f536aeee5632cc2fee07e077238210edbb56"
+      "sha256": "9fb7d941c0d34805e32389eedc21f5c43a6b5d7cae838bd0f2ac92721aa77fc1"
     },
     {
       "file": "client.part5.json",
       "path": "downloads/client.part5.json",
       "bytes": 524288,
       "downloadBytes": 699065,
-      "sha256": "1c9e6c418062dd89391d5aab3de03a974ea58c56532db1cdb0857574f2a1c97f"
+      "sha256": "0ef23ae1615b833990e6c5f196008ff738d1a162b048fa9c43add6a6096b9f6b"
     },
     {
       "file": "client.part6.json",
       "path": "downloads/client.part6.json",
       "bytes": 524288,
       "downloadBytes": 699065,
-      "sha256": "3ee626aad1014034a2346605beabfe7085449f46e55da9d2e00bae611e59afa1"
+      "sha256": "6adf436419a76531c426009e7ffd96e3bee21856a71e32d078050b6bc29d7f48"
     },
     {
       "file": "client.part7.json",
       "path": "downloads/client.part7.json",
       "bytes": 524288,
       "downloadBytes": 699065,
-      "sha256": "19698acff4501fcd6928230f6f970107f1cc56dcac0e75de8e50263ede1ce40d"
+      "sha256": "eb74993694c11de8e1c7cbeee7b254daae02d4ff15cc7ee02f1d236a152738b9"
     },
     {
       "file": "client.part8.json",
       "path": "downloads/client.part8.json",
       "bytes": 524288,
       "downloadBytes": 699065,
-      "sha256": "b195956a87f3b25e7bcb7279a023fe1bfbcb036f2e7a63ebfb08569bc2ce7dcf"
+      "sha256": "f7759022fbb3c67b88d52e02e21a9b639c62e99b179be85999cbb6e7d5be3ceb"
     },
     {
       "file": "client.part9.json",
       "path": "downloads/client.part9.json",
       "bytes": 524288,
       "downloadBytes": 699065,
-      "sha256": "77736ff99c1b694ad7e4d6718a6698fba8d219118a0b658a02fd9a6c69b24250"
+      "sha256": "3ae6ecc680af096ac823ddd5a1c346546252647582cce7d01f5c7d8c4bbe3e7c"
     },
     {
       "file": "client.part10.json",
       "path": "downloads/client.part10.json",
-      "bytes": 395093,
-      "downloadBytes": 526805,
-      "sha256": "4938651544a670464981c92b93f5822c519e35b4ab745bfc5e865f4d0a1d5422"
+      "bytes": 396526,
+      "downloadBytes": 528717,
+      "sha256": "c655faa94ad1cdc6109db246c129b8218c93f6b7615d244c6878742644a03c2a"
     }
   ]
 }
