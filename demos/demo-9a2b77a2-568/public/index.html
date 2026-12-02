@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#204c3e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="合同小助手"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>小栖 · 随身合同助手</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/style.css"><script src="/lead-controls.js" defer></script><script src="/app.js" defer></script></head>
+<body>
+ <header class="topbar"><a class="brand" href="/"><img src="/pet-cat.png" alt="小栖白猫"><span>小栖<small>随身合同助手</small></span></a><span class="mobile-mark">在手边，也在心上。</span></header>
+ <main>
+  <section id="login-page" hidden><div class="login-hero"><span class="eyebrow">YOUR QUIET COMPANION</span><h1>合同的大小事，<br>随时看一眼。</h1><p>正铺、多经与广告位的到期时间、费用、保证金和合同原件，放在一起。</p><img src="/pet-cat.png" alt="" class="login-cat"></div><form id="login-form" class="panel login-form"><h2>连接运营平台</h2><p>使用您自己的运营平台账号</p><label>账号<input id="username" name="username" autocomplete="username" required maxlength="128" placeholder="请输入运营平台账号"></label><label>密码<input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="请输入密码"></label><label class="consent"><input type="checkbox" required><span>我同意使用此账号连接运营平台。密码仅用于本次登录，不保存；台账及提醒设置按账号分别保存。</span></label><button class="button primary full" id="login-button" type="submit">登录并查看合同 →</button><p id="login-error" class="error" role="alert"></p></form><p class="login-note">兼容安卓与 iPhone。可通过浏览器菜单添加到主屏幕。</p></section>
+  <section id="workspace" hidden>
+   <div class="account-line"><span id="account-name"></span><button id="logout" class="text-button">退出账号</button></div>
+   <section id="contracts-page">
+    <div class="watch-card"><div><span class="eyebrow">TODAY’S WATCHLIST</span><h1><strong id="due-count">0</strong> 份合同<span>需要留意</span></h1><p id="watch-description">小栖替您留意每一次到期。</p></div><img src="/pet-cat.png" alt=""></div>
+    <div class="sync-line"><span id="sync-status" role="status"></span><button id="sync" class="text-button">更新台账 ↻</button></div>
+    <div class="panel lead-panel"><span>提前多久提醒</span><div class="lead-controls"><label>正铺<select id="lease-lead" data-setting="leaseLead"><option value="15d">半个月</option><option value="1m">一个月</option><option value="2m">两个月</option><option value="3m">三个月</option><option value="4m">四个月</option><option value="5m">五个月</option><option value="custom">自定义天数…</option></select></label><label>多经 / 广告位<select id="advertising-lead" data-setting="advertisingLead"><option value="15d">半个月</option><option value="1m">一个月</option><option value="2m">两个月</option><option value="3m">三个月</option><option value="4m">四个月</option><option value="5m">五个月</option><option value="custom">自定义天数…</option></select></label></div></div>
+    <div class="panel reminder-scope"><label for="reminder-scope">提醒范围 <select id="reminder-scope"><option value="all">全部</option><option value="lease">仅正铺</option><option value="advertising">仅多经广告位</option></select></label></div>
+    <div class="list-heading"><h2 id="list-title">到期提醒</h2><select id="status-filter" aria-label="合同状态"><option value="due">待提醒</option><option value="all">全部合同</option><option value="renewed">已续签</option><option value="withdrawn">已撤场</option><option value="handled">已处理</option><option value="check">待核对</option></select></div>
+    <input id="search" type="search" placeholder="搜索站点、铺号、合同号或撤场备注" aria-label="搜索合同">
+    <div class="type-chips" id="types" aria-label="合同类型"><button data-type="all" class="selected">全部</button><button data-type="lease">正铺</button><button data-type="multi">多经点位</button><button data-type="ad">广告位</button></div>
+    <p id="list-count" class="list-count"></p><div id="contract-list" class="contract-list"></div><div id="empty" class="empty" hidden><img src="/pet-cat.png" alt=""><h3>这里暂时没有合同</h3><p>可以调整提醒时间、筛选条件，或更新台账。</p></div>
+   </section>
+   <section id="settings-page" hidden><div class="page-intro"><span class="eyebrow">AT YOUR OWN PACE</span><h1>及时提醒，<br>也保持安静。</h1></div><div class="panel settings-group"><h2>手机消息提醒</h2><p>开启后，新进入提醒期的合同每天主动提醒一次。已续签和已撤场的合同自动排除。</p><button id="enable-notifications" class="button primary">开启手机通知</button><p id="notification-status" role="status"></p><details><summary>安卓与苹果的使用方式</summary><p>安卓：用 Chrome、Edge 等支持的浏览器打开，允许通知，可添加到主屏幕。iPhone：用 Safari 打开，点分享 → 添加到主屏幕，再从主屏幕打开小栖并开启通知。需要 iOS 16.4 或以上。</p><p>通知需要手机网络、系统权限和后台服务正常运行。系统省电策略或推送网络不可用时，消息可能延迟；打开小栖即可查看最新提醒。</p></details></div><div class="panel settings-group"><h2>提醒规则</h2><p>半个月按 15 天计算；一个月到五个月按自然月计算，自定义按天数计算。正铺与多经／广告位可以分别设置。</p><p>同铺号已续签、已经撤场以及正铺撤场联动的广告位，按桌面版相同规则排除。</p><p>在合同明细顶部可标记已撤场并填写备注。同一账号在手机和电脑上共用撤场标记和备注。</p></div><div class="panel settings-group"><h2>合同与台账</h2><p>月费及保证金读取合同传签中的拟承租条件；未明确为月费的按期总额不会自行换算。合同原件来自运营平台已上传的合同附件。</p><a class="button quiet" href="/api/export">导出合同提醒明细 ↓</a></div><div class="panel settings-group"><h2>添加到主屏幕</h2><p>安装后可像普通应用一样打开。若浏览器没有安装按钮，可使用浏览器菜单中的“添加到主屏幕”。</p><button class="button quiet" id="install" hidden>添加到主屏幕</button></div><p class="version">小栖 · 手机网页版 1.0.5</p></section>
+  </section>
+ </main>
+ <nav class="bottom-nav" id="bottom-nav" hidden><button data-page="due" class="active"><span>◷</span>到期提醒</button><button data-page="all"><span>▤</span>全部合同</button><button data-page="settings"><span>⚙</span>设置</button></nav>
+ <dialog id="detail"><header class="dialog-header"><button id="close-detail" class="text-button">← 返回</button><span>合同明细</span></header><div id="detail-content"></div></dialog>
+ <dialog id="withdraw-dialog" aria-labelledby="withdraw-title">
+  <form id="withdraw-form">
+   <h2 id="withdraw-title">标记已撤场</h2>
+   <p id="withdraw-contract" class="withdraw-contract"></p>
+   <label for="withdraw-type">撤场类型</label>
+   <select id="withdraw-type" required>
+    <option value="" disabled>请选择撤场类型</option>
+    <option value="expiry">到期撤场</option>
+    <option value="early">提前撤场</option>
+   </select>
+   <label for="withdraw-note">撤场备注 <small>选填，最多 500 字</small></label>
+   <textarea id="withdraw-note" rows="4" maxlength="500" placeholder="例如：临促活动已结束，现场已撤离。"></textarea>
+   <p class="withdraw-hint">两种类型保存后都会立即停止提醒。同一账号在手机和电脑上共用这条记录。</p>
+   <p id="withdraw-error" class="error" role="alert" hidden></p>
+   <div class="withdraw-buttons">
+    <button type="button" class="button quiet" id="withdraw-cancel">取消</button>
+    <button type="submit" class="button primary" id="withdraw-save">保存并不再提醒</button>
+   </div>
+  </form>
+ </dialog>
+ <dialog id="file-dialog"><header class="dialog-header"><button id="close-file" class="text-button">← 返回</button><a id="open-file-tab" class="text-button" target="_blank" rel="noopener">在新窗口打开 ↗</a></header><p class="file-hint">较大的合同文件需要一些加载时间，也可选择在新窗口打开。</p><iframe id="file-frame" title="合同附件预览"></iframe></dialog>
+ <dialog id="custom-lead-dialog" aria-labelledby="custom-lead-title">
+  <form>
+   <h2 id="custom-lead-title">自定义提醒时间</h2>
+   <p id="custom-lead-caption" class="withdraw-contract"></p>
+   <label for="custom-lead-days">提前天数</label>
+   <input id="custom-lead-days" type="number" inputmode="numeric" min="0" max="3650" step="1" required placeholder="例如 45" aria-describedby="custom-lead-hint">
+   <p id="custom-lead-hint">输入 0 到 3650 的整数。填 0 表示到期当天。</p>
+   <p id="custom-lead-error" class="error" role="alert"></p>
+   <div class="withdraw-buttons"><button type="button" class="button quiet" id="custom-lead-cancel">取消</button><button type="submit" class="button primary" id="custom-lead-save">保存</button></div>
+  </form>
+ </dialog>
+ <div id="toast" role="status" hidden></div>
+</body></html>
