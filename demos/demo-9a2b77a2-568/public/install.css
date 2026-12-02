@@ -1,9 +1,0 @@
-.install-page { max-width: 510px; padding-top: 36px; }
-.install-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 28px; }
-.install-head h1 { font-size: 32px; letter-spacing: -0.8px; line-height: 1.25; }
-.install-head p { margin-top: 10px; color: #586a54; }
-.install-head img { flex-shrink: 0; object-fit: contain; }
-.install-option { padding: 20px; margin-bottom: 14px; }
-.install-option p { margin: 8px 0 14px; color: #586a54; }
-.install-note { margin: 20px 3px; color: #586a54; font-size: 12px; }
-@media(max-width:360px) { .install-head h1 { font-size: 28px; } .install-head img { width: 62px; } }
