@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 获客工作台 · 交互 DEMO</title>
+<style>
+  :root {
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --line: #e8eaf0;
+    --text: #1d2129;
+    --muted: #86909c;
+    --brand: #2f6bff;
+    --brand-soft: #edf3ff;
+    --hot: #f53f3f;
+    --hot-soft: #fff0f0;
+    --green: #00b42a;
+    --green-soft: #e8ffea;
+    --orange: #ff7d00;
+    --orange-soft: #fff7e8;
+    --shadow: 0 8px 30px rgba(29, 33, 41, 0.07);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 28px; background: var(--card); border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #2f6bff, #7c4dff);
+    display: grid; place-items: center; color: #fff;
+  }
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 700; }
+  .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+  .badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; background: var(--brand-soft); color: var(--brand); }
+  .badge.warn { background: var(--orange-soft); color: var(--orange); }
+  .badge.live { background: var(--green-soft); color: var(--green); }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 20px 28px 40px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(360px, 0.9fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .card-head h2 { margin: 0; font-size: 14px; font-weight: 700; }
+  .card-head .sub { font-size: 12px; color: var(--muted); }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    border: 1px solid var(--line); background: #fff; color: var(--text);
+    border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer;
+    font-family: inherit; transition: .15s;
+  }
+  button:hover { border-color: var(--brand); color: var(--brand); }
+  button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  button.primary:hover { opacity: .9; color: #fff; }
+  .ticker {
+    padding: 10px 18px; background: #fffaf5; border-bottom: 1px solid var(--line);
+    font-size: 12px; color: #a25700; display: flex; gap: 10px; align-items: center;
+  }
+  .ticker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); flex: none; }
+  .chat {
+    height: 430px; overflow-y: auto; padding: 18px; background: #fafbfc;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .msg { display: flex; gap: 10px; max-width: 88%; }
+  .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 12px; color: #fff; font-weight: 700; }
+  .avatar.user { background: #86909c; }
+  .avatar.ai { background: linear-gradient(135deg, #2f6bff, #7c4dff); }
+  .bubble { padding: 9px 13px; border-radius: 12px; background: #fff; border: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; }
+  .msg.user .bubble { background: var(--brand); border-color: var(--brand); color: #fff; border-bottom-right-radius: 3px; }
+  .msg.ai .bubble { border-bottom-left-radius: 3px; }
+  .meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .typing { display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); }
+  .typing .avatar { width: 28px; height: 28px; }
+  .dots span { display: inline-block; width: 5px; height: 5px; margin: 0 2px; border-radius: 50%; background: var(--brand); animation: blink 1s infinite; }
+  .dots span:nth-child(2) { animation-delay: .2s; }
+  .dots span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
+  .composer { border-top: 1px solid var(--line); padding: 12px 16px; background: #fff; }
+  .quick { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .quick button { background: #f7f8fa; }
+  .inputrow { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 13px; font-family: inherit; outline: none; }
+  input[type=text]:focus { border-color: var(--brand); }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 14px; }
+  .kpi { background: #fafbfc; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .kpi .label { font-size: 12px; color: var(--muted); }
+  .kpi .value { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .kpi .value small { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .leadlist { padding: 4px 14px 14px; max-height: 330px; overflow-y: auto; }
+  .lead { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 10px; cursor: pointer; transition: .15s; }
+  .lead:hover, .lead.active { border-color: var(--brand); background: var(--brand-soft); }
+  .lead .top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; }
+  .lead .time { color: var(--muted); font-size: 11px; font-weight: 400; }
+  .lead .info { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .tag { font-size: 11px; padding: 1px 7px; border-radius: 4px; background: #f2f3f5; color: #4e5969; }
+  .tag.hot { background: var(--hot-soft); color: var(--hot); }
+  .tag.ok { background: var(--green-soft); color: var(--green); }
+  .empty { color: var(--muted); font-size: 12px; text-align: center; padding: 26px 0; }
+  .detail { padding: 14px 18px; border-top: 1px solid var(--line); background: #fafbfc; }
+  .detail h3 { margin: 0 0 8px; font-size: 13px; }
+  .detail dl { margin: 0; display: grid; grid-template-columns: 68px 1fr; gap: 4px 10px; font-size: 12px; }
+  .detail dt { color: var(--muted); }
+  .steps { padding: 4px 18px 18px; }
+  .step { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .step:last-child { border-bottom: 0; }
+  .step .n { width: 22px; height: 22px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-size: 12px; font-weight: 700; display: grid; place-items: center; flex: none; }
+  .step b { font-size: 12px; }
+  .step p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .toast {
+    position: fixed; right: 24px; bottom: 24px; background: #1d2129; color: #fff;
+    padding: 10px 16px; border-radius: 8px; font-size: 13px; opacity: 0; transform: translateY(10px);
+    transition: .25s; pointer-events: none; z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: none; }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: 1fr; }
+    .wrap { padding: 14px; }
+    .topbar { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+    </div>
+    <div>
+      <h1>AI 获客工作台</h1>
+      <p>二手车私信自动接待 · 线索挖掘 · 智能分发</p>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge live">AI 在线 · 7×24h</span>
+    <span class="badge">平均响应 2.7s</span>
+    <span class="badge warn">交互 DEMO · 非官方产品</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="grid">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>抖音私信 · 直播场景模拟</h2>
+          <div class="sub">AI 自动识别意向、推荐车源、追问联系方式</div>
+        </div>
+        <div class="toolbar">
+          <button id="btnBarrage">模拟直播弹幕</button>
+          <button id="btnReset">重置会话</button>
+        </div>
+      </div>
+      <div class="ticker"><span class="dot"></span><span id="tickerText">直播间已开启，等待潜客进入……</span></div>
+      <div class="chat" id="chat"></div>
+      <div class="composer">
+        <div class="quick">
+          <button data-q="宝马X3有吗">问车型</button>
+          <button data-q="最低多少钱？能优惠吗">问价格</button>
+          <button data-q="我有辆24年红旗H5想置换，电话13812345678">我要卖车</button>
+          <button data-q="微信多少？我电话13912345678，微信 bailing_demo">主动留资</button>
+          <button data-q="哈哈哈哈随便聊聊">无效闲聊</button>
+        </div>
+        <div class="inputrow">
+          <input type="text" id="msgInput" placeholder="输入潜客消息，模拟真实私信场景，回车发送" autocomplete="off">
+          <button class="primary" id="btnSend">发送</button>
+        </div>
+      </div>
+    </section>
+
+    <div>
+      <section class="card">
+        <div class="card-head"><h2>实时数据看板</h2><span class="sub">演示口径</span></div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">平均私信响应</div><div class="value">2.7<small> 秒</small></div></div>
+          <div class="kpi"><div class="label">今日对话数</div><div class="value" id="kpiChat">128</div></div>
+          <div class="kpi"><div class="label">有效线索</div><div class="value" id="kpiLead">87</div></div>
+          <div class="kpi"><div class="label">私信留资率</div><div class="value" id="kpiRate">68.5<small>%</small></div></div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:18px">
+        <div class="card-head"><h2>线索池</h2><span class="sub" id="leadCount">0 条新线索</span></div>
+        <div class="leadlist" id="leadList"><div class="empty">暂无线索，试试上方「主动留资」或「我要卖车」</div></div>
+        <div class="detail">
+          <h3>线索详情与跟进建议</h3>
+          <dl id="leadDetail">
+            <dt>状态</dt><dd>点击上方任一线索查看详情</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:18px">
+        <div class="card-head"><h2>AI 获客三步法</h2><span class="sub">流量 → 对话 → 线索</span></div>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><div><b>提升私信对话人数</b><p>识别弹幕、评论、新粉与进私未开口用户，主动触达。</p></div></div>
+          <div class="step"><span class="n">2</span><div><b>提升私信开口率</b><p>结合用户行为与兴趣，千人千面发起针对性话题。</p></div></div>
+          <div class="step"><span class="n">3</span><div><b>提升私信转化率</b><p>边聊边打标，精准推荐车源并追问手机号、微信。</p></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="foot">演示原型：仿照官网公开对话案例与交互逻辑制作，数据为模拟数据，与任何真实产品无关。</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var chat = document.getElementById('chat');
+  var input = document.getElementById('msgInput');
+  var leadList = document.getElementById('leadList');
+  var leadDetail = document.getElementById('leadDetail');
+  var tickerText = document.getElementById('tickerText');
+  var toast = document.getElementById('toast');
+  var leads = [];
+  var chats = 128;
+  var selected = null;
+  var baseLead = 87;
+  var baseRate = 68.5;
+
+  function now() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function addMsg(role, text) {
+    var wrap = document.createElement('div');
+    wrap.className = 'msg ' + role;
+    var av = document.createElement('div');
+    av.className = 'avatar ' + role;
+    av.textContent = role === 'ai' ? 'AI' : '客';
+    var box = document.createElement('div');
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = (role === 'ai' ? 'AI 金牌销售' : '潜客') + ' · ' + now();
+    box.appendChild(bubble);
+    box.appendChild(meta);
+    wrap.appendChild(av);
+    wrap.appendChild(box);
+    chat.appendChild(wrap);
+    chat.scrollTop = chat.scrollHeight;
+  }
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+  }
+  function typing(show) {
+    var old = document.getElementById('typingRow');
+    if (old) old.remove();
+    if (!show) return;
+    var row = document.createElement('div');
+    row.className = 'typing';
+    row.id = 'typingRow';
+    row.innerHTML = '<div class="avatar ai">AI</div><div>AI 正在输入 <span class="dots"><span></span><span></span><span></span></span></div>';
+    chat.appendChild(row);
+    chat.scrollTop = chat.scrollHeight;
+  }
+  function updateKpi() {
+    document.getElementById('kpiChat').textContent = chats;
+    document.getElementById('kpiLead').textContent = baseLead + leads.length;
+    var rate = (baseRate * 128 + leads.length * 100) / (128 + leads.length);
+    document.getElementById('kpiRate').innerHTML = rate.toFixed(1) + '<small>%</small>';
+  }
+  function parseLead(text, source) {
+    var phone = (text.match(/1[3-9]\d{9}/) || [])[0] || '';
+    var wxMatch = text.match(/微[信]?\s*[:：]?\s*([A-Za-z0-9_-]{5,20})/i) || text.match(/\b([a-z][a-z0-9_-]{4,19})\b/i);
+    var wx = wxMatch ? wxMatch[1] : '';
+    if (!phone && !wx) return null;
+    var intent = '';
+    if (/卖车|置换|收车|收购|评估/.test(text)) intent = '收购线索';
+    else if (/买|看|X3|X5|A6|红旗|奔驰|宝马|奥迪|车型/.test(text)) intent = '购车线索';
+    else intent = '待确认线索';
+    var model = (text.match(/宝马X3|X5|A6|红旗H5|奔驰|奥迪A4L|奥迪/) || ['未指定'])[0];
+    var budget = (text.match(/\d+万/) || ['未提及'])[0];
+    var city = (text.match(/北京|上海|杭州|成都|南京|贵州|六盘水|河北|山东|四川|江苏|武汉|西安/) || ['未提及'])[0];
+    var tags = [intent];
+    if (model !== '未指定') tags.push('意向车型:' + model);
+    if (budget !== '未提及') tags.push('预算:' + budget);
+    if (city !== '未提及') tags.push('城市:' + city);
+    if (phone) tags.push('有手机号');
+    if (wx) tags.push('有微信');
+    return {
+      id: leads.length + 1, name: '潜客' + String(leads.length + 1).padStart(3, '0'),
+      phone: phone, wx: wx, intent: intent, model: model, budget: budget, city: city,
+      tags: tags, time: now(), source: source || '私信', suggestion: ''
+    };
+  }
+  function renderLeads() {
+    document.getElementById('leadCount').textContent = leads.length + ' 条新线索';
+    if (!leads.length) {
+      leadList.innerHTML = '<div class="empty">暂无线索，试试上方「主动留资」或「我要卖车」</div>';
+      return;
+    }
+    leadList.innerHTML = '';
+    leads.forEach(function (lead) {
+      var el = document.createElement('div');
+      el.className = 'lead' + (selected === lead.id ? ' active' : '');
+      var hot = lead.intent === '收购线索' ? ' hot' : ' ok';
+      el.innerHTML = '<div class="top"><span>' + lead.name + ' <span class="tag' + hot + '">' + lead.intent + '</span></span><span class="time">' + lead.time + '</span></div>' +
+        '<div class="info">联系方式：' + (lead.phone || lead.wx || '—') + ' · 来源：' + lead.source + '</div>' +
+        '<div class="tags">' + lead.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>';
+      el.onclick = function () { selected = lead.id; renderLeads(); renderDetail(lead); };
+      leadList.appendChild(el);
+    });
+  }
+  function renderDetail(lead) {
+    if (!lead) return;
+    leadDetail.innerHTML =
+      '<dt>来源</dt><dd>' + lead.source + ' · ' + lead.time + '</dd>' +
+      '<dt>联系方式</dt><dd>' + (lead.phone ? '手机 ' + lead.phone + ' ' : '') + (lead.wx ? '微信 ' + lead.wx : '') + '</dd>' +
+      '<dt>客户画像</dt><dd>' + lead.tags.join(' / ') + '</dd>' +
+      '<dt>跟进建议</dt><dd>' + lead.suggestion + '</dd>' +
+      '<dt>流转状态</dt><dd>已自动分发给销售 · 预计 2 分钟内跟进</dd>';
+  }
+  function capture(text, source) {
+    var lead = parseLead(text, source);
+    if (!lead) return false;
+    lead.suggestion = lead.intent === '收购线索'
+      ? '优先安排评估师回电，确认车况、里程与到店时间。'
+      : '优先推荐库存车源，发送车况图并邀约到店看车。';
+    leads.unshift(lead);
+    selected = lead.id;
+    updateKpi();
+    renderLeads();
+    renderDetail(lead);
+    showToast('新线索已捕获并分发给销售 · ' + lead.intent);
+    return true;
+  }
+  function replyFor(text) {
+    if (/闲聊|哈哈|随便聊|无聊|求职|招聘|广告|撩妹/.test(text)) {
+      return { text: '哈哈，欢迎互动～您最近有看车或收车的打算吗？有的话我给您介绍几台性价比高的车源。', invalid: true };
+    }
+    if (/卖车|置换|收车|收购|评估/.test(text)) {
+      if (/微信|电话|留个|手机号/.test(text)) {
+        return { text: '收到，评估师马上联系您。为了报价更准，方便说下里程、城市和颜色吗？' };
+      }
+      return { text: '可以的，我们支持置换和寄售。具体车辆到店评估，最高补贴3000元。方便提供一下里程、城市、颜色吗？这样评估更准。' };
+    }
+    if (/1[3-9]\d{9}|微信\s*[A-Za-z0-9_-]{5,20}/i.test(text)) {
+      return { text: '收到，您的信息我已经记录好了，马上安排销售联系您。稍后记得通过好友，我把车况图和底价发您～' };
+    }
+    if (/多少钱|价格|优惠|底价|报价|便宜/.test(text)) {
+      return { text: '店里这两天正好有「春季换新补贴」，全系车型最高补贴5万，现在入手很划算。我微信发您详细报价单，老板留个电话或微信？' };
+    }
+    var car = (text.match(/宝马X3|X5|A6|红旗H5|奔驰|奥迪/) || [])[0];
+    if (car) {
+      return { text: '没问题的，' + car + '我们有7台。21年到24年的都有，公里数小的也有。您对年限和公里数有要求吗？留个微信，我给您发几张车况图～' };
+    }
+    if (/在吗|你好|您好|看看|请问/.test(text)) {
+      return { text: '老板您好，我是门店 AI 销售顾问，全天在线。您是想买车、卖车还是想了解行情？我帮您挑。' };
+    }
+    return { text: '明白了，您是想了解车源和行情对吧？我们这边现车挺多的，您留个联系方式，我把在售车单和底价发您。' };
+  }
+  function send(text, source) {
+    text = (text || '').trim();
+    if (!text) return;
+    addMsg('user', text);
+    chats++;
+    updateKpi();
+    typing(true);
+    setTimeout(function () {
+      typing(false);
+      var r = replyFor(text);
+      var got = capture(text, source);
+      if (r.invalid) {
+        tickerText.textContent = '已识别为无效线索（闲聊/广告/同行），自动过滤，不进入线索池。';
+        showToast('无效线索已自动清洗');
+      }
+      addMsg('ai', r.text);
+      if (got) tickerText.textContent = '线索已打标并分发：' + leads[0].intent + ' · ' + leads[0].tags.join(' / ');
+    }, 900 + Math.random() * 600);
+  }
+  document.getElementById('btnSend').onclick = function () { send(input.value, '私信'); input.value = ''; };
+  input.onkeydown = function (e) { if (e.key === 'Enter') { send(input.value, '私信'); input.value = ''; } };
+  document.querySelectorAll('[data-q]').forEach(function (b) {
+    b.onclick = function () { send(b.getAttribute('data-q'), '私信'); };
+  });
+  document.getElementById('btnBarrage').onclick = function () {
+    var sample = [
+      { c: '主播，A6多少钱？', dm: '看您在直播间对A6感兴趣，留个联系方式，给您看看车子细节～' },
+      { c: '有没有20万以内的SUV？', dm: '您关注的20万内SUV刚到了两台，方便留个微信给您发车况吗？' },
+      { c: '我有一台21年宝马想卖', dm: '看到您在直播间提到想卖车，我们支持高价收车和寄售，留个电话安排评估师报价～' }
+    ];
+    var s = sample[Math.floor(Math.random() * sample.length)];
+    tickerText.textContent = '直播弹幕捕捉：' + s.c + ' → AI 判定为高潜客，发起主动触达。';
+    setTimeout(function () { addMsg('ai', s.dm); }, 500);
+  };
+  document.getElementById('btnReset').onclick = function () {
+    chat.innerHTML = '';
+    leads = []; chats = 128; selected = null;
+    updateKpi(); renderLeads();
+    leadDetail.innerHTML = '<dt>状态</dt><dd>点击上方任一线索查看详情</dd>';
+    tickerText.textContent = '直播间已开启，等待潜客进入……';
+    addMsg('ai', '老板您好，我是门店 AI 销售顾问，全天在线。您是想买车、卖车还是想了解行情？我帮您挑。');
+  };
+  addMsg('ai', '老板您好，我是门店 AI 销售顾问，全天在线。您是想买车、卖车还是想了解行情？我帮您挑。');
+  updateKpi();
+  renderLeads();
+})();
+</script>
+</body>
+</html>
