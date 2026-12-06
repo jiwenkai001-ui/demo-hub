@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>王建国 · 微店</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#e9edf2;color:#1d1d1f;font-size:13px;line-height:1.6}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wx-app{width:390px;height:800px;margin:20px auto;background:#f5f5f7;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(15,23,42,.2)}
+@media(max-width:500px){body{background:#f5f5f7}.wx-app{width:100%;height:100dvh;margin:0;border-radius:0;box-shadow:none}}
+.wx-status{height:30px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:11px;background:#fff;color:#111}
+.wx-island{width:80px;height:18px;background:#111;border-radius:0 0 10px 10px;margin-top:-9px}
+.wx-nav{height:44px;flex:none;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #f0f0f0;font-size:15px;font-weight:600;position:relative;flex:none}
+.wx-nav .back{font-size:26px;font-weight:400;color:#222;width:34px;line-height:1}
+.wx-nav .capsule{margin-left:auto;display:flex;align-items:center;gap:9px;border:1px solid #e5e5e5;border-radius:16px;padding:4px 10px;font-size:12px;color:#555}
+.wx-nav .capsule i{font-style:normal;font-size:14px}
+.wx-body{flex:1;overflow-y:auto;background:#f5f5f7;position:relative}
+.wx-body::-webkit-scrollbar{width:0}
+.wx-card{background:#fff;border-radius:12px;margin:10px 12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.wx-profile{background:linear-gradient(135deg,#ff7a3d,#f24914);padding:16px 15px 14px;color:#fff}
+.wx-p-top{display:flex;align-items:center;gap:10px}
+.wx-avatar{width:46px;height:46px;border-radius:50%;background:#fff;color:#f24914;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;flex:none;border:2px solid rgba(255,255,255,.5)}
+.wx-pname{font-size:16px;font-weight:600;line-height:1.3}
+.wx-medal{display:inline-block;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.45);font-size:10px;padding:1px 6px;border-radius:4px;margin-left:6px;font-weight:400}
+.wx-call{background:#fff;color:#f24914;border-radius:16px;padding:7px 12px;font-size:12px;font-weight:600;margin-left:auto;white-space:nowrap}
+.wx-bubble{background:rgba(255,255,255,.16);border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.6;margin:11px 0 13px}
+.wx-shoprow{display:flex;align-items:center;justify-content:space-between}
+.wx-shoprow b{font-size:14px;font-weight:600}
+.wx-shoprow span{font-size:10px;opacity:.85;display:block;margin-top:2px}
+.wx-enter{background:#fff;color:#f24914;border-radius:16px;padding:7px 18px;font-size:12px;font-weight:600}
+.wx-list-title{padding:12px 15px 6px;font-size:13px;font-weight:600;color:#222}
+.wx-car{display:flex;gap:10px;background:#fff;padding:11px 12px;border-bottom:1px solid #f2f2f2;align-items:flex-start}
+.wx-car img{width:106px;height:80px;object-fit:cover;border-radius:6px;flex:none;background:#eee}
+.wx-car-main{flex:1;min-width:0}
+.wx-car-name{font-size:12px;font-weight:600;line-height:1.45;color:#1d1d1f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wx-checked{display:inline-flex;align-items:center;gap:3px;background:#eef4ff;color:#2b6cb0;border-radius:4px;font-size:10px;padding:1px 5px;margin-top:5px}
+.wx-meta{font-size:10px;color:#9a9a9a;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx-price{color:#f24914;font-size:11px;margin-top:6px;white-space:nowrap}
+.wx-price b{font-size:17px;font-weight:700}
+.wx-guide{color:#aaa;font-size:10px;text-decoration:line-through;margin-left:6px}
+.wx-ask{border:1px solid #f24914;color:#f24914;background:#fff;border-radius:14px;padding:5px 9px;font-size:11px;white-space:nowrap;align-self:flex-end;margin-bottom:3px}
+.wx-detail-hero{width:100%;height:250px;object-fit:cover;display:block;background:#ddd}
+.wx-detail-body{background:#fff;border-radius:14px 14px 0 0;margin-top:-14px;position:relative;padding:14px 14px 20px}
+.wx-sale{color:#f24914;font-size:12px}
+.wx-sale b{font-size:23px;font-weight:700}
+.wx-newprice{color:#999;font-size:11px;margin-left:7px}
+.wx-save{background:#fff1eb;color:#f24914;border-radius:4px;padding:1px 6px;font-size:10px;margin-left:6px}
+.wx-title{font-size:16px;font-weight:700;line-height:1.45;margin:9px 0}
+.wx-promise{font-size:10px;color:#666;background:#fafafa;border-radius:6px;padding:6px 8px;display:flex;gap:8px}
+.wx-promise em{font-style:normal;color:#f24914;font-weight:600}
+.wx-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;background:#fafafa;border-radius:9px;padding:14px 8px;margin:12px 0}
+.wx-specs div{text-align:center;font-size:11px;color:#222;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wx-specs span{display:block;color:#a0a0a0;font-size:10px;margin-top:3px}
+.wx-report{background:#fff3f0;border-radius:10px;padding:12px;margin-bottom:12px}
+.wx-report h4{font-size:13px;font-weight:700;color:#c23a10;display:flex;justify-content:space-between;align-items:center}
+.wx-report h4 small{font-size:9px;color:#b09b95;font-weight:400}
+.wx-report-band{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#ffe8de,#f24914);border-radius:8px;padding:10px 11px;margin:10px 0;color:#fff}
+.wx-report-band b{font-size:19px;font-weight:700;font-style:italic}
+.wx-report-tags{display:flex;justify-content:space-between;font-size:10px;color:#555}
+.wx-bigbtn{display:block;width:100%;background:#f24914;color:#fff;border-radius:20px;padding:10px;font-size:13px;font-weight:600;text-align:center;margin-top:11px}
+.wx-section{background:#fff;border-radius:10px;padding:13px;margin-bottom:12px}
+.wx-section h4{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.wx-section h4 small{font-size:10px;color:#999;font-weight:400}
+.wx-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px 5px;text-align:center}
+.wx-grid4 div{font-size:10px;color:#444;line-height:1.4}
+.wx-grid4 i{display:block;font-style:normal;font-size:20px;color:#f24914;line-height:1.3}
+.wx-dealer{background:#2f2f33;border-radius:10px;padding:13px;color:#fff;margin-bottom:12px}
+.wx-dealer .d-top{font-size:13px;font-weight:600;margin-bottom:9px}
+.wx-dealer .d-card{background:#fff;border-radius:8px;padding:10px;display:flex;gap:9px;color:#222;align-items:center}
+.wx-dealer .d-card img{width:52px;height:42px;border-radius:5px;object-fit:cover}
+.wx-dealer .d-card b{font-size:12px}
+.wx-dealer .d-card span{font-size:10px;color:#999;display:block}
+.wx-rec{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.wx-rec .r-item{background:#fff;border-radius:8px;overflow:hidden}
+.wx-rec img{width:100%;height:88px;object-fit:cover;display:block}
+.wx-rec .r-t{font-size:10px;line-height:1.4;padding:6px 7px 0;height:42px;overflow:hidden;color:#333}
+.wx-rec .r-p{color:#f24914;font-size:13px;font-weight:700;padding:0 7px 8px}
+.wx-float{position:absolute;right:12px;bottom:80px;background:#fff;border:1px solid #eee;box-shadow:0 2px 10px rgba(0,0,0,.1);border-radius:20px;padding:6px 11px;font-size:11px;color:#f24914;z-index:2}
+.wx-bottom{flex:none;height:62px;background:#fff;border-top:1px solid #eee;display:flex;align-items:center;gap:8px;padding:0 12px;position:relative;z-index:3}
+.wx-bottom .who{display:flex;align-items:center;gap:6px;flex:none}
+.wx-bottom .who i{width:30px;height:30px;border-radius:50%;background:#eee;color:#999;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
+.wx-bottom .who b{font-size:11px;display:block;line-height:1.2}
+.wx-bottom .who span{font-size:9px;color:#b8865a}
+.wx-btn1{background:#fff1eb;color:#f24914;border-radius:18px;padding:9px 13px;font-size:12px;font-weight:600;white-space:nowrap}
+.wx-btn2{background:#f24914;color:#fff;border-radius:18px;padding:9px 17px;font-size:12px;font-weight:600;white-space:nowrap;margin-left:auto}
+.wx-form{background:#fff;border-radius:12px;margin:12px;padding:16px}
+.wx-form h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.wx-form p{font-size:11px;color:#999;margin-bottom:14px}
+.wx-form label{display:block;font-size:11px;color:#666;margin:10px 0 5px}
+.wx-form input{width:100%;border:1px solid #e5e5e5;border-radius:7px;padding:9px 10px;font-size:12px;outline:none}
+.wx-form input:focus{border-color:#f24914}
+.wx-form .wx-bigbtn{margin-top:16px}
+.wx-ok{text-align:center;padding:40px 16px}
+.wx-ok .tick{width:52px;height:52px;border-radius:50%;background:#eaf8f2;color:#12996b;font-size:26px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.wx-ok b{display:block;font-size:14px;margin-bottom:6px}
+.wx-ok span{font-size:11px;color:#999;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wx-app">
+  <div class="wx-status"><span>16:29</span><div class="wx-island"></div><span>4G ▰ 100</span></div>
+  <div class="wx-nav"><span class="back" onclick="go('home')">‹</span><span id="title" style="position:absolute;left:50%;transform:translateX(-50%)">微店</span><span class="capsule">◉ <i>⋮</i></span></div>
+  <div class="wx-body" id="body"></div>
+  <div id="bottom"></div>
+</div>
+<script>
+var CARS=[
+ {img:'ref/car1.png',name:'吉利银河银河E8 2024款 665km 星舰 远航版',date:'2024年05月',km:'6.20万公里',energy:'纯电动',price:'11.58',guide:'19.88'},
+ {img:'ref/car2.png',name:'吉利银河银河星耀8 2025款 130km EM-P 星舰版',date:'2025年09月',km:'0.50万公里',energy:'插电式混合动力',price:'11.88',guide:'16.58'},
+ {img:'ref/car3.png',name:'比亚迪汉 2023款 EV 冠军版 605KM前驱尊贵型',date:'2023年09月',km:'5.50万公里',energy:'纯电动',price:'12.28',guide:'22.98'},
+ {img:'ref/car4.png',name:'吉利银河银河星耀8 2025款 130km EM-P 星舰版',date:'2025年11月',km:'0.80万公里',energy:'插电式混合动力',price:'11.90',guide:'16.58'},
+ {img:'ref/car5.png',name:'吉利银河银河星耀8 2025款 130km EM-P 星舰版',date:'2025年10月',km:'2.40万公里',energy:'插电式混合动力',price:'11.68',guide:'16.58'},
+ {img:'ref/car1.png',name:'吉利银河银河E8 2024款 665km 星舰 远航版',date:'2024年07月',km:'0.40万公里',energy:'插电式混合动力',price:'12.38',guide:'16.88'}
+];
+var page='home',car=0;
+function carItem(c,i){return '<div class="wx-car" onclick="detail('+i+')"><img src="'+c.img+'"><div class="wx-car-main"><div class="wx-car-name">'+c.name+'</div><div class="wx-checked">✓ 已检测</div><div class="wx-meta">'+c.date+' · '+c.km+' · '+c.energy+'</div><div class="wx-price">销售价 <b>'+c.price+'</b>万 <del class="wx-guide">指导价'+c.guide+'万</del></div></div><button class="wx-ask" onclick="event.stopPropagation();ask('+i+')">询底价</button></div>'}
+function home(){return '<div class="wx-card wx-profile"><div class="wx-p-top"><div class="wx-avatar">王</div><div><div class="wx-pname">王建国<span class="wx-medal">金牌顾问</span></div></div><button class="wx-call" onclick="call()">电话咨询</button></div><div class="wx-bubble">Hi，我是您的专属销售顾问，推荐给您336辆好车，欢迎咨询</div><div class="wx-shoprow"><div><b>西安汇通名车</b><span>天台路80号 · 三桥旗舰店</span></div><button class="wx-enter" onclick="go(\'shop\')">进店</button></div></div><div class="wx-list-title">为您推荐 <span style="font-weight:400;color:#999;font-size:11px">共 336 辆在售</span></div><div class="wx-card" style="margin:0 12px 12px">'+CARS.map(carItem).join('')+'</div>'}
+function shop(){return '<div class="wx-card" style="margin:10px 12px;padding:14px"><div style="display:flex;gap:10px;align-items:center"><img src="ref/car_hero.png" style="width:74px;height:56px;border-radius:6px;object-fit:cover"><div><b style="font-size:14px">西安汇通名车</b><div style="font-size:10px;color:#999;margin-top:3px">认证车商 · 真实门店 · 企业认证</div><div style="font-size:10px;color:#999">陕西西安未央区天台路80号</div></div></div><div style="display:flex;gap:8px;margin-top:12px"><div style="flex:1;background:#fafafa;border-radius:7px;padding:8px;text-align:center"><b style="font-size:15px;color:#f24914">336</b><div style="font-size:10px;color:#999">在售车源</div></div><div style="flex:1;background:#fafafa;border-radius:7px;padding:8px;text-align:center"><b style="font-size:15px;color:#f24914">4.9</b><div style="font-size:10px;color:#999">店铺评分</div></div><div style="flex:1;background:#fafafa;border-radius:7px;padding:8px;text-align:center"><b style="font-size:15px;color:#f24914">8年</b><div style="font-size:10px;color:#999">经营年限</div></div></div></div><div class="wx-card" style="margin:0 12px 12px;padding:13px"><h4 style="font-size:13px;font-weight:600;margin-bottom:10px">车辆分类</h4><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center">'+[['新能源','⚡'],['轿车','▭'],['SUV','▤'],['MPV','▬']].map(function(t){return '<div><div style="font-size:20px;color:#f24914">'+t[1]+'</div><div style="font-size:10px;color:#666">'+t[0]+'</div></div>'}).join('')+'</div></div><div class="wx-list-title">店铺全部车源 <span style="font-weight:400;color:#999;font-size:11px">价格由中台统一同步</span></div><div class="wx-card" style="margin:0 12px 12px">'+CARS.map(carItem).join('')+'</div>'}
+function detail(i){car=i;page='detail';render()}
+function ask(i){car=i;page='lead';render()}
+function go(p){page=p;render()}
+function call(){alert('电话咨询：正在呼叫销售顾问 王建国')}
+function detailHtml(){var c=CARS[car];return '<img class="wx-detail-hero" src="'+c.img+'"><div class="wx-detail-body"><div><span class="wx-sale">销售价 <b>'+c.price+'</b>万</span><span class="wx-newprice">新车价：'+c.guide+'万</span><span class="wx-save">省'+(Number(c.guide)-Number(c.price)).toFixed(2)+'万</span></div><div class="wx-title">'+c.name+'</div><div class="wx-promise"><em>店铺承诺</em><span>三天后悔期 · 透明车况</span></div><div class="wx-specs"><div>'+c.km+'<span>表显里程</span></div><div>'+c.date+'<span>首次上牌日期</span></div><div>深灰色<span>颜色</span></div><div>西安<span>车辆所在地</span></div><div>插电式混合<span>能源类型</span></div><div>磷酸铁锂<span>电池类型</span></div><div>1500km<span>续航里程</span></div><div>前置<span>驱动</span></div></div><div class="wx-report"><h4>检测报告 <small>报告仅供参考，不作为车辆交易参考、凭证</small></h4><div style="font-size:11px;color:#7a554d;margin-top:5px">此车已经过车况+电池检测并出具详细检测报告</div><div class="wx-report-band"><span style="font-size:12px;font-weight:600">车况等级</span><b>SS100</b></div><div class="wx-report-tags"><span>◎ 非事故</span><span>♨ 非火烧</span><span>◌ 非泡水</span></div><button class="wx-bigbtn" onclick="report()">查看完整报告</button></div><div class="wx-section"><h4>事故排查 <small>70项检测 · 1项注意事项</small></h4><div style="font-size:11px;color:#666;line-height:1.8">泡水项 31项检测 · 0项注意事项<br>火烧项 23项检测 · 0项注意事项<br>结构性损伤、纵梁、水箱框架均通过</div></div><div class="wx-section"><h4>亮点配置 <small>共 8 项</small></h4><div class="wx-grid4">'+[['主/副驾驶安全气囊','◉'],['前/后排侧气囊','◍'],['前/后头部气囊','◌'],['胎压监测装置','◎'],['ISOFIX儿童座椅接口','⊞'],['无钥匙启动系统','⚿'],['无钥匙进入系统','⚿'],['ABS防抱死','Ⓐ']].map(function(t){return '<div><i>'+t[1]+'</i>'+t[0]+'</div>'}).join('')+'</div><button class="wx-bigbtn" style="width:auto;padding:8px 22px" onclick="ask('+car+')">咨询配置</button></div><div class="wx-dealer"><div class="d-top">认证车商 <span style="font-size:10px;font-weight:400;color:#aaa">真实门店·企业认证</span></div><div class="d-card"><img src="ref/car_hero.png"><div><b>西安汇通名车</b><span>在售 336 辆</span><span>陕西西安未央区天台路80号</span></div></div></div><div class="wx-section"><h4>透明车况</h4><div style="font-size:11px;color:#666;line-height:1.8">每台车都有三方检测报告、保险记录、保养记录，全部由中台存档可追溯。</div></div><div class="wx-section"><h4>常用工具</h4><div style="display:flex;gap:8px"><div style="flex:1;background:#fafafa;border-radius:6px;padding:9px;text-align:center;font-size:10px">测测我的车值多少钱？</div><div style="flex:1;background:#fafafa;border-radius:6px;padding:9px;text-align:center;font-size:10px">有同款车要卖？</div></div></div><div class="wx-section"><h4>车辆实拍</h4><img src="ref/car_hero.png" style="width:100%;height:120px;object-fit:cover;border-radius:6px"><img src="ref/car4.png" style="width:100%;height:100px;object-fit:cover;border-radius:6px;margin-top:6px"></div><div class="wx-section"><h4>为您推荐店铺其他车辆</h4><div class="wx-rec">'+CARS.map(function(x,i){return {x:x,i:i}}).filter(function(o){return o.i!==car}).slice(0,4).map(function(o){return '<div class="r-item" onclick="detail('+o.i+')"><img src="'+o.x.img+'"><div class="r-t">'+o.x.name+'</div><div class="r-p">'+o.x.price+'万</div></div>'}).join('')+'</div></div></div>'}
+function report(){alert('检测报告 SS100：非事故 / 非火烧 / 非泡水，详细报告由中台存档')}
+function leadHtml(){return '<div class="wx-form"><h4>获取底价</h4><p>填写后线索实时推送至中台，由王建国跟进</p><label>您的称呼</label><input id="nm" placeholder="请输入姓名"><label>手机号码</label><input id="ph" placeholder="请输入手机号" type="tel"><label>意向车型</label><input value="'+CARS[car].name+'" readonly style="background:#fafafa"><button class="wx-bigbtn" onclick="submit()">提交，获取底价</button></div>'}
+function submit(){var n=document.getElementById('nm').value,p=document.getElementById('ph').value;if(!n||!p){alert('请填写姓名和手机号');return}page='ok';render()}
+function okHtml(){return '<div class="wx-ok"><div class="tick">✓</div><b>提交成功</b><span>您的咨询已同步至中台线索池<br>销售顾问将在 5 分钟内与您联系</span><button class="wx-bigbtn" style="width:70%;margin:18px auto 0" onclick="go(\'home\')">返回微店首页</button></div>'}
+function render(){
+ document.getElementById('title').textContent=page==='shop'?'西安汇通名车':(page==='detail'||page==='lead')?'车辆详情':page==='ok'?'提交成功':'微店';
+ var b=document.getElementById('body'),f=document.getElementById('bottom');
+ b.innerHTML=page==='home'?home():page==='shop'?shop():page==='lead'?leadHtml():page==='ok'?okHtml():detailHtml();
+ if(page==='detail')b.insertAdjacentHTML('beforeend','<div class="wx-float" onclick="go(\'shop\')">进店</div>');
+ f.innerHTML=(page==='detail'||page==='lead')?'<div class="wx-bottom"><div class="who"><i>王</i><div><b>王建国</b><span>金牌顾问</span></div></div><button class="wx-btn1" onclick="call()">电话咨询</button><button class="wx-btn2" onclick="ask('+car+')">询底价</button></div>':'';
+ b.scrollTop=0;
+}
+render();
+</script>
+</body>
+</html>

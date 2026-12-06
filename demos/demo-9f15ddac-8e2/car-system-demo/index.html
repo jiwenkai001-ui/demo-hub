@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>车管云 · 二手车经营中台｜整体功能演示</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-6h14l2 6M4 13h16v5H4zM7 18v2M17 18v2M6.5 13h.01M17.5 13h.01"/></svg></div>
+      车管云<span class="logo-sub">二手车经营中台</span>
+    </div>
+    <div class="tenant-switch">当前租户 <b>西安汇通名车</b> <span style="color:var(--text-3)">· 专业版</span></div>
+    <div class="ep-tabs" id="epTabs">
+      <button class="ep-tab active" data-ep="platform">总公司中台</button>
+      <button class="ep-tab" data-ep="store">门店工作台</button>
+      <button class="ep-tab" data-ep="weidian">员工微店 H5</button>
+    </div>
+    <div class="top-right">
+      <button class="icon-btn" title="消息"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><i class="dot"></i></button>
+      <span id="topScope">全公司 · 2 家门店</span>
+      <div class="avatar">陈</div>
+    </div>
+  </header>
+  <div class="body">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
