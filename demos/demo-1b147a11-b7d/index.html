@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#ff5a1f">
+<title>微店 · 大撒二手新能源</title>
+<style>
+:root{
+  --orange:#ff5a1f;
+  --orange-deep:#ff4d00;
+  --orange-soft:#fff0e8;
+  --bg:#f5f5f7;
+  --card:#ffffff;
+  --text:#1c1c1e;
+  --sub:#8c8c94;
+  --line:#f0f0f2;
+  --blue:#2f7de1;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+  background:#e8e8ea;color:var(--text);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0}
+img{display:block;max-width:100%}
+.app{max-width:584px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:76px}
+
+/* 顶部导航 */
+.navbar{position:sticky;top:0;z-index:50;height:56px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line)}
+.navbar .nav-left{display:flex;align-items:center;gap:14px;min-width:88px}
+.navbar .nav-right{display:flex;align-items:center;gap:14px;min-width:88px;justify-content:flex-end}
+.navbar .nav-title{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.icon-btn{width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:#222}
+.icon-btn svg{width:22px;height:22px}
+.capsule{width:76px;height:32px;border:1px solid #e8e8e8;border-radius:18px;display:flex;align-items:center;justify-content:space-around;color:#333}
+.capsule .dot-circle{width:15px;height:15px;border:2px solid #333;border-radius:50%;position:relative}
+.capsule .dot-circle::after{content:"";position:absolute;width:5px;height:5px;background:#333;border-radius:50%;left:3px;top:3px}
+.capsule .dots{font-size:18px;line-height:1;letter-spacing:1px}
+
+/* 首页 */
+.home-hero{background:linear-gradient(180deg,#ff5a1f 0%,#ff6a32 72%,#ff7c48 100%);padding:14px 12px 52px}
+.sales-card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(180,60,10,.14)}
+.sales-top{display:flex;align-items:center;gap:10px}
+.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#f0f0f0;flex:none}
+.sales-name{font-size:16px;font-weight:600;display:flex;align-items:center;gap:6px}
+.badge-gold{font-size:10px;color:#b07a2b;background:#fff3dd;border:1px solid #f3dfb8;border-radius:3px;padding:1px 5px;font-weight:500;white-space:nowrap}
+.call-btn{margin-left:auto;background:var(--orange);color:#fff;border-radius:18px;padding:8px 12px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.call-btn svg{width:14px;height:14px}
+.bubble{margin-top:12px;background:#f4f6f9;border-radius:8px;padding:10px 12px;color:#555;font-size:13px;line-height:1.6}
+.shop-row{display:flex;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #f2f2f2}
+.shop-name{font-size:16px;font-weight:600}
+.shop-addr{color:#999;font-size:12px;margin-top:4px;display:flex;align-items:center;gap:3px}
+.shop-addr svg{width:12px;height:12px}
+.enter-btn{margin-left:auto;background:var(--orange);color:#fff;border-radius:20px;padding:9px 20px;font-size:14px;font-weight:600}
+.car-list{padding:0 12px 26px;margin-top:-34px;position:relative;z-index:2}
+.car-item{display:flex;gap:12px;padding:9px 2px;cursor:pointer}
+.car-thumb{width:186px;height:150px;border-radius:6px;object-fit:cover;flex:none;background:#eee}
+.car-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.car-title{font-size:17px;line-height:1.34;font-weight:500;color:#1d1d1f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.checked{display:inline-flex;align-items:center;gap:3px;color:var(--blue);font-size:11px;margin-top:7px;align-self:flex-start}
+.checked svg{width:12px;height:12px}
+.car-meta{display:flex;align-items:center;gap:9px;color:#777;font-size:13px;margin-top:7px;white-space:nowrap;overflow:hidden}
+.car-meta span{overflow:hidden;text-overflow:ellipsis}
+.price-line{display:flex;align-items:flex-end;gap:8px;margin-top:8px}
+.price{color:var(--orange);font-size:14px;font-weight:500;white-space:nowrap}
+.price b{font-size:20px;font-weight:700;line-height:1}
+.guide{color:#aaa;font-size:12px;padding-bottom:1px}
+.ask-btn{margin-left:auto;border:1px solid var(--orange);color:var(--orange);border-radius:16px;padding:5px 11px;font-size:13px;white-space:nowrap;background:#fff}
+.list-end{text-align:center;color:#bbb;font-size:12px;padding:10px 0 20px}
+
+/* 详情页 */
+.hero{position:relative;height:400px;background:#ddd;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero-counter{position:absolute;left:6px;bottom:10px;background:#3a3a3a;color:#fff;border-radius:18px;padding:9px 12px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:6px;min-width:106px}
+.hero-counter svg{width:14px;height:14px}
+.summary{background:#fff;margin:-16px 12px 10px;border-radius:12px;padding:14px;position:relative;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.price-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price-head .sale{font-size:14px;color:var(--orange)}
+.price-head .sale b{font-size:25px;font-weight:700;line-height:1}
+.price-head .old{color:#aaa;font-size:13px}
+.price-head .save{color:#888;font-size:13px}
+.detail-title{font-size:19px;line-height:1.4;font-weight:600;margin-top:10px;color:#1c1c1e}
+.spec-card{margin:0 12px 10px;background:#f7f7f8;border-radius:10px;padding:12px}
+.spec-head{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid #ececed;font-size:13px}
+.spec-head .tag b{color:var(--orange);font-weight:700}
+.spec-head .tag span{font-weight:600}
+.spec-head .sub{color:#777}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px;padding-top:12px}
+.spec-grid .v{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spec-grid .k{font-size:11px;color:#999;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spec-more{display:flex;align-items:center;justify-content:flex-end;color:#aaa;font-size:11px;margin-top:8px}
+.spec-more svg{width:12px;height:12px}
+.report-sec{margin:0 12px 10px;background:#ffe9e1;border-radius:12px;padding:12px}
+.sec-title{font-size:16px;font-weight:700;display:flex;align-items:baseline;gap:8px}
+.sec-title small{font-size:11px;color:#b08d84;font-weight:400}
+.report-inner{background:#fff;border-radius:10px;margin-top:10px;padding:13px 12px;position:relative;overflow:hidden}
+.report-ribbon{position:absolute;right:0;top:0;background:linear-gradient(135deg,#ff7a2f,#ff4d00);color:#fff;font-size:20px;font-weight:700;font-style:italic;padding:12px 18px 20px 30px;border-radius:0 0 0 28px;letter-spacing:1px}
+.report-desc{font-size:14px;font-weight:600;line-height:1.6;max-width:66%;position:relative;z-index:1}
+.report-desc em{font-style:normal;color:var(--orange)}
+.report-icons{display:flex;justify-content:space-between;margin-top:22px;padding:12px 4px 4px;border-top:1px solid #f2f2f2}
+.report-icons div{display:flex;align-items:center;gap:5px;color:#555;font-size:12px}
+.report-icons svg{width:20px;height:20px;color:#333}
+.report-rows{margin-top:8px}
+.report-row{display:flex;align-items:center;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #f5f5f5;font-size:13px}
+.report-row .num{color:#999;margin-left:auto;margin-right:12px}
+.report-row .warn{color:var(--orange);font-size:13px}
+.big-btn{display:block;width:100%;background:var(--orange);color:#fff;text-align:center;border-radius:24px;padding:11px;font-size:15px;font-weight:600;margin-top:14px}
+.white-sec{background:#fff;margin:0 12px 10px;border-radius:12px;padding:14px}
+.high-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 4px;margin-top:16px;text-align:center}
+.high-grid svg{width:32px;height:32px;margin:0 auto;color:#2c2c2e}
+.high-grid .l{font-size:12px;line-height:1.35;margin-top:6px;color:#333}
+.mid-btn{display:block;margin:18px auto 0;background:var(--orange);color:#fff;border-radius:18px;padding:8px 22px;font-size:14px;font-weight:600}
+.dealer-sec{margin:0 12px 10px;border-radius:12px;background:repeating-linear-gradient(135deg,#2d2d2f,#2d2d2f 10px,#323234 10px,#323234 20px);padding:14px}
+.dealer-title{color:#fff;font-size:16px;font-weight:700;display:flex;align-items:baseline;gap:8px}
+.dealer-title span{color:#d8b783;font-size:11px;font-weight:400}
+.dealer-card{background:#fff;border-radius:10px;margin-top:12px;padding:12px}
+.dealer-card .top{display:flex;align-items:center;gap:10px}
+.dealer-card img{width:150px;height:86px;object-fit:cover;border-radius:5px;flex:none}
+.dealer-card .nm{font-size:16px;font-weight:600}
+.dealer-card .stock{font-size:11px;background:#f5f5f5;color:#777;border-radius:3px;padding:2px 6px;display:inline-block;margin-top:4px}
+.dealer-card .addr{color:#777;font-size:12px;margin-top:12px;display:flex;align-items:center;gap:8px}
+.dealer-card .addr .nav{margin-left:auto;color:#999;font-size:11px;text-align:center}
+.dealer-btns{display:flex;gap:10px;margin-top:12px}
+.dealer-btns button{flex:1;border-radius:20px;padding:10px;font-size:14px;font-weight:600}
+.dealer-btns .l{background:var(--orange-soft);color:var(--orange)}
+.dealer-btns .r{background:var(--orange);color:#fff}
+.promise-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f5f5f5}
+.promise-row:last-child{border-bottom:0;padding-bottom:0}
+.promise-row img{width:150px;height:96px;object-fit:contain;background:#f7f8fa;border-radius:6px;flex:none}
+.promise-row h4{margin:0 0 6px;color:#b67a2e;font-size:15px}
+.promise-row p{margin:0;color:#b67a2e;font-size:13px;line-height:1.55}
+.tool-btns{display:flex;gap:10px;margin-top:12px}
+.tool-btns button{flex:1;background:#f5f5f6;border-radius:5px;padding:12px 6px;font-size:13px;color:#555}
+.photo-list{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.photo-list img{width:100%;border-radius:6px;cursor:pointer}
+.rec-area{padding:12px 12px 20px}
+.rec-title{font-size:16px;font-weight:700;margin-bottom:12px}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rec-card{background:#fff;border-radius:8px;overflow:hidden;cursor:pointer}
+.rec-card img{width:100%;height:170px;object-fit:cover}
+.rec-card .body{padding:9px}
+.rec-card .n{font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:36px}
+.rec-card .m{font-size:11px;color:#999;margin-top:5px}
+.rec-card .p{font-size:17px;color:var(--orange);font-weight:700;margin-top:4px}
+.rec-card .p small{font-size:12px}
+
+/* 悬浮与底栏 */
+.float-shop{position:fixed;right:12px;bottom:132px;width:58px;height:58px;background:#fff;border-radius:50%;box-shadow:0 3px 14px rgba(0,0,0,.16);z-index:58;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#555;font-size:11px}
+.float-shop svg{width:22px;height:22px}
+.bottom-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:584px;height:68px;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.07);display:flex;align-items:center;padding:0 12px;gap:8px;z-index:60}
+.bottom-bar .who{display:flex;align-items:center;gap:7px;flex:none}
+.bottom-bar .who img{width:36px;height:36px;border-radius:50%}
+.bottom-bar .who .nm{font-size:13px;font-weight:600;line-height:1.2}
+.bottom-bar .who .bd{font-size:10px;color:#b07a2b}
+.bottom-bar .btn{border-radius:22px;padding:11px 16px;font-size:14px;font-weight:600;white-space:nowrap}
+.bottom-bar .call{background:var(--orange-soft);color:var(--orange)}
+.bottom-bar .ask{background:var(--orange);color:#fff;margin-left:auto}
+
+/* 弹层 */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.mask.show{display:flex}
+.sheet{width:100%;max-width:584px;background:#fff;border-radius:16px 16px 0 0;padding:20px 18px 26px;max-height:84vh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.sheet h3{margin:0 0 14px;font-size:18px}
+.sheet .close{position:absolute;right:18px;top:16px;color:#999;font-size:22px}
+.sheet p{color:#666;line-height:1.7;margin:6px 0}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;color:#666;margin-bottom:6px}
+.field input{width:100%;border:1px solid #e5e5e5;border-radius:8px;padding:11px 12px;font-size:15px;outline:none}
+.sheet .primary{display:block;width:100%;background:var(--orange);color:#fff;border-radius:24px;padding:12px;font-size:15px;font-weight:600;margin-top:16px}
+.shop-option{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #f2f2f2;cursor:pointer;gap:10px}
+.shop-option .i{width:38px;height:38px;border-radius:8px;background:var(--orange-soft);display:flex;align-items:center;justify-content:center;color:var(--orange)}
+.shop-option .i svg{width:20px;height:20px}
+.shop-option .t{flex:1}
+.shop-option .t b{display:block;font-size:15px}
+.shop-option .t span{font-size:12px;color:#999}
+.report-detail{font-size:13px}
+.report-detail .rd{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f2f2f2}
+.report-detail .rd span:last-child{color:var(--orange)}
+.gallery{position:fixed;inset:0;background:#000;z-index:120;display:none;align-items:center;justify-content:center;flex-direction:column}
+.gallery.show{display:flex}
+.gallery img{width:100%;max-height:80vh;object-fit:contain}
+.gallery .gbar{position:absolute;bottom:24px;color:#fff;display:flex;align-items:center;gap:24px;font-size:15px}
+.gallery .gclose{position:absolute;top:18px;right:18px;color:#fff;font-size:26px}
+.gallery .gbtn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;z-index:200;display:none;max-width:76%;text-align:center}
+.toast.show{display:block}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="navbar" id="navbar"></header>
+  <main id="view"></main>
+</div>
+
+<div class="float-shop hidden" id="floatShop" data-act="shopList">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9.5 12 4l9 5.5V20H3z"/><path d="M8 20v-6h8v6"/><path d="M3 10h18"/></svg>
+  <span>进店</span>
+</div>
+
+<div class="bottom-bar hidden" id="bottomBar"></div>
+
+<div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
+<div class="gallery" id="gallery">
+  <div class="gclose" data-act="galleryClose">×</div>
+  <img id="galleryImg" src="" alt="">
+  <div class="gbar"><span class="gbtn" data-act="galleryPrev">‹</span><span id="galleryNum">1 / 2</span><span class="gbtn" data-act="galleryNext">›</span></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================
+   多门店配置：新增分店只需在 SHOPS 中增加一项，
+   访问 index.html?shop=分店ID 即可切换对应门店内容。
+   ========================================================== */
+const DEFAULT_HIGHLIGHTS = [
+  {n:'主/副驾驶座安全气囊',i:'airbag'}, {n:'前/后排侧气囊',i:'side'},
+  {n:'前/后头部气囊（气帘）',i:'curtain'}, {n:'胎压监测装置',i:'tpms'},
+  {n:'ISOFIX儿童座椅接口',i:'isofix'}, {n:'无钥匙启动系统',i:'start'},
+  {n:'无钥匙进入系统',i:'entry'}, {n:'ABS防抱死',i:'abs'}
+];
+
+function car(o){
+  return Object.assign({
+    price:'11.88', guide:'16.58', save:'4.7', date:'2025年09月', shortDate:'2025.9',
+    mileage:'0.50万公里', energy:'插电式混合动力', color:'深灰色', city:'西安',
+    battery:'磷酸铁锂电池', range:'1500km', drive:'前置',
+    title:'吉利银河 银河星耀8 2025款 130km EM-P 星舰版',
+    specs:['0.50万公里','2025.9','深灰色','西安','插电式混合...','磷酸铁锂电...','1500km','前置'],
+    specKeys:['表显里程','首次上牌日期','颜色','车辆所在地','能源类型','电池类型','续航里程','驱动'],
+    report:{level:'SS100', accident:'1项注意事项', flood:'0项注意事项', fire:'0项注意事项'},
+    highlights:DEFAULT_HIGHLIGHTS,
+    photos:['assets/hero-car.png','assets/interior.png'],
+    thumb:'assets/t2.png'
+  }, o);
+}
+
+const SHOPS = {
+  main:{
+    id:'main', name:'大撒二手新能源', short:'大撒二手新能源', address:'天台路80号',
+    fullAddress:'陕西西安未央区天台路80号', stock:297, saleCount:336,
+    sales:{name:'郝鑫', badge:'金牌顾问', phone:'138 0000 0000'},
+    image:'assets/shop.png',
+    cars:[
+      car({title:'吉利银河E8 2024款 665km 星舰 远航版',price:'11.58',guide:'19.88',save:'8.3',date:'2024年05月',shortDate:'2024.5',mileage:'6.20万公里',energy:'纯电动',thumb:'assets/t1.png',photos:['assets/t1.png','assets/hero-car.png'],specs:['6.20万公里','2024.5','灰色','西安','纯电动','三元锂电池','665km','前置']}),
+      car({}),
+      car({title:'比亚迪汉 2023款 EV 冠军版 605KM前驱尊贵型',price:'12.28',guide:'22.98',save:'10.7',date:'2023年09月',shortDate:'2023.9',mileage:'5.50万公里',energy:'纯电动',thumb:'assets/t3.png',photos:['assets/t3.png','assets/interior.png'],specs:['5.50万公里','2023.9','白色','西安','纯电动','磷酸铁锂电池','605km','前置']}),
+      car({title:'比亚迪汉 2020款 EV 超长续航版尊贵型',price:'9.98',guide:'21.98',save:'12.0',date:'2021年06月',shortDate:'2021.6',mileage:'7.05万公里',energy:'纯电动',thumb:'assets/t4.png',photos:['assets/t4.png','assets/interior.png'],specs:['7.05万公里','2021.6','黑色','西安','纯电动','磷酸铁锂电池','605km','前置']}),
+      car({title:'比亚迪唐DM-i 2025款 荣耀版 112KM 尊贵型',price:'12.38',guide:'16.88',save:'4.5',date:'2025年07月',shortDate:'2025.7',mileage:'0.40万公里',energy:'插电式混合动力',thumb:'assets/t5.png',photos:['assets/t5.png','assets/interior.png'],specs:['0.40万公里','2025.7','灰色','西安','插电式混合...','磷酸铁锂电...','112km','前置']}),
+      car({title:'比亚迪海狮06 2025款 新能源 DM-i 205领航Pro版',price:'11.88',guide:'14.68',save:'2.8',date:'2025年10月',shortDate:'2025.10',mileage:'1.20万公里',energy:'插电式混合动力',thumb:'assets/t6.png',photos:['assets/t6.png','assets/interior.png'],specs:['1.20万公里','2025.10','灰色','西安','插电式混合...','磷酸铁锂电...','205km','前置']}),
+      car({title:'比亚迪汉 2024款 DM-i 荣耀版 121KM 尊贵型',price:'10.58',guide:'17.98',save:'7.4',date:'2024年05月',shortDate:'2024.5',mileage:'3.30万公里',energy:'插电式混合动力',thumb:'assets/t7.png',photos:['assets/t7.png','assets/interior.png'],specs:['3.30万公里','2024.5','灰色','西安','插电式混合...','磷酸铁锂电...','121km','前置']}),
+      car({title:'红旗E-QM5 2022款 431km 充电乐享版',price:'5.78',guide:'16.58',save:'10.8',date:'2022年11月',shortDate:'2022.11',mileage:'10.60万公里',energy:'纯电动',thumb:'assets/t8.png',photos:['assets/t8.png','assets/interior.png'],specs:['10.60万公里','2022.11','黑色','西安','纯电动','三元锂电池','431km','前置']}),
+      car({title:'哈弗猛龙 2024款 Hi4 145 穿越版',price:'12.68',guide:'19.28',save:'6.6',date:'2024年12月',shortDate:'2024.12',mileage:'2.60万公里',energy:'插电式混合动力',thumb:'assets/t1.png',photos:['assets/t1.png','assets/interior.png'],specs:['2.60万公里','2024.12','灰色','西安','插电式混合...','磷酸铁锂电...','145km','四驱']})
+    ],
+    recommends:[
+      {name:'吉利银河银河星耀8 2025款 130km EM-P...',date:'2025年11月',mileage:'0.80万公里',price:'11.90',img:'assets/rec1.png'},
+      {name:'吉利银河银河星耀8 2025款 130km EM-P...',date:'2025年10月',mileage:'2.40万公里',price:'11.68',img:'assets/rec2.png'},
+      {name:'吉利银河银河星耀8 2025款 130km EM-P...',date:'2025年12月',mileage:'0.38万公里',price:'11.90',img:'assets/rec3.png'},
+      {name:'吉利银河银河星耀8 2025款 130km EM-P...',date:'2025年04月',mileage:'3.10万公里',price:'10.88',img:'assets/rec4.png'}
+    ]
+  },
+  east:{
+    id:'east', name:'大撒二手新能源·东郊分店', short:'东郊分店', address:'幸福南路66号',
+    fullAddress:'陕西西安雁塔区幸福南路66号', stock:126, saleCount:128,
+    sales:{name:'李博', badge:'资深顾问', phone:'139 0000 0000'},
+    image:'assets/shop.png',
+    cars:[
+      car({title:'吉利银河银河星耀8 2025款 130km EM-P 星舰版',price:'11.68',guide:'16.58',save:'4.9',mileage:'0.80万公里',shortDate:'2025.10',date:'2025年10月',thumb:'assets/rec1.png',photos:['assets/rec1.png','assets/interior.png']}),
+      car({title:'比亚迪海狮06 2025款 新能源 DM-i 205领航Pro版',price:'11.28',guide:'14.68',save:'3.4',thumb:'assets/t6.png',photos:['assets/t6.png','assets/interior.png']}),
+      car({title:'比亚迪汉 2024款 DM-i 荣耀版 121KM 尊贵型',price:'10.38',guide:'17.98',save:'7.6',thumb:'assets/t7.png',photos:['assets/t7.png','assets/interior.png']})
+    ],
+    recommends:[
+      {name:'吉利银河银河星耀8 2025款 130km EM-P...',date:'2025年10月',mileage:'0.80万公里',price:'11.68',img:'assets/rec1.png'},
+      {name:'吉利银河银河星耀8 2025款 130km EM-P...',date:'2025年09月',mileage:'0.50万公里',price:'11.88',img:'assets/rec2.png'}
+    ]
+  },
+  north:{
+    id:'north', name:'大撒二手新能源·北郊分店', short:'北郊分店', address:'未央路128号',
+    fullAddress:'陕西西安未央区未央路128号', stock:84, saleCount:92,
+    sales:{name:'王倩', badge:'销售主管', phone:'137 0000 0000'},
+    image:'assets/shop.png',
+    cars:[
+      car({title:'红旗E-QM5 2022款 431km 充电乐享版',price:'5.68',guide:'16.58',save:'10.9',thumb:'assets/t8.png',photos:['assets/t8.png','assets/interior.png']}),
+      car({title:'比亚迪汉 2023款 EV 冠军版 605KM前驱尊贵型',price:'12.08',guide:'22.98',save:'10.9',thumb:'assets/t3.png',photos:['assets/t3.png','assets/interior.png']})
+    ],
+    recommends:[
+      {name:'红旗E-QM5 2022款 431km 充电乐享版',date:'2022年11月',mileage:'10.60万公里',price:'5.68',img:'assets/rec3.png'},
+      {name:'比亚迪汉 2023款 EV 冠军版 605KM...',date:'2023年09月',mileage:'5.50万公里',price:'12.08',img:'assets/rec4.png'}
+    ]
+  }
+};
+
+const ICONS = {
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>',
+  chevron:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>',
+  image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>',
+  noAccident:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 14h2l2-5h10l2 5h2v4H3z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M4 4 20 20"/></svg>',
+  noFire:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22c4 0 7-3 7-7 0-3-2-5-3-7-1 2-2 2-2 3-1-2-1-4-2-6-1 3-7 5-7 10 0 4 3 7 7 7z"/><path d="M4 4 20 20"/></svg>',
+  noWater:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/><path d="M4 4 20 20"/></svg>',
+  airbag:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6h6v5H9zM17 6h6v5h-6z"/><path d="M12 11v4M20 11v4"/><path d="M6 15h20v8a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M11 19h3M18 19h3"/></svg>',
+  side:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 4c4 0 7 4 7 9v6H9v-6c0-5 1-9 4-9z"/><path d="M9 19h11v3a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4z"/><path d="m21 10 5 3-2 5"/><circle cx="24" cy="7" r="2"/></svg>',
+  curtain:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 7h20v4H6z"/><path d="M10 11v10c0 4 3 7 6 7s6-3 6-7V11"/><path d="M13 15h6M13 19h6"/></svg>',
+  tpms:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><circle cx="16" cy="6" r="1.6"/><circle cx="16" cy="26" r="1.6"/></svg>',
+  isofix:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5h4v12H9zM19 5h4v12h-4z"/><path d="M5 17h22v5H5z"/><path d="M10 22v5M22 22v5"/><path d="m14 26 4-8 4 8"/></svg>',
+  start:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="3"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5"/></svg>',
+  entry:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="5" width="18" height="22" rx="3"/><path d="M16 12v8"/><path d="m12 16 4 4 4-4"/></svg>',
+  abs:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="11"/><path d="M11 20V12l3 5 3-5v8"/><path d="M20 12v8M20 12h3M20 16h2.5"/></svg>'
+};
+
+const state = {shopId:'main', carIndex:0, view:'home', gallery:0};
+const $ = s => document.querySelector(s);
+
+function currentShop(){ return SHOPS[state.shopId] || SHOPS.main; }
+function currentCar(){ return currentShop().cars[state.carIndex] || currentShop().cars[0]; }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function navHTML(){
+  if(state.view==='home'){
+    return `<div class="nav-left"><span class="icon-btn" data-act="back">${ICONS.back}</span></div>
+      <div class="nav-title">微店</div>
+      <div class="nav-right"><div class="capsule"><span class="dot-circle"></span><span class="dots">⋮</span></div></div>`;
+  }
+  return `<div class="nav-left"><span class="icon-btn" data-act="back">${ICONS.back}</span><span class="icon-btn" data-act="back">${ICONS.close}</span></div>
+    <div class="nav-title">${esc(currentCar().title.slice(0,15))} 2...</div>
+    <div class="nav-right"><div class="capsule"><span class="dot-circle"></span><span class="dots">⋮</span></div></div>`;
+}
+
+function homeHTML(){
+  const s=currentShop();
+  return `<section class="home-hero">
+      <div class="sales-card">
+        <div class="sales-top">
+          <img class="avatar" src="assets/avatar.png" alt="销售顾问">
+          <div><div class="sales-name">${esc(s.sales.name)} <span class="badge-gold">${esc(s.sales.badge)}</span></div></div>
+          <button class="call-btn" data-act="call">${ICONS.phone} 电话咨询</button>
+        </div>
+        <div class="bubble">Hi，我是您的专属销售顾问，推荐给您${s.saleCount}辆好车，欢迎咨询</div>
+        <div class="shop-row" data-act="shopList">
+          <div><div class="shop-name">${esc(s.short)}</div><div class="shop-addr">${ICONS.pin} ${esc(s.address)}</div></div>
+          <button class="enter-btn">进店</button>
+        </div>
+      </div>
+    </section>
+    <section class="car-list">
+      ${s.cars.map((c,i)=>carItemHTML(c,i)).join('')}
+      <div class="list-end">— 共 ${s.cars.length} 辆车源 —</div>
+    </section>`;
+}
+
+function carItemHTML(c,i){
+  return `<article class="car-item" data-act="openCar" data-index="${i}">
+    <img class="car-thumb" src="${c.thumb}" alt="">
+    <div class="car-main">
+      <div class="car-title">${esc(c.title)}</div>
+      <span class="checked">${ICONS.shield} 已检测</span>
+      <div class="car-meta"><span>${esc(c.date)}</span><span>${esc(c.mileage)}</span><span>${c.energy==='纯电动'?'纯电动':'插电式混...'}</span></div>
+      <div class="price-line">
+        <span class="price">销售价<b>${esc(c.price)}</b>万</span>
+        <span class="guide">指导价${esc(c.guide)}万</span>
+        <button class="ask-btn" data-act="ask" data-index="${i}">询底价</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function detailHTML(){
+  const s=currentShop(), c=currentCar();
+  const specs=c.specs.map((v,i)=>`<div><div class="v">${esc(v)}</div><div class="k">${esc(c.specKeys[i])}</div></div>`).join('');
+  const highs=c.highlights.map(h=>`<div><svg viewBox="0 0 32 32">${ICONS[h.i]}</svg><div class="l">${esc(h.n)}</div></div>`).join('');
+  const recs=s.recommends.map(r=>`<div class="rec-card" data-act="ask">
+      <img src="${r.img}" alt=""><div class="body"><div class="n">${esc(r.name)}</div>
+      <div class="m">${esc(r.date)} | ${esc(r.mileage)}</div><div class="p">${esc(r.price)}<small>万</small></div></div></div>`).join('');
+  return `<div class="hero" data-act="gallery" data-index="0">
+      <img src="${c.photos[0]}" alt="车辆实拍">
+      <div class="hero-counter">${ICONS.image} 1/${c.photos.length}</div>
+    </div>
+    <div class="summary">
+      <div class="price-head"><span class="sale">销售价 <b>${esc(c.price)}</b> 万</span><span class="old">新车价: ${esc(c.guide)}万</span><span class="save">省${esc(c.save)}万</span></div>
+      <div class="detail-title">${esc(c.title)}</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-head"><span class="tag"><b>店铺</b><span>承诺</span></span><span class="sub">三天后悔 · 透明车况</span></div>
+      <div class="spec-grid">${specs}</div>
+      <div class="spec-more" data-act="ask">查看全部参数 ${ICONS.chevron}</div>
+    </div>
+    <div class="report-sec">
+      <div class="sec-title">检测报告 <small>报告仅供参考，不作为车辆交易参考、凭证</small></div>
+      <div class="report-inner">
+        <div class="report-ribbon">${esc(c.report.level)}</div>
+        <div class="report-desc">此车已经过<em>车况+电池</em>检测<br>并出具详细检测报告</div>
+        <div class="report-icons">
+          <div>${ICONS.noAccident} 非事故</div><div>${ICONS.noFire} 非火烧</div><div>${ICONS.noWater} 非泡水</div>
+        </div>
+        <div class="report-rows">
+          <div class="report-row"><span>事故项</span><span class="num">70项检测</span><span class="warn">${esc(c.report.accident)}</span></div>
+          <div class="report-row"><span>泡水项</span><span class="num">31项检测</span><span class="warn">${esc(c.report.flood)}</span></div>
+          <div class="report-row"><span>火烧项</span><span class="num">23项检测</span><span class="warn">${esc(c.report.fire)}</span></div>
+        </div>
+        <button class="big-btn" data-act="fullReport">查看完整报告</button>
+      </div>
+    </div>
+    <div class="white-sec">
+      <div class="sec-title">亮点配置</div>
+      <div class="high-grid">${highs}</div>
+      <button class="mid-btn" data-act="askConfig">咨询配置</button>
+    </div>
+    <div class="dealer-sec" data-act="shopList">
+      <div class="dealer-title">认证车商 <span>真实门店 · 企业认证</span></div>
+      <div class="dealer-card">
+        <div class="top"><img src="${s.image}" alt="门店照片"><div><div class="nm">${esc(s.short)}</div><div class="stock">在售${s.stock}辆</div></div></div>
+        <div class="addr"><span>${esc(s.fullAddress)}<br>据您~</span><span class="nav">➤<br>导航</span></div>
+        <div class="dealer-btns"><button class="l" data-act="shopList">全部车源</button><button class="r" data-act="call">立即联系</button></div>
+      </div>
+    </div>
+    <div class="white-sec">
+      <div class="sec-title">商家承诺</div>
+      <div class="promise-row"><img src="assets/promise1.png" alt=""><div><h4>三天后悔期</h4><p>试试续航，试试底盘，对比价格。</p></div></div>
+      <div class="promise-row"><img src="assets/promise2.png" alt=""><div><h4>透明车况</h4><p>每台车都有三方检测报告，保险记录，保养记录</p></div></div>
+    </div>
+    <div class="white-sec">
+      <div class="sec-title">常用工具</div>
+      <div class="tool-btns"><button data-act="ask">测测我的车值多少钱?</button><button data-act="ask">有同款车要卖?</button></div>
+    </div>
+    <div class="white-sec">
+      <div class="sec-title">车辆实拍</div>
+      <div class="photo-list">${c.photos.map((p,i)=>`<img src="${p}" data-act="gallery" data-index="${i}" alt="车辆实拍">`).join('')}</div>
+    </div>
+    <div class="rec-area">
+      <div class="rec-title">为您推荐店铺其他车辆</div><div class="rec-grid">${recs}</div>
+    </div>`;
+}
+
+function bottomHTML(){
+  const s=currentShop();
+  return `<div class="who"><img src="assets/avatar.png" alt=""><div><div class="nm">${esc(s.sales.name)}</div><div class="bd">${esc(s.sales.badge)}</div></div></div>
+    <button class="btn call" data-act="call">电话咨询</button>
+    <button class="btn ask" data-act="ask">询底价</button>`;
+}
+
+function render(){
+  const detail=state.view==='detail';
+  $('#navbar').innerHTML=navHTML();
+  $('#view').innerHTML=detail?detailHTML():homeHTML();
+  $('#bottomBar').innerHTML=bottomHTML();
+  $('#bottomBar').classList.toggle('hidden',!detail);
+  $('#floatShop').classList.toggle('hidden',!detail);
+  $('.app').style.paddingBottom=detail?'76px':'0';
+  window.scrollTo(0,0);
+}
+
+/* 弹层 */
+function openSheet(html){ $('#sheet').innerHTML=`<span class="close" data-act="closeSheet">×</span>`+html; $('#mask').classList.add('show'); }
+function closeSheet(){ $('#mask').classList.remove('show'); }
+let toastTimer;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1800); }
+
+function showCall(){
+  const s=currentShop();
+  openSheet(`<h3>联系销售顾问</h3><p>${esc(s.sales.name)} · ${esc(s.sales.badge)}</p>
+    <p style="font-size:24px;color:var(--orange);font-weight:700">${esc(s.sales.phone)}</p>
+    <a class="primary" style="display:block;text-align:center;text-decoration:none" href="tel:${s.sales.phone.replace(/\s/g,'')}">立即拨打</a>`);
+}
+function showAsk(){
+  const c=currentCar();
+  openSheet(`<h3>询底价</h3><p>${esc(c.title)}</p><p style="color:var(--orange);font-size:18px">销售价 ${esc(c.price)} 万</p>
+    <div class="field"><label>您的称呼</label><input placeholder="请输入姓名"></div>
+    <div class="field"><label>手机号码</label><input type="tel" placeholder="请输入手机号" maxlength="11"></div>
+    <button class="primary" data-act="submit">提交询价</button>`);
+}
+function showReport(){
+  const c=currentCar();
+  openSheet(`<h3>车辆检测报告</h3><p style="color:var(--orange);font-weight:700">${esc(c.report.level)} · 车况+电池检测</p>
+    <div class="report-detail">
+      <div class="rd"><span>事故项</span><span>70项检测 · ${esc(c.report.accident)}</span></div>
+      <div class="rd"><span>泡水项</span><span>31项检测 · ${esc(c.report.flood)}</span></div>
+      <div class="rd"><span>火烧项</span><span>23项检测 · ${esc(c.report.fire)}</span></div>
+      <div class="rd"><span>非事故 / 非火烧 / 非泡水</span><span>已检测</span></div>
+    </div><button class="primary" data-act="closeSheet">我知道了</button>`);
+}
+function showShopList(){
+  openSheet(`<h3>选择门店</h3><p>同一套微店，多分店独立内容</p>`+
+    Object.values(SHOPS).map(s=>`<div class="shop-option" data-act="switchShop" data-shop="${s.id}">
+      <span class="i">${ICONS.pin}</span><span class="t"><b>${esc(s.name)}</b><span>${esc(s.fullAddress)} · 在售${s.stock}辆</span></span>${s.id===state.shopId?'<span style="color:var(--orange)">✓</span>':''}</div>`).join(''));
+}
+function openGallery(i){
+  state.gallery=i;
+  $('#galleryImg').src=currentCar().photos[i];
+  $('#galleryNum').textContent=(i+1)+' / '+currentCar().photos.length;
+  $('#gallery').classList.add('show');
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el) return;
+  const act=el.dataset.act;
+  if(act==='back'){ state.view='home'; render(); }
+  else if(act==='openCar'){ state.carIndex=+el.dataset.index; state.view='detail'; render(); }
+  else if(act==='call'){ e.stopPropagation(); showCall(); }
+  else if(act==='ask'){ e.stopPropagation(); showAsk(); }
+  else if(act==='askConfig'){ showAsk(); }
+  else if(act==='fullReport'){ showReport(); }
+  else if(act==='shopList'){ e.stopPropagation(); showShopList(); }
+  else if(act==='switchShop'){
+    state.shopId=el.dataset.shop; state.carIndex=0; state.view='home';
+    const u=new URL(location.href); u.searchParams.set('shop',state.shopId); history.replaceState(null,'',u);
+    closeSheet(); render(); toast('已切换至'+currentShop().short);
+  }
+  else if(act==='closeSheet'){ closeSheet(); }
+  else if(act==='submit'){ closeSheet(); toast('询价已提交，顾问会尽快联系您'); }
+  else if(act==='gallery'){ openGallery(+el.dataset.index||0); }
+  else if(act==='galleryClose'){ $('#gallery').classList.remove('show'); }
+  else if(act==='galleryPrev'||act==='galleryNext'){
+    const n=currentCar().photos.length;
+    state.gallery=(state.gallery+(act==='galleryNext'?1:n-1))%n;
+    openGallery(state.gallery);
+  }
+});
+$('#mask').addEventListener('click',e=>{ if(e.target===$('#mask')) closeSheet(); });
+
+const params=new URLSearchParams(location.search);
+if(params.get('shop')&&SHOPS[params.get('shop')]) state.shopId=params.get('shop');
+// 支持直接打开详情页：index.html?shop=main#car-1
+const hashMatch=location.hash.match(/^#car-(\d+)$/);
+if(hashMatch){ state.carIndex=Math.min(+hashMatch[1],currentShop().cars.length-1); state.view='detail'; }
+render();
+</script>
+</body>
+</html>
