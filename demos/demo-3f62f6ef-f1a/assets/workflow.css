@@ -1,0 +1,326 @@
+.workflow-tabs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.workflow-tabs .btn { min-height: 34px; padding: 5px 13px; font-size: 13px; }
+.workflow-tabs .btn[aria-pressed="true"] { color: #fff; background: var(--primary); border-color: var(--primary); }
+.workflow-tabs.underline { gap: 4px; margin: 0; }
+.workflow-tabs.underline .btn { min-height: 31px; padding: 4px 9px; border-width: 0 0 2px; border-radius: 0; }
+.workflow-tabs.underline .btn[aria-pressed="true"] { color: var(--primary); background: transparent; }
+.workflow-tabs.small { margin: 0; gap: 4px; }
+.workflow-tabs.small .btn { min-height: 28px; padding: 3px 8px; }
+.workflow-tabs.small .btn[aria-pressed="true"] { color: var(--ink); background: #eef1f6; border-color: #eef1f6; }
+.workflow-panel-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.workflow-panel-top > h2 { margin: 0; }
+.workflow-date { display: flex; justify-content: center; align-items: center; gap: 5px; color: #55647f; white-space: nowrap; }
+.workflow-date label { display: grid; padding: 1px 5px; font-size: 16px; }
+.workflow-date label > * { grid-area: 1 / 1; }
+.workflow-date input { width: 100%; opacity: 0; cursor: pointer; }
+.workflow-date:has(:focus-visible) { outline: 2px solid var(--info); outline-offset: 3px; }
+.workflow-date .btn { min-height: 28px; }
+.workflow-compact-fields .control { width: auto; min-height: 30px; height: 34px; max-width: 171px; font-size: 12px; }
+.workflow-patients { min-height: 80px; margin-bottom: 9px; padding: 15px 16px 18px; box-shadow: 0 2px 4px rgb(18 38 63 / 6%); }
+.workflow-patient-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; padding: 9px 9px 18px; }
+.workflow-patient-tile { min-width: 0; max-width: 290px; color: #52636a; font-size: 13px; line-height: 1.8; }
+.patient-time, .patient-core, .patient-notes, .patient-owner { min-height: 34px; margin-bottom: 4px; border-radius: 4px; background: #ecf2f4; }
+.returning .patient-time, .returning .patient-core, .returning .patient-notes, .returning .patient-owner { background: #edf6e4; }
+.patient-time { padding: 5px 9px; text-align: right; }
+.patient-core, .patient-notes { padding: 7px 9px; }
+.patient-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 16px; font-weight: 600; color: #222; }
+.patient-line .patient-name { color: #171717; font-size: 17px; font-weight: 600; padding-left: 0; }
+.patient-line .patient-name:hover { color: var(--primary); }
+.patient-badge, .patient-taken { padding: 1px 5px; border-radius: 4px; color: white; font-size: 11px; line-height: 1.45; font-weight: 400; background: #34c38f; }
+.patient-taken { align-self: flex-start; margin-left: auto; background: #6b7072; }
+.patient-contacts { display: flex; gap: 8px; }
+.patient-contacts span { color: #de7196; }
+.patient-products { margin: 3px 0; padding: 7px 4px; border-block: 1px dashed #d4dcdf; text-align: center; }
+.patient-times { display: flex; justify-content: space-between; }
+.patient-owner { display: grid; place-items: center; }
+.workflow-schedule { padding: 9px 10px; }
+.workflow-schedule .snapshot-grid { margin: 0; }
+.workflow-schedule td { height: 55px; min-width: 100px; white-space: normal; background: #f0f0f0; border: 2px solid #fff; text-align: center !important; }
+.workflow-schedule td[rowspan] { width: 9%; font-weight: 600; }
+.workflow-flow-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 20px 18px; margin-bottom: 10px; }
+.workflow-flow-metrics strong { color: #4d639a; font-size: 16px; font-weight: 500; }
+.workflow-flow-metrics span { font-size: 12px; }
+.workflow-flow { min-height: 580px; padding: 12px 12px 20px; }
+.workflow-flow .workflow-date { margin-block: 12px 5px; }
+.workflow-flow .snapshot-grid .data-table td, .workflow-flow .snapshot-grid .data-table th { min-width: 53px; text-align: center !important; }
+.workflow-flow .snapshot-grid td { height: 51px; }
+.flow-legend { display: flex; gap: 9px; align-items: center; font-size: 12px; }
+.flow-legend span::before, .flow-dot { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 50%; background: #5668dc; vertical-align: -1px; }
+.flow-dot { display: block; margin: 0 auto 5px; }
+.flow-dot.inactive { background: #b6b7b9; }
+.flow-legend span:nth-child(2)::before { background: #ee6171; }
+.flow-legend span:nth-child(3)::before { background: #b6b7b9; }
+.workflow-home-dashboard { min-height: 520px; padding: 14px; }
+.workflow-front-nav { margin-bottom: 9px; }
+.workflow-front-nav .workflow-tabs { margin: 0; }
+.workflow-front-nav .workflow-tabs:not(.small) > .btn { min-width: 100px; min-height: 32px; background: #fff; color: var(--primary); }
+.workflow-front-nav .workflow-tabs:not(.small) > .btn[aria-pressed="true"] { background: var(--primary); color: #fff; }
+.workflow-search, .workflow-dialog-search { display: flex; align-items: center; gap: 4px; }
+.workflow-search .control { width: min(260px, 30vw); height: 30px; font-size: 12px; }
+.workflow-front-calendar, .workflow-orders, .workflow-front-cards { min-height: 540px; padding: 0 16px 18px; margin-bottom: 0; }
+.front-calendar-header { min-height: 39px; border-bottom: 1px solid #eef1f5; }
+.workflow-front-calendar .workflow-date { margin-inline: auto; }
+.workflow-time-grid thead th { padding-block: 5px; height: 30px; border: 0; color: #596166; font-weight: 500; }
+.workflow-time-grid tbody td { border-inline: 0; height: 43px; vertical-align: middle; }
+.workflow-time-grid th:first-child, .workflow-time-grid td:first-child { width: 152px; }
+.workflow-time-grid small { display: block; }
+.slot-patients { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.workflow-slot { min-width: 143px; min-height: 40px; text-align: left; padding: 5px 7px; color: #4f5c73; background: #e9f1ff; border: 1px solid transparent; border-radius: 3px; }
+.workflow-slot > span { padding: 1px 5px; margin-right: 2px; background: #43c6bc; color: #fff; font-size: 11px; border-radius: 3px; }
+.workflow-slot:hover { border-color: #b7cae2; }
+.workflow-orders { padding-top: 12px; }
+.workflow-orders .control { width: auto; height: 30px; }
+.workflow-orders .snapshot-grid { margin-top: 12px; }
+.workflow-front-cards { padding-top: 7px; }
+.workflow-front-cards h2 { font-size: 14px; font-weight: 500; margin: 10px 0; }
+.workflow-card-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.workflow-money-card { display: block; min-height: 108px; padding: 11px 12px; text-align: left; color: var(--ink); background: #fff; border: 1px solid #eef0f5; border-radius: 4px; box-shadow: 0 2px 4px rgb(18 38 63 / 5%); }
+.workflow-money-card:hover { border-color: #c6d2ed; }
+.workflow-money-card strong { display: inline-block; margin: 0 6px 7px 0; }
+.workflow-money-card div { padding: 2px 0; color: #74788d; }
+.workflow-money-card .money-amount { color: #d94b60; font-size: 16px; font-weight: 600; }
+.masked-phone { font-size: 12px; }
+.workflow-doctor-list { min-height: 590px; padding: 21px 22px; }
+.workflow-doctor-list > h2 { font-size: 15px; margin: 12px 0; font-weight: 500; }
+.workflow-doctor-list .workflow-date { margin-bottom: 12px; }
+.workflow-doctor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 17px; }
+.workflow-doctor-card { min-height: 165px; position: relative; padding: 13px; display: grid; justify-items: center; align-content: start; gap: 3px; border: 1px solid #f3f4f7; box-shadow: 0 2px 10px rgb(35 44 82 / 6%); }
+.workflow-doctor-card > .btn { width: 100%; margin-top: 7px; color: #3393c3; background: #edf7fe; }
+.workflow-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #6e70b0; background: #e3e0fc; }
+.doctor-untriaged { position: absolute; right: 10px; top: 10px; padding: 2px 4px; font-size: 11px; color: #61a8cc; background: #eef8ff; border-radius: 2px; }
+.workflow-record { min-height: 610px; background: #fff; padding: 0 20px 20px; box-shadow: 0 3px 9px rgb(20 41 59 / 5%); }
+.workflow-record-title { min-height: 47px; margin: 0 -20px 12px; padding: 8px 14px; background: #f5f7f9; }
+.workflow-record-title h1 { margin: 0; font-size: 17px; font-weight: 500; }
+.workflow-record header h2 { color: #35aebd; font-size: 15px; font-weight: 500; }
+.workflow-record-section { padding: 16px 0 0; }
+.workflow-record-section h2 { margin-bottom: 8px; font-size: 15px; font-weight: 500; }
+.workflow-warning { margin: 8px 0; padding: 9px 12px; color: #b44555; background: #f8e1e5; }
+.workflow-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; margin: 0; }
+.workflow-fields.one { grid-template-columns: 1fr; }
+.workflow-fields.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.workflow-fields > div { display: grid; grid-template-columns: minmax(75px, 1fr) minmax(0, 2fr); gap: 7px; align-items: center; min-height: 27px; min-width: 0; }
+.workflow-fields dt, .workflow-fields dd { margin: 0; padding-block: 4px; }
+.workflow-fields dt { padding-right: 4px; text-align: right; }
+.workflow-fields dd { min-height: 27px; border-bottom: 1px solid #eff1f3; overflow-wrap: anywhere; }
+.workflow-fields dd .btn { min-height: 23px; margin-left: 6px; padding: 1px 5px; }
+.workflow-record-section .workflow-fields.one { max-width: 440px; }
+
+.workbench-shell { --sidebar-width: 192px; }
+.workbench-shell .side, .workbench-shell .top-button.toggle { display: none; }
+.workbench-shell .topbar { background: #252d3d; }
+.workbench-shell .top-button { color: #e5eafa; }
+.workbench-shell .top-button.active { color: #76a5df; }
+.workbench-shell .brand { background: transparent; }
+.workbench-shell .main { margin-left: 0; padding: var(--top-height) 0 0; }
+.clinic-workbench { min-height: calc(100vh - var(--top-height)); background: #f5f7fa; }
+.work-toolbar { display: flex; gap: 6px; align-items: center; overflow: auto; padding: 9px 14px; background: #fff; }
+.work-toolbar .btn { min-height: 49px; padding-inline: 11px; border-radius: 3px; }
+.work-queue-counts { display: flex; gap: 18px; padding: 0 11px; }
+.work-queue-counts span { display: grid; justify-items: center; gap: 2px; white-space: nowrap; }
+.work-queue-counts strong { font-size: 16px; font-weight: 500; }
+.work-columns { display: grid; grid-template-columns: minmax(285px, 1fr) minmax(0, 2fr); align-items: start; gap: 16px; padding: 15px 16px 22px; }
+.work-sidebar { display: grid; gap: 16px; min-width: 0; }
+.work-browse { display: flex; justify-content: space-between; align-items: center; gap: 9px; min-height: 54px; padding: 10px 13px; background: #fff; }
+.work-browse strong { color: #cf5367; font-weight: 500; white-space: nowrap; }
+.work-browse span { color: #73777c; font-size: 12px; }
+.work-browse .btn { color: #329e7d; background: #edfaf5; }
+.work-patient { position: relative; display: grid; grid-template-columns: minmax(164px, .7fr) minmax(0, 1fr); min-height: 174px; background: #fff; }
+.work-patient > div:first-child { position: relative; padding: 20px 14px; background: linear-gradient(95deg, #cbd6e3, #edf2f8); }
+.work-patient > div:first-child .status { position: absolute; top: 12px; right: 12px; color: #fff; background: #e95d70; }
+.work-patient strong { display: block; margin: 6px 0; font-size: 16px; font-weight: 500; }
+.work-patient .workflow-fields { padding: 16px 9px; align-content: center; }
+.work-patient .workflow-fields > div { display: block; line-height: 1.3; }
+.work-patient .workflow-fields dt { text-align: left; }
+.work-patient .workflow-fields dd { min-height: 10px; min-width: 0; }
+.work-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.work-pane { min-height: 125px; padding: 15px; background: #fff; }
+.work-pane h3 { font-size: 14px; margin: 0 0 6px; }
+.work-pane > .workflow-fields div { display: flex; gap: 4px; border-bottom: 1px solid #f2f3f6; }
+.work-pane > .workflow-fields dd { border-bottom: 0; }
+.work-chart-space { height: 95px; }
+.work-record { display: grid; grid-template-columns: 146px minmax(0, 1fr); min-height: 610px; background: #fff; }
+.work-record-dates { display: grid; justify-items: start; align-content: start; gap: 7px; padding: 13px; }
+.work-record-dates .btn { color: #495057; }
+.work-record-dates .btn.current { color: var(--primary); }
+.work-sheet { min-width: 0; padding: 14px 22px 30px 12px; }
+.work-sheet h1 { font-size: 19px; font-weight: 400; margin: 9px 0; text-align: center; }
+.work-sheet-tools { display: flex; justify-content: end; gap: 6px; margin-bottom: 5px; }
+.work-sheet .workflow-fields > div { min-height: 40px; border-bottom: 1px solid #f0f1f4; }
+.work-sheet .workflow-fields dt { text-align: left; }
+.work-sheet .workflow-fields dd { border: 0; }
+.work-sheet-tools:last-child { margin-top: 8px; }
+
+#dialog.workflow-modal, #sub-dialog.workflow-modal { width: min(610px, calc(100vw - 30px)); max-height: calc(100dvh - 36px); overflow: auto; padding: 0; border: 0; border-radius: 5px; color: var(--ink); background: #fff; box-shadow: 0 16px 55px rgb(16 24 42 / 24%); }
+#dialog.workflow-wide, #sub-dialog.workflow-wide { width: min(1100px, calc(100vw - 40px)); }
+#dialog.workflow-drawer { position: fixed; inset: 0 0 0 auto; margin: 0; max-width: none; width: min(1100px, 58vw); height: 100dvh; max-height: none; border-radius: 0; }
+#dialog.workflow-drawer[open] { display: flex; flex-direction: column; }
+#dialog.workflow-drawer > .modal-body { min-height: 0; flex: 1; overflow: auto; }
+#dialog.workflow-print, #sub-dialog.workflow-print { background: #efeff1; }
+#dialog.workflow-modal::backdrop, #sub-dialog.workflow-modal::backdrop { background: rgb(0 0 0 / 42%); }
+.workflow-modal h3 { margin: 10px 0; font-size: 15px; font-weight: 500; }
+.workflow-dialog-label { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 2.2fr); align-items: center; gap: 8px; margin-bottom: 7px; max-width: 620px; }
+.workflow-dialog-label .control { height: 31px; }
+.workflow-dialog-label textarea.control { min-height: 58px; height: auto; resize: vertical; }
+.workflow-dialog-label input[type=file] { padding: 3px 6px; height: auto; }
+.workflow-required { color: #dc5668; font-weight: 400; }
+.clinic-line-editor { margin-top: 16px; }
+.clinic-line-editor .workflow-table input[type=number] { width: 94px; min-width: 0; padding-inline: 7px; }
+.clinic-line-editor .workflow-table td { vertical-align: middle; }
+.clinic-attachments { margin-top: 8px; }
+.work-note-form .workflow-dialog-label { grid-template-columns: 78px minmax(0, 1fr); max-width: none; }
+.work-note-form .workflow-dialog-label textarea.control { min-height: 39px; }
+.exam-result-fields { padding: 8px 13px; }
+.exam-result-fields .exam-measurement { display: block; margin: 0; max-width: none; }
+.exam-measurement span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.exam-result-fields .workflow-table td { min-width: 110px; }
+.exam-result-fields .workflow-table .control { width: 100%; }
+.clinic-config-check { min-height: 32px; }
+.workflow-patient-picker-row { display: flex; gap: 8px; align-items: center; }
+.workflow-patient-picker-row .control { flex: 1; min-width: 0; }
+.clinic-patient-create { display: grid; gap: 8px; }
+.clinic-creation-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 12px; }
+.clinic-creation-row > span { text-align: right; color: #626971; }
+.clinic-creation-row > div { display: flex; align-items: center; gap: 6px; }
+.clinic-creation-control { flex: 1 1 0; min-width: 0; }
+.clinic-creation-control > span, .clinic-relationship input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.clinic-creation-control .control { width: 100%; min-height: 30px; resize: vertical; }
+.clinic-creation-row .row { white-space: nowrap; }
+.clinic-relationship span { display: inline-block; padding: 2px 9px; border: 1px solid #e4e8ec; border-radius: 2px; cursor: pointer; }
+.clinic-relationship input:checked + span { color: #28a884; border-color: #91d9c5; background: #effaf6; }
+.clinic-relationship input:focus-visible + span { outline: 2px solid var(--primary); }
+.clinic-visit-columns > section + section { border-left: 1px solid #edf0f3; padding-left: 14px; }
+.workflow-range-form.detailed > .workflow-dialog-label { max-width: 885px; grid-template-columns: 252px minmax(0, 1fr); }
+.clinic-requisition-page h2 { font-size: 15px; margin: 5px 0 14px; }
+.clinic-requisition-page form > .workflow-dialog-label { max-width: none; grid-template-columns: minmax(125px, 16%) minmax(0, 1fr); }
+.clinic-requisition-page input[readonly] { background: #f4f6f8; }
+.clinic-requisition-page .status { justify-self: start; background: #df606b; color: #fff; }
+.clinic-requisition-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #edf0f3; }
+.clinic-requisition-tabs .btn { font-size: 20px; padding: 12px; color: #495057; border-radius: 0; }
+.clinic-requisition-tabs .btn[aria-pressed=true] { color: var(--primary); border-bottom: 2px solid var(--primary); }
+.clinic-requisition-page [data-requisition-panel] input[type=number] { width: 115px; }
+.clinic-requisition-footer { margin: 22px 0 0 16%; }
+.clinic-staff-sort { min-height: 330px; border: 1px solid #edf0f3; }
+.clinic-staff-sort h3 { background: #f3f6f8; padding: 8px 10px; margin: 0; }
+.clinic-staff-sort > div { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 7px 10px; border-bottom: 1px solid #edf0f3; }
+.clinic-staff-sort .control { min-width: 0; width: 70px; height: 29px; text-align: center; }
+.clinic-opening-grid .data-table td { text-align: center; vertical-align: top; }
+.clinic-opening-grid .data-table th { text-align: center; }
+.clinic-opening-grid .data-table th, .clinic-opening-grid .data-table td { border: 1px solid #edf0f2; }
+.clinic-opening-grid .data-table th:nth-last-child(-n+2) { color: #c27585; }
+.clinic-opening-grid .workflow-schedule-value { min-height: 53px; }
+.clinic-opening-grid.opening-month .workflow-schedule-value { min-height: 32px; }
+.clinic-treatment-page { min-height: 78vh; background: linear-gradient(var(--surface, #f5f6fa) 42px, #e7eef2 42px); }
+.clinic-treatment-page .workflow-clinic-body { min-height: 0; padding-bottom: 25px; }
+.clinic-treatment-summary .workflow-fields dd { border-bottom-style: dotted; }
+.clinic-treatment-summary .status.yellow { color: #fff; background: #e7ba28; }
+.clinic-treatment-page .treatment-confirm { color: #38aeb6; border-color: #81cacf; border-radius: 20px; }
+
+@media print {
+  body:has(.workflow-print[open]) #app,
+  body:has(.workflow-print[open]) #feedback,
+  .workflow-print[open] .modal-head,
+  .workflow-print[open] .modal-foot { display: none !important; }
+  #dialog.workflow-print[open], #sub-dialog.workflow-print[open] { position: static; width: 100%; max-height: none; overflow: visible; box-shadow: none; }
+  .workflow-print[open]::backdrop { display: none; }
+}
+.workflow-search-actions { margin-bottom: 11px; }
+.workflow-drawer-columns, .workflow-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.workflow-drawer-banner { padding: 12px 10px; margin-bottom: 14px; color: #78592c; background: #fbf5e7; }
+.workflow-order-total { padding: 10px; text-align: right; font-size: 15px; }
+.workflow-dialog-search { margin-bottom: 10px; max-width: 440px; }
+.workflow-dialog-search .control { height: 30px; }
+.workflow-products { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 15px; }
+.workflow-products aside { display: grid; align-content: start; max-height: 65vh; overflow: auto; border-right: 1px solid #eff2f7; }
+.workflow-products aside .btn { justify-content: start; text-align: left; }
+.workflow-products .table-scroll { max-height: 58vh; }
+.workflow-paper { width: min(660px, 100%); min-height: 620px; margin: 5px auto; padding: 19px 22px; color: #222; background: #fff; box-shadow: 0 0 4px #afb2bb; }
+.workflow-paper h2 { text-align: center; font-size: 17px; }
+.workflow-paper .data-table { font-size: 11px; }
+.workflow-table td, .workflow-table th { padding: 7px 11px; }
+.work-electronic { min-height: 470px; padding: 6px 22px; }
+
+.workflow-clinic { color: #526069; background: #e9edf1; }
+.workflow-clinic .page-title { justify-content: flex-start; align-items: center; gap: 10px; min-height: 42px; padding: 2px 0 6px; background: var(--canvas); }
+.workflow-clinic .page-title h1 { font-size: 21px; font-weight: 400; }
+.workflow-clinic .page-title .crumb { font-size: 12px; }
+.workflow-clinic-body { min-height: 530px; padding: 3px 17px 17px; background: white; border: 1px solid #eef0f3; }
+.workflow-clinic-body > header { min-height: 55px; margin-bottom: 12px; border-bottom: 1px solid #edf1f3; }
+.workflow-clinic-body > header h2 { color: #47bdbe; font-size: 16px; font-weight: 500; }
+.workflow-legacy-tabs { min-height: 47px; padding: 0 5px; border-bottom: 1px solid #e4e8ed; }
+.workflow-clinic .workflow-tabs.underline .btn[aria-pressed="true"] { color: #456167; border-color: #48c7c4; }
+.workflow-clinic .btn.primary, .workflow-range-actions .btn.primary { color: #fff; background: #42c8c6; border-color: #42c8c6; }
+.workflow-clinic .snapshot-grid th { background: #f7f9fb; }
+.workflow-clinic h3 { font-size: 16px; margin-block: 11px 9px; font-weight: 500; }
+.workflow-queue-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.workflow-queue-panel { min-width: 0; padding: 10px 12px; border: 1px solid #edf2f4; background: #fcfdfe; }
+.workflow-queue-panel .workflow-panel-top { margin-bottom: 6px; }
+.workflow-queue-panel h3 { color: #48a9b3; margin: 0; }
+.workflow-inline-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 7px 0 11px; }
+.workflow-inline-tools .control { width: auto; }
+.workflow-inline-tools + h3 { border-top: 1px solid #edf1f3; padding-top: 15px; }
+.workflow-exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(183px, 1fr)); gap: 15px 20px; }
+.workflow-exam-card { display: flex; flex-direction: column; align-items: stretch; min-height: 196px; padding: 11px 12px; border: 1px solid #e5e8eb; border-radius: 2px; }
+.workflow-exam-card strong { font-size: 17px; color: #323538; }
+.workflow-exam-card p { margin: 7px 0 1px; }
+.workflow-exam-card small { margin-top: auto; padding: 7px 0 3px; }
+.workflow-exam-card .btn.primary { background: #3d99c6; border-color: #3d99c6; }
+.exam-item-name::before { content: ''; display: inline-block; height: 7px; width: 7px; margin-right: 5px; border-radius: 50%; background: #79a8dc; }
+.workflow-exam-order { margin: 12px 0; padding: 10px; color: #517ca6; background: #e2eff9; }
+.workflow-exam-result { margin-bottom: 10px; border: 1px solid #e8c1c6; }
+.workflow-exam-result summary { cursor: pointer; padding: 7px 10px; color: #fff; background: #d95e6e; }
+.workflow-exam-result .table-scroll { padding: 7px 10px; }
+.workflow-week-date { gap: 7px; padding: 10px 0; }
+.workflow-week-date strong { color: #6e99bf; font-size: 16px; font-weight: 500; }
+.workflow-roster-table { table-layout: fixed; min-width: 760px; }
+.workflow-roster-table th, .workflow-roster-table td { height: 74px; padding: 4px 5px; border: 1px solid #e9edf0; text-align: center; vertical-align: top; white-space: normal; }
+.workflow-roster-table thead th { height: 36px; font-size: 13px; vertical-align: middle; }
+.workflow-roster-table .weekend { color: #ca687c; }
+.workflow-schedule-value { width: 100%; min-height: 64px; padding: 4px; border: 0; color: #48545b; background: transparent; }
+.workflow-schedule-value:hover { background: #edf8fb; }
+.workflow-range-form { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 4px 0 13px; margin: 0 0 12px; border-bottom: 1px solid #eff1f3; }
+.workflow-range-form.detailed { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 10px; row-gap: 8px; padding: 5px 0 15px; }
+.workflow-range-field .control { width: 177px; height: 31px; font-size: 12px; }
+.workflow-range-field > span, .workflow-range-quick > span { min-width: 116px; text-align: right; }
+.workflow-range-field b { color: #ef6570; }
+.workflow-range-form.detailed .workflow-range-field, .workflow-range-quick { display: flex; align-items: center; gap: 10px; max-width: 825px; }
+.workflow-range-form.detailed .workflow-range-field .control { width: min(550px, 100%); }
+.workflow-range-form.detailed .workflow-range-actions { margin-left: 126px; }
+.workflow-range-actions { display: flex; gap: 5px; }
+.workflow-range-quick .btn { min-width: 63px; background: #edf0f2; }
+.workflow-trend { margin: 14px 0 20px; }
+.workflow-trend h3 { margin-top: 5px; }
+.workflow-trend p { margin: 0 0 3px; }
+.workflow-trend canvas { display: block; width: 100%; height: 390px; }
+.workflow-chart-tools { margin-bottom: 4px; }
+.workflow-pie-row { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 1fr); gap: 15px; align-items: center; }
+.workflow-pie { display: grid; place-items: center; justify-self: center; width: min(220px, 80%); aspect-ratio: 1; border-radius: 50%; }
+.workflow-pie::after { content: ''; width: 55%; aspect-ratio: 1; border-radius: 50%; background: #fff; }
+.workflow-radio-tabs .btn::before { content: ''; width: 12px; height: 12px; border-radius: 50%; border: 1px solid #6d8084; background: white; }
+.workflow-radio-tabs .btn[aria-pressed="true"]::before { border-color: #45a8af; background: radial-gradient(circle, #43b6b6 0 50%, #fff 51%); }
+
+@media (max-width: 1250px) {
+  .workflow-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .work-toolbar .btn { min-height: 40px; }
+  .work-columns { grid-template-columns: minmax(270px, 1fr) minmax(0, 1.6fr); }
+  .work-record { grid-template-columns: 112px minmax(0, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .workflow-fields.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workflow-front-nav .workflow-tabs:not(.small) > .btn { min-width: 65px; }
+  .work-columns { grid-template-columns: 1fr; }
+  #dialog.workflow-drawer { width: min(760px, 90vw); }
+}
+
+@media (max-width: 570px) {
+  .workflow-card-grid, .workflow-drawer-columns, .workflow-form-grid { grid-template-columns: 1fr; }
+  .workflow-tabs .btn { padding-inline: 7px; }
+  .workflow-products { grid-template-columns: 1fr; }
+  .workflow-products aside { display: flex; flex-wrap: wrap; }
+  .workflow-flow-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workflow-search .control { width: min(220px, 60vw); }
+  .work-record { grid-template-columns: 1fr; }
+  .work-record-dates { display: flex; flex-wrap: wrap; }
+  .workflow-queue-grid { grid-template-columns: 1fr; }
+  .workflow-range-form.detailed .workflow-range-actions { margin-left: 0; }
+}
