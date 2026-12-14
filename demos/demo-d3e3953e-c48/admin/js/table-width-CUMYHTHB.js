@@ -1,0 +1,1 @@
+function t(t,e=0){return t.reduce(((t,e)=>{if(!1===e.showFlag)return t;const r="number"==typeof e.width?e.width:/^\d+(?:\.\d+)?(?:px)?$/.test(e.width??"")?Number.parseFloat(e.width):0;return t+(Number.isFinite(r)&&r>0?r:0)}),e)}export{t};

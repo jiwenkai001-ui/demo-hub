@@ -1,0 +1,1 @@
+import{r as t,y as e,z as n}from"./index-qzr2c4ht.js";let a=null;function r(){const r=function(){if(a)return a;let t=20;try{t=(e?e():n()).statusBarHeight||t}catch{}return a={statusBarHeight:t,navBarHeight:44,menuButtonRect:null},a}();return{statusBarHeight:t(r.statusBarHeight),navBarHeight:t(r.navBarHeight),menuButtonRect:t(r.menuButtonRect)}}export{r as u};

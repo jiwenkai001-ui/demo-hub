@@ -1,0 +1,1 @@
+import{w as t,aq as r}from"./index-BzJnc_vJ.js";import{q as n}from"./@vue-DHr8VIQC.js";function o(){const o=t();function s(t){if(o.administratorFlag)return!0;const r=o.getPointList;return!!r&&r.some((r=>r.webPerms===t))}return{hasPerm:s,canViewCost:n((()=>s(r.COST_QUERY))),canExport:n((()=>s(r.EXPORT)))}}export{o as u};

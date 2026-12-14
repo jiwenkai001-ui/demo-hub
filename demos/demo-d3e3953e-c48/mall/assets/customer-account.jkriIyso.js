@@ -1,0 +1,1 @@
+import{G as a,Z as o,a4 as s}from"./index-qzr2c4ht.js";function n(a){o({title:"退出登录",content:"确认退出当前账号？",success:async({confirm:o})=>{o&&(await a.logout(),s({url:"/pages/login/login"}))}})}function e(){a({url:"/pages-sub/page/index?pageCode=PRIVACY"})}export{n as c,e as o};

@@ -1,0 +1,1 @@
+import{X as a,r as n,aH as r}from"./index-qzr2c4ht.js";async function i(n){try{await n()}finally{a()}}function t(a){const i=n(!1);return{refreshing:i,refresh:async function(){if(!i.value){i.value=!0;try{await a()}finally{await r(),i.value=!1}}}}}export{i as r,t as u};

@@ -1,0 +1,1 @@
+import{a8 as r,Z as n,V as t}from"./index-qzr2c4ht.js";import{m as e}from"./order-api.C88PwS0t.js";function a(t){return(null==t?void 0:t.code)===r.ORDERING_WINDOW_CLOSED&&(n({title:"暂时无法下单",content:t.message,showCancel:!1,confirmText:"知道了"}),!0)}async function o(){try{return await e.checkOrderingWindow(),!0}catch(r){return a(r)||t(r,"无法检查下单时间，请稍后重试"),!1}}export{o as c,a as s};

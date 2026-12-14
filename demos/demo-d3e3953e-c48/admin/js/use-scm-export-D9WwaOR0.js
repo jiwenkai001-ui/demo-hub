@@ -1,0 +1,1 @@
+import{aK as t,q as n}from"./@vue-DHr8VIQC.js";function o(o){const e=o??t({exporting:!1}),r=n((()=>e.exporting));return t({exporting:r,run:async function(t){if(e.exporting)return;e.exporting=!0;const n=Date.now();try{await t()}finally{const t=300-(Date.now()-n);t>0&&await new Promise((n=>setTimeout(n,t))),e.exporting=!1}}})}export{o as u};

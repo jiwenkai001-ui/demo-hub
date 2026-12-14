@@ -1,0 +1,1 @@
+import{p as r}from"./index-BzJnc_vJ.js";const e={query:(e,n)=>r("/scm/inventory/unit/correction/query",e,n),apply:e=>r("/scm/inventory/unit/correction/apply",e),approve:e=>r("/scm/inventory/unit/correction/approve",e),reject:e=>r("/scm/inventory/unit/correction/reject",e)};export{e as i};

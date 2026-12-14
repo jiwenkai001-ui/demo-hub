@@ -1,0 +1,1 @@
+import{D as t}from"./decimal.js-BiPv76Cs.js";function s(t){const s=t;return s?.data?.msg??s?.response?.data?.msg??s?.message??"操作失败，请刷新后重试"}function n(s){if(null==s||""===s)return"—";try{const n=new t(s);return n.isFinite()?n.toFixed():"—"}catch{return"—"}}export{n as q,s};

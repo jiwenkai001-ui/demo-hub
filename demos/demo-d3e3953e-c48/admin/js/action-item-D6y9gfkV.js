@@ -1,0 +1,1 @@
+function e(e,d=!0){return e.filter((e=>!e.hidden)).map((e=>{const a=d&&!1!==e.authorized;return{...e,authorized:a,disabled:e.disabled||!a,disabledReason:a?e.disabledReason:"暂无操作权限，请联系管理员"}}))}export{e as r};

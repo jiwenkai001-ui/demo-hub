@@ -1,0 +1,1 @@
+import{w as n}from"./index-BzJnc_vJ.js";import{e as t}from"./finance-const-BnKHRVEa.js";function r(){const r=n();function o(n){if(r.administratorFlag)return!0;const t=r.getPointList;return t?.some((t=>t.webPerms===n))??!1}return{hasPermission:o,canExport:()=>o(t.EXPORT)}}export{r as u};

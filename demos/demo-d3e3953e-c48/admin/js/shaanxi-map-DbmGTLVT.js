@@ -1,0 +1,1 @@
+const n=61e4,r=[108.93984,34.34127];let t;function e(){return t??=fetch("./screen/shaanxi.json").then((n=>{if(!n.ok)throw new Error("陕西省底图加载失败，请重试。");return n.json()})).catch((n=>{throw t=void 0,n}))}export{n as S,r as X,e as l};

@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  color: #192e25;
+  background: #f2f6ee;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 44px 28px;
+}
+.hero {
+  overflow: hidden;
+  border-radius: 12px;
+  background:
+    linear-gradient(90deg, #102e24 0%, #143d2bc0 53%, #143d2b12 100%),
+    url('./media/harvest.webp') center 57% / cover;
+  color: #fff;
+}
+.hero-content {
+  max-width: 580px;
+  padding: clamp(30px, 6vw, 70px);
+}
+.brand {
+  margin: 0 0 24px;
+  color: #d7ebbd;
+  font-size: 14px;
+  letter-spacing: 0.09em;
+}
+h1 {
+  margin: 0;
+  font:
+    700 clamp(36px, 6vw, 68px) / 1.13 'Noto Serif SC',
+    'Songti SC',
+    SimSun,
+    serif;
+}
+.intro {
+  max-width: 330px;
+  margin: 20px 0 0;
+  color: #eff6e9;
+  line-height: 1.75;
+}
+.entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.entries a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 21px 22px;
+  border: 1px solid #c6d8bd;
+  border-radius: 8px;
+  color: #174735;
+  background: #fff;
+  text-decoration: none;
+}
+.entries a:hover {
+  background: #e4efdb;
+  border-color: #6c9c6c;
+}
+.entries strong {
+  display: block;
+  font-size: 17px;
+}
+.entries small {
+  display: block;
+  margin-top: 6px;
+  color: #4b6156;
+  font-size: 14px;
+}
+.arrow {
+  font-size: 25px;
+}
+.steps {
+  padding: 12px 0 21px;
+}
+h2 {
+  font-size: 18px;
+  margin: 16px 0 13px;
+}
+ol {
+  margin: 0;
+  padding-left: 24px;
+  line-height: 1.8;
+}
+li + li {
+  margin-top: 4px;
+}
+footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding-top: 16px;
+  border-top: 1px solid #c6d8bd;
+  color: #4b6156;
+  font-size: 14px;
+}
+button {
+  padding: 8px 13px;
+  border: 1px solid #a5bd9c;
+  border-radius: 6px;
+  color: #174735;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover {
+  background: #e4efdb;
+}
+button:disabled {
+  cursor: wait;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #397550;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 16px 16px 24px;
+  }
+  .entries {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

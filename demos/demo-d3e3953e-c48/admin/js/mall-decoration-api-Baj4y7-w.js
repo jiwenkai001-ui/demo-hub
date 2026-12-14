@@ -1,0 +1,1 @@
+import{p as a,g as e}from"./index-BzJnc_vJ.js";const o={page:(a,o)=>e(`/scm/mall-admin/decoration/page/${a}`,{},o),savePage:e=>a("/scm/mall-admin/decoration/page",e),publishPage:(e,o)=>a("/scm/mall-admin/decoration/page/publish",{pageCode:e,version:o}),store:a=>e("/scm/mall-admin/decoration/store",{},a),saveStore:e=>a("/scm/mall-admin/decoration/store",e)};export{o as m};

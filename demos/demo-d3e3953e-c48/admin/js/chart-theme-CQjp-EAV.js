@@ -1,0 +1,1 @@
+const a={primary:"#00B96B",secondary:"#1677FF",warning:"#FA8C16",cyan:"#13C2C2",purple:"#722ED1",axisText:"#4E5969",splitLine:"#E5E6EB"},r=[a.primary,a.secondary,a.warning,a.cyan,a.purple],n="280px";export{n as R,a,r as b};

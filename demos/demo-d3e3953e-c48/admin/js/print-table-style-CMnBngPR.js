@@ -1,0 +1,1 @@
+const e="\ntable{box-sizing:border-box;width:100%;table-layout:fixed;border-collapse:collapse;border:.5pt solid #000;}\nth,td{box-sizing:border-box;border:.5pt solid #000;padding:4px 6px;text-align:center;vertical-align:middle;overflow-wrap:anywhere;}\nthead{display:table-header-group;}\ntr{break-inside:avoid;}\n";export{e as P};

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>鲜蔬源 · 业务演示</title>
+    <link rel="stylesheet" href="./demo.css" />
+    <script type="module" src="./landing.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div class="hero-content">
+          <p class="brand">鲜蔬源智慧供应链</p>
+          <h1>从客户订货<br />到财务入账</h1>
+          <p class="intro">在同一浏览器打开两个入口，演示同一张订单如何从客户送到后台处理。</p>
+        </div>
+      </header>
+      <nav class="entries" aria-label="演示入口">
+        <a href="./mall/index.html#/" target="xsy-demo-mall">
+          <span><strong>打开客户订货端</strong><small>浏览 3 个分类、20 个商品，提交订单并查看实发结果</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="./admin/index.html#/home" target="xsy-demo-admin">
+          <span><strong>打开管理后台</strong><small>维护档案、履约核价、办理退货与收付款对账</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+      <section class="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">演示顺序</h2>
+        <p>想直接看实重、少拣、缺货和多拣，在后台打开示例订单 XS-YL-006。计件订单可按下面的步骤现场操作。</p>
+        <ol>
+          <li>客户加购上海青和菜心，使用预置地址提交订单。</li>
+          <li>后台确认订单，进入「采购订单」新建采购单，选择模拟供应商01和模拟仓库01，添加商品并保存。在详情中填写实采并结束采购。</li>
+          <li>进入「采购收货」核验对应的收货单，在「库存流水」和「应付明细」查看入库量和采购应付。快速演示可直接核验预置单 SH-DEMO-001。</li>
+          <li>打开对应的分拣任务，保存实拣数量并完成任务。回到「销售订单」登记送货，在「库存流水」查看采购入库和销售出库。</li>
+          <li>在销售订单核价并确认，到「应收明细」查看入账结果。切回客户订货端查看进度。</li>
+          <li>可继续登记收付款和账期对账，也可以在「销售管理」办理退货和退款。</li>
+        </ol>
+      </section>
+      <footer>
+        <span>演示数据仅保存在当前浏览器。</span>
+        <button id="reset" type="button">重置演示数据</button>
+        <span id="reset-status" role="status"></span>
+      </footer>
+    </main>
+  </body>
+</html>

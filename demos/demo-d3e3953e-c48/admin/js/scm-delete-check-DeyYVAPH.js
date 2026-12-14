@@ -1,0 +1,1 @@
+import{b as e}from"./ant-design-vue-D72xcnQq.js";function n(n,t){const o=t.references.map((({name:e,count:n,unit:t})=>`${e} ${n} ${t}`)).join("、");e.warning({key:"scm-delete-restricted",content:`${n}暂不能删除，限制删除的关联有 ${o}。`,duration:5})}export{n as w};

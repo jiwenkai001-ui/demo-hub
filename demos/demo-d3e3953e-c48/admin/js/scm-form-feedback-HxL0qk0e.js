@@ -1,0 +1,1 @@
+import{b as o}from"./ant-design-vue-D72xcnQq.js";function r(r,e){const n=r?.errorFields??[],s=n.map((o=>o.errors?.[0]??o.name.join("."))).filter(Boolean);o.error(s.length?s.join("；"):"请检查表单填写");const i=n[0]?.name;i&&e?.scrollToField(i)}export{r as n};

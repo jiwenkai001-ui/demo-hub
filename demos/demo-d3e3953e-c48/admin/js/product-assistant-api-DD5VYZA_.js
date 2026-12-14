@@ -1,0 +1,1 @@
+import{p as o,g as t}from"./index-BzJnc_vJ.js";const e={list:(t,e)=>o("/scm/product/uom/list",t,e),options:o=>t("/scm/product/uom/options",{},o),add:t=>o("/scm/product/uom/add",t),update:t=>o("/scm/product/uom/update",t),delete:(t,e)=>o("/scm/product/uom/delete",{uomId:t,version:e}),batchDelete:t=>o("/scm/product/uom/batch/delete",{items:t})};export{e as p};

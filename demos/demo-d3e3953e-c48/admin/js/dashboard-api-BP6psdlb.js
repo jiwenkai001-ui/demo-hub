@@ -1,0 +1,1 @@
+import{g as r}from"./index-BzJnc_vJ.js";const s={suppressGlobalErrorMessage:!0},o={todo:()=>r("/scm/dashboard/todo",{},s),overview:()=>r("/scm/dashboard/overview",{},s),trend:(o,a)=>r("/scm/dashboard/trend",{metric:o,range:a},s),ranking:(o,a=5)=>r("/scm/dashboard/ranking",{dimension:o,limit:a},s),inventoryHealth:()=>r("/scm/dashboard/inventory-health",{},s)};export{o as s};

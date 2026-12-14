@@ -1,0 +1,1 @@
+import{ax as e,bs as i,at as t}from"./@vue-DHr8VIQC.js";function a(a,n){function s(){a(window.matchMedia("(max-width: 768px)").matches)}e((()=>{s(),window.addEventListener("resize",s)})),i(n,s),t((()=>window.removeEventListener("resize",s)))}export{a as u};

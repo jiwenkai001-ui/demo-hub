@@ -1,0 +1,1 @@
+function n(n){const t=Array.isArray(n)?n.find((n=>null!==n)):n;return"string"==typeof t?t.trim():""}function t(t,r){const o={};for(const[i,s]of Object.entries(r)){const r=n(t[i]),c=""!==r&&(null===s||s.includes(r));o[i]=c?r:void 0}return o}function r(t,r="id"){const o=n(t[r]);return/^\d{1,19}$/.test(o)?o:void 0}export{t as a,r as d};

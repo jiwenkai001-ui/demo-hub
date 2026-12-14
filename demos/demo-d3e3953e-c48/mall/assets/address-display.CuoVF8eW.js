@@ -1,0 +1,1 @@
+function e(e){return String(e??"").replace(/([\u3400-\u9fff])\s+/g,"$1").replace(/\s+([\u3400-\u9fff])/g,"$1").trim()}function r(r){return e([r.provinceName,r.cityName,r.districtName,r.detailAddress].filter(Boolean).join(" "))}export{e as c,r as f};
