@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#e1251b">
+<meta name="description" content="二手车管理系统专业版 - 车源管理、智能定价、车况查询、同行协作与金融风控一体化工作台">
+<title>二手车管理系统专业版</title>
+<style>
+/* ============ 二手车管理系统专业版 · 样式 ============ */
+:root{
+  --brand:#e1251b;
+  --brand-dark:#c21810;
+  --brand-light:#fff1f0;
+  --orange:#ff7a1a;
+  --bg:#f4f5f7;
+  --card:#ffffff;
+  --text:#1f2329;
+  --sub:#8a9099;
+  --line:#eceef1;
+  --green:#18a058;
+  --blue:#2f6bff;
+  --radius:14px;
+  --shadow:0 2px 12px rgba(20,25,35,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#e9ebef;color:var(--text);font-size:14px;line-height:1.5;
+  display:flex;align-items:center;justify-content:center;
+}
+.app-frame{
+  position:relative;width:100%;max-width:430px;height:100vh;max-height:932px;
+  background:var(--bg);overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 0 40px rgba(0,0,0,.12);
+}
+@media(min-width:520px){.app-frame{height:92vh;border-radius:28px;border:8px solid #1c1f24}}
+
+/* 状态栏 */
+.statusbar{height:30px;flex:0 0 30px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:11px;z-index:5}
+.sb-brand{font-weight:600;letter-spacing:.5px}
+.sb-icons{font-size:10px}
+
+/* 主区域 */
+.app-main{flex:1;overflow:hidden;position:relative}
+.view{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg)}
+.view.active{display:flex}
+
+/* 顶部栏 */
+.topbar{height:88px;flex:0 0 88px;display:flex;align-items:flex-end;padding:0 16px 12px;color:#fff;position:relative}
+.topbar.gradient{background:linear-gradient(135deg,var(--brand) 0%,#ff5a3c 100%)}
+.topbar.gradient::after{content:"";position:absolute;left:0;right:0;bottom:-46px;height:60px;background:linear-gradient(135deg,var(--brand) 0%,#ff5a3c 100%);z-index:0}
+.topbar.solid{background:var(--brand);align-items:center;height:56px;flex-basis:56px;padding-bottom:0}
+.topbar h2{font-size:17px;font-weight:600;flex:1;text-align:center}
+.topbar.solid .icon-btn{color:#fff}
+.tb-left{flex:1;position:relative;z-index:1}
+.tb-greeting{font-size:18px;font-weight:600}
+.tb-sub{font-size:11px;opacity:.85;margin-top:2px}
+.tb-right{display:flex;gap:8px;position:relative;z-index:1}
+.icon-btn{background:rgba(255,255,255,.18);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.icon-btn .badge{position:absolute;top:-2px;right:-2px;background:#fff;color:var(--brand);font-size:9px;min-width:14px;height:14px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* 滚动区 */
+.home-body,.sub-scroll{flex:1;overflow-y:auto;padding:0 12px 20px;position:relative;z-index:1}
+.sub-scroll{padding-top:12px}
+.search-wrap{position:relative;z-index:2;margin-bottom:12px}
+.search-box{background:#fff;border-radius:22px;height:40px;display:flex;align-items:center;padding:0 6px 0 14px;box-shadow:var(--shadow)}
+.search-box span{font-size:15px;margin-right:8px}
+.search-box input{flex:1;border:0;outline:0;font-size:13px;background:transparent;color:var(--text);min-width:0}
+.search-box input::placeholder{color:#b7bbc2}
+.search-btn{background:var(--brand);color:#fff;border:0;border-radius:18px;height:30px;padding:0 16px;font-size:12px;font-weight:600;cursor:pointer}
+
+/* 卡片 */
+.card{background:var(--card);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-head h3{font-size:15px;font-weight:600}
+.link{color:var(--sub);font-size:12px;cursor:pointer}
+
+/* 数据概览 */
+.overview-card{margin-top:0}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stat-num{font-size:20px;font-weight:700;color:var(--text)}
+.stat-num.up{color:var(--green);font-size:16px}
+.stat-label{font-size:11px;color:var(--sub);margin-top:2px}
+.mini-chart-bar{display:flex;align-items:flex-end;gap:5px;height:34px;margin-top:12px;padding-top:8px;border-top:1px dashed var(--line)}
+.mini-chart-bar span{flex:1;background:linear-gradient(180deg,#ff8a5c,var(--brand));border-radius:3px 3px 0 0;opacity:.85}
+
+/* AI 卡片 */
+.ai-card{background:linear-gradient(135deg,#2b2f38,#454c59);border-radius:var(--radius);padding:14px;display:flex;align-items:center;gap:10px;margin-bottom:12px;color:#fff;cursor:pointer}
+.ai-icon{font-size:28px}
+.ai-text{flex:1}
+.ai-title{font-weight:600;font-size:15px}
+.ai-desc{font-size:11px;opacity:.7;margin-top:2px}
+.ai-btn{background:linear-gradient(90deg,#ff7a1a,var(--brand));border:0;color:#fff;border-radius:16px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer}
+
+/* 快捷工具 */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px}
+.quick-item{text-align:center;cursor:pointer}
+.quick-icon{width:44px;height:44px;border-radius:12px;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:21px;margin:0 auto 5px}
+.quick-item span{font-size:11px;color:#5a6069}
+
+/* 车源列表项 */
+.car-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.car-item:last-child{border-bottom:0}
+.car-thumb{width:96px;height:70px;border-radius:8px;flex:0 0 96px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px}
+.car-thumb .source-tag{position:absolute;left:0;top:0;background:rgba(0,0,0,.5);font-size:9px;padding:2px 5px;border-radius:0 0 6px 0}
+.car-info{flex:1;min-width:0}
+.car-title{font-size:13px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.car-meta{font-size:11px;color:var(--sub);margin-top:4px}
+.car-price{color:var(--brand);font-weight:700;font-size:16px;margin-top:4px}
+.car-price small{font-size:10px;color:var(--sub);font-weight:400;text-decoration:line-through;margin-left:5px}
+.car-tags{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.car-tags em{font-style:normal;font-size:9px;color:var(--brand);background:var(--brand-light);padding:1px 5px;border-radius:3px}
+
+/* 首页新闻 */
+.news-item{padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.news-item:last-child{border-bottom:0}
+.news-item b{font-size:13px;font-weight:500;display:block}
+.news-item span{font-size:11px;color:var(--sub)}
+.footer-note{text-align:center;color:#b5bac2;font-size:10px;padding:14px 0 6px}
+
+/* 标签栏 */
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;flex:0 0 auto}
+.tab{flex:1;min-width:76px;padding:12px 4px;text-align:center;font-size:13px;color:var(--sub);border:0;background:transparent;position:relative;cursor:pointer;white-space:nowrap}
+.tab.active{color:var(--brand);font-weight:600}
+.tab.active::after{content:"";position:absolute;bottom:0;left:30%;right:30%;height:3px;background:var(--brand);border-radius:2px}
+.filter-row{display:flex;gap:8px;padding:10px 12px;background:#fff}
+.filter-btn{flex:1;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 0;font-size:12px;color:#5a6069;cursor:pointer}
+.source-banner{background:linear-gradient(90deg,#fff4e8,#fff9f2);border:1px solid #ffe0bd;border-radius:10px;margin:10px 12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a8641a;cursor:pointer}
+.source-banner span{color:var(--orange);font-weight:600}
+.source-list{padding:0 12px 20px}
+.source-list .car-item{background:#fff;border-radius:10px;padding:10px;margin-bottom:10px;border:0}
+
+/* 工具页 */
+.tool-hero{background:linear-gradient(135deg,var(--brand),#ff6a3d);border-radius:var(--radius);padding:18px;color:#fff;margin-bottom:14px}
+.tool-hero-title{font-size:17px;font-weight:600}
+.tool-hero-desc{font-size:12px;opacity:.85;margin-top:4px}
+.tool-section{margin-bottom:16px}
+.section-title{font-size:14px;font-weight:600;margin-bottom:10px;padding-left:8px;border-left:3px solid var(--brand)}
+.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px}
+.tool-item{text-align:center;cursor:pointer}
+.tool-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 5px;color:#fff}
+.tool-item span{font-size:11px;color:#5a6069;display:block;line-height:1.3}
+
+/* 同行 */
+.peer-stats{display:flex;background:linear-gradient(135deg,#2b2f38,#454c59);border-radius:var(--radius);padding:16px;color:#fff;margin-bottom:12px}
+.peer-stats div{flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.15)}
+.peer-stats div:last-child{border:0}
+.peer-stats b{display:block;font-size:19px}
+.peer-stats span{font-size:11px;opacity:.7}
+.shop-mini{display:flex;align-items:center;gap:10px}
+.shop-logo{width:42px;height:42px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.shop-info{flex:1}
+.shop-info b{display:block;font-size:13px}
+.shop-info span{font-size:11px;color:var(--sub)}
+.shop-score{color:#f5a623;font-size:12px}
+.feed-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.feed-item:last-child{border:0}
+.feed-avatar{width:34px;height:34px;border-radius:50%;background:#eef1f6;display:flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 34px}
+.feed-body{flex:1}
+.feed-name{font-size:12px;font-weight:600}
+.feed-text{font-size:12px;color:#5a6069;margin:3px 0}
+.feed-time{font-size:10px;color:#b5bac2}
+.peer-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.peer-item:last-child{border:0}
+.peer-item .feed-avatar{background:var(--brand-light)}
+.peer-btn{border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:14px;padding:4px 12px;font-size:11px;cursor:pointer}
+
+/* 我的 */
+.profile-head{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.avatar{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600}
+.p-name{font-size:18px;font-weight:600}
+.p-sub{font-size:11px;opacity:.85}
+.member-card{background:linear-gradient(135deg,#3a2b1f,#5c4128);border-radius:var(--radius);padding:14px;color:#f7d9a8;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.m-title{font-weight:600;font-size:14px}
+.m-desc{font-size:11px;opacity:.75;margin-top:3px}
+.m-btn{background:linear-gradient(90deg,#f7d9a8,#e8b878);border:0;color:#4a3216;border-radius:16px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer}
+.menu-card{padding:4px 14px}
+.menu-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.menu-item:last-child{border:0}
+.menu-item span{font-size:17px}
+.menu-item i{margin-left:auto;color:#c2c6cc;font-style:normal;font-size:18px}
+
+/* 二级页 */
+.subview{background:var(--bg)}
+.back-btn{font-size:26px;background:transparent;line-height:1;margin-left:-6px}
+.subview .topbar h2{text-align:left;margin-left:8px}
+
+/* 通用表单 */
+.form-card{background:#fff;border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.form-row{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.form-row:last-child{border:0}
+.form-label{width:88px;font-size:13px;color:#5a6069;flex:0 0 88px}
+.form-row input,.form-row select{flex:1;border:0;outline:0;font-size:13px;background:transparent;color:var(--text);text-align:right;min-width:0}
+.form-row select{text-align:right;appearance:none}
+.result-box{background:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.result-title{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.price-big{font-size:34px;font-weight:700;color:var(--brand);text-align:center;padding:10px 0}
+.price-big small{font-size:14px;font-weight:400}
+.price-range{text-align:center;color:var(--sub);font-size:12px;margin-bottom:14px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info-cell{background:#f8f9fb;border-radius:8px;padding:10px}
+.info-cell label{display:block;font-size:11px;color:var(--sub)}
+.info-cell b{font-size:14px;font-weight:600}
+.primary-btn{width:100%;background:linear-gradient(90deg,var(--brand),#ff5a3c);color:#fff;border:0;border-radius:24px;height:44px;font-size:15px;font-weight:600;cursor:pointer;margin-top:6px}
+.ghost-btn{width:100%;background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:24px;height:40px;font-size:14px;cursor:pointer;margin-top:10px}
+.tag-line{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag-line em{font-style:normal;background:var(--brand-light);color:var(--brand);font-size:11px;padding:3px 8px;border-radius:4px}
+.tag-line em.ok{background:#e8f8f0;color:var(--green)}
+.tag-line em.warn{background:#fff4e5;color:#e8891a}
+.note{font-size:11px;color:var(--sub);line-height:1.6;margin-top:10px}
+
+/* 车况报告条目 */
+.report-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.report-item:last-child{border:0}
+.report-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:0 0 8px}
+.report-dot.warn{background:#e8891a}
+.report-dot.danger{background:var(--brand)}
+.report-text{flex:1;font-size:13px}
+.report-text small{display:block;color:var(--sub);font-size:11px}
+.report-status{font-size:12px;font-weight:600;color:var(--green)}
+.report-status.warn{color:#e8891a}
+.report-status.danger{color:var(--brand)}
+
+/* 折线图 */
+.chart-wrap{background:#fff;border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.chart-svg{width:100%;height:140px}
+
+/* 底部导航 */
+.tabbar{height:58px;flex:0 0 58px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:10}
+.tabitem{flex:1;border:0;background:transparent;color:#9aa0a8;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.tabitem span{font-size:20px;filter:grayscale(1);opacity:.6}
+.tabitem.active{color:var(--brand);font-weight:600}
+.tabitem.active span{filter:none;opacity:1}
+
+/* 弹窗与Toast */
+.modal-mask{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.modal-mask.show{display:flex}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:340px;overflow:hidden}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:15px}
+.modal-head button{border:0;background:transparent;font-size:22px;color:#9aa0a8;cursor:pointer;line-height:1}
+.modal-body{padding:16px;font-size:13px;color:#5a6069;max-height:55vh;overflow:auto}
+.modal-foot{padding:0 16px 16px}
+.modal-foot button{width:100%;background:var(--brand);color:#fff;border:0;border-radius:20px;height:38px;font-weight:600;cursor:pointer}
+.toast{position:absolute;bottom:76px;left:50%;transform:translateX(-50%) translateY(10px);background:rgba(30,34,40,.9);color:#fff;padding:9px 16px;border-radius:20px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+</style>
+</head>
+<body>
+
+<div class="app-frame">
+  <!-- 顶部状态栏 -->
+  <div class="statusbar">
+    <span class="sb-time" id="sbTime">09:41</span>
+    <span class="sb-brand">二手车管理系统专业版</span>
+    <span class="sb-icons">📶 🔋</span>
+  </div>
+
+  <!-- 主内容区 -->
+  <main id="app" class="app-main">
+    <!-- ============ 首页 ============ -->
+    <section class="view active" id="view-home">
+      <header class="topbar gradient">
+        <div class="tb-left">
+          <div class="tb-greeting">早上好，王经理</div>
+          <div class="tb-sub">南京 · 伟业名车 · 认证车商</div>
+        </div>
+        <div class="tb-right">
+          <button class="icon-btn" data-toast="消息中心：3条未读" title="消息">🔔<span class="badge">3</span></button>
+          <button class="icon-btn" data-go="view-settings" title="设置">⚙️</button>
+        </div>
+      </header>
+
+      <div class="home-body">
+        <!-- 搜索 -->
+        <div class="search-wrap gradient-bottom">
+          <div class="search-box" data-go="view-sources">
+            <span>🔍</span><input type="text" placeholder="输入车架号 / 车型 / 车牌快速查询" readonly>
+            <button class="search-btn">搜索</button>
+          </div>
+        </div>
+
+        <!-- 数据概览 -->
+        <div class="card overview-card">
+          <div class="card-head">
+            <h3>今日经营概览</h3>
+            <span class="link" data-go="view-logs">业务日志 ›</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><div class="stat-num">28</div><div class="stat-label">在售车源</div></div>
+            <div class="stat"><div class="stat-num">6</div><div class="stat-label">今日询价</div></div>
+            <div class="stat"><div class="stat-num">3</div><div class="stat-label">待跟进</div></div>
+            <div class="stat"><div class="stat-num up">+12.5%</div><div class="stat-label">本月利润</div></div>
+          </div>
+          <div class="mini-chart-bar">
+            <span style="height:38%"></span><span style="height:55%"></span><span style="height:42%"></span>
+            <span style="height:70%"></span><span style="height:58%"></span><span style="height:82%"></span>
+            <span style="height:64%"></span><span style="height:92%"></span>
+          </div>
+        </div>
+
+        <!-- AI 定价入口 -->
+        <div class="ai-card" data-go="view-tools">
+          <div class="ai-icon">🤖</div>
+          <div class="ai-text">
+            <div class="ai-title">AI 智能定价</div>
+            <div class="ai-desc">AI 大模型 · 一车一况一价</div>
+          </div>
+          <button class="ai-btn">立即定价</button>
+        </div>
+
+        <!-- 快捷工具 -->
+        <div class="card">
+          <div class="card-head"><h3>常用工具</h3><span class="link" data-go="view-tools">全部工具 ›</span></div>
+          <div class="quick-grid" id="homeQuickTools"></div>
+        </div>
+
+        <!-- 推荐车源 -->
+        <div class="card">
+          <div class="card-head"><h3>优质车源推荐</h3><span class="link" data-go="view-sources">更多 ›</span></div>
+          <div id="homeCars"></div>
+        </div>
+
+        <!-- 行业资讯 -->
+        <div class="card">
+          <div class="card-head"><h3>行业资讯</h3><span class="link" data-go="view-academy">学院 ›</span></div>
+          <div id="homeNews"></div>
+        </div>
+        <div class="footer-note">二手车管理系统专业版 · 数据服务由南京三百云提供</div>
+      </div>
+    </section>
+
+    <!-- ============ 车源 ============ -->
+    <section class="view" id="view-sources">
+      <header class="topbar solid">
+        <h2>车源中心</h2>
+        <button class="icon-btn" data-go="view-publish" title="发布车源">＋</button>
+      </header>
+      <div class="sub-scroll">
+        <div class="tabs" id="sourceTabs">
+          <button class="tab active" data-tab="all">全网车源</button>
+          <button class="tab" data-tab="wholesale">批发车源</button>
+          <button class="tab" data-tab="personal">个人车源</button>
+          <button class="tab" data-tab="mine">我的车源</button>
+        </div>
+        <div class="filter-row">
+          <button class="filter-btn" data-filter="brand">品牌 ▾</button>
+          <button class="filter-btn" data-filter="price">价格 ▾</button>
+          <button class="filter-btn" data-filter="year">车龄 ▾</button>
+          <button class="filter-btn" data-filter="sort">排序 ▾</button>
+        </div>
+        <div class="source-banner" data-go="view-publish">
+          <div>📢 优质个人车源线索，免费精准推送</div>
+          <span>立即获取 ›</span>
+        </div>
+        <div id="sourceList" class="source-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ 工具 ============ -->
+    <section class="view" id="view-tools">
+      <header class="topbar solid">
+        <h2>专业工具箱</h2>
+        <button class="icon-btn" data-toast="工具已按您的业务自由配置">⚙️</button>
+      </header>
+      <div class="sub-scroll">
+        <div class="tool-hero">
+          <div class="tool-hero-title">一站式车辆数据查询</div>
+          <div class="tool-hero-desc">定价 · 车况 · 车架号 · 违章 · 限迁</div>
+        </div>
+        <div class="tool-section">
+          <h3 class="section-title">智能定价</h3>
+          <div class="tool-grid" id="toolGridPrice"></div>
+        </div>
+        <div class="tool-section">
+          <h3 class="section-title">车况查询</h3>
+          <div class="tool-grid" id="toolGridCondition"></div>
+        </div>
+        <div class="tool-section">
+          <h3 class="section-title">交易与配件</h3>
+          <div class="tool-grid" id="toolGridTrade"></div>
+        </div>
+        <div class="tool-section">
+          <h3 class="section-title">业务管理</h3>
+          <div class="tool-grid" id="toolGridBiz"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 同行 ============ -->
+    <section class="view" id="view-peers">
+      <header class="topbar solid">
+        <h2>同行人脉</h2>
+        <button class="icon-btn" data-toast="发布同行动态">✎</button>
+      </header>
+      <div class="sub-scroll">
+        <div class="peer-stats">
+          <div><b>2,846</b><span>行业人脉</span></div>
+          <div><b>86%</b><span>行业覆盖率</span></div>
+          <div><b>128</b><span>今日活跃</span></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>我的车商店铺</h3><span class="link" data-go="view-shop">管理 ›</span></div>
+          <div class="shop-mini">
+            <div class="shop-logo">伟</div>
+            <div class="shop-info"><b>南京伟业名车</b><span>认证车商 · 主营中高端二手车</span></div>
+            <span class="shop-score">⭐ 4.9</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>同行动态</h3><span class="link" data-toast="已是最新">刷新 ›</span></div>
+          <div id="peerFeed"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>推荐同行</h3></div>
+          <div id="peerList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 我的 ============ -->
+    <section class="view" id="view-profile">
+      <header class="topbar gradient">
+        <div class="profile-head">
+          <div class="avatar">王</div>
+          <div><div class="p-name">王经理</div><div class="p-sub">认证车商 · VIP会员</div></div>
+        </div>
+      </header>
+      <div class="sub-scroll">
+        <div class="member-card" data-go="view-member">
+          <div><div class="m-title">专业版会员 · 有效期内</div><div class="m-desc">查询额度剩余 1,280 次</div></div>
+          <button class="m-btn">续费/升级</button>
+        </div>
+        <div class="card menu-card">
+          <div class="menu-item" data-go="view-shop"><span>🏪</span>车商店铺管理<i>›</i></div>
+          <div class="menu-item" data-go="view-logs"><span>📋</span>业务日志<i>›</i></div>
+          <div class="menu-item" data-go="view-academy"><span>🎓</span>行业知识学院<i>›</i></div>
+          <div class="menu-item" data-go="view-risk"><span>🛡️</span>伽马风控系统<i>›</i></div>
+          <div class="menu-item" data-go="view-settings"><span>⚙️</span>系统设置<i>›</i></div>
+        </div>
+        <div class="card menu-card">
+          <div class="menu-item" data-toast="客服热线 025-84808893"><span>📞</span>联系客服<i>›</i></div>
+          <div class="menu-item" data-toast="当前版本 v3.0.1.0"><span>ℹ️</span>关于二手车管理系统<i>›</i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 二级页面容器 ============ -->
+    <section class="view subview" id="subview">
+      <header class="topbar solid">
+        <button class="icon-btn back-btn" id="subBack">‹</button>
+        <h2 id="subTitle">详情</h2>
+        <span style="width:32px"></span>
+      </header>
+      <div class="sub-scroll" id="subContent"></div>
+    </section>
+  </main>
+
+  <!-- 底部导航 -->
+  <nav class="tabbar">
+    <button class="tabitem active" data-nav="home"><span>🏠</span>首页</button>
+    <button class="tabitem" data-nav="sources"><span>🚗</span>车源</button>
+    <button class="tabitem" data-nav="tools"><span>🧰</span>工具</button>
+    <button class="tabitem" data-nav="peers"><span>🤝</span>同行</button>
+    <button class="tabitem" data-nav="profile"><span>👤</span>我的</button>
+  </nav>
+
+  <!-- 弹窗 -->
+  <div class="modal-mask" id="modalMask">
+    <div class="modal" id="modal">
+      <div class="modal-head"><h3 id="modalTitle">提示</h3><button id="modalClose">×</button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ================= 二手车管理系统专业版 · 交互逻辑 ================= */
+(function(){
+'use strict';
+
+/* ---------- 工具函数 ---------- */
+const $ = (s, r)=> (r||document).querySelector(s);
+const $ = (s, r)=> Array.from((r||document).querySelectorAll(s));
+const rand = (a,b)=> Math.floor(Math.random()*(b-a+1))+a;
+let toastTimer;
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+}
+function openModal(title, body, footHTML){
+  $('#modalTitle').textContent=title;
+  $('#modalBody').innerHTML=body;
+  $('#modalFoot').innerHTML=footHTML||'<button onclick="closeModal()">知道了</button>';
+  $('#modalMask').classList.add('show');
+}
+function closeModal(){ $('#modalMask').classList.remove('show'); }
+window.closeModal=closeModal;
+
+/* ---------- 模拟数据 ---------- */
+const COLORS=[
+  'linear-gradient(135deg,#2c3e50,#4b6b8a)','linear-gradient(135deg,#1a1a1a,#4a4a4a)',
+  'linear-gradient(135deg,#6b7b8c,#a9b6c2)','linear-gradient(135deg,#8c2f2f,#c65b5b)',
+  'linear-gradient(135deg,#2e5a4f,#59a08c)','linear-gradient(135deg,#3b3f46,#707a86)'
+];
+const cars=[
+  {id:1,title:'2019款 奥迪A6L 45 TFSI 臻选动感型',price:28.8,newPrice:44.88,year:2019,mile:5.2,city:'南京',source:'批发车源',dealer:'南京伟业名车',tags:['支持检测','准新车'],color:0,vin:'LFV3A24K9K3000123'},
+  {id:2,title:'2020款 宝马3系 325Li M运动套装',price:24.6,newPrice:36.39,year:2020,mile:3.8,city:'苏州',source:'全网车源',dealer:'苏州德宝行',tags:['一手车','支持检测'],color:1,vin:'LBV8A310XLFK01234'},
+  {id:3,title:'2018款 奔驰E级 E200L 运动型',price:26.9,newPrice:43.68,year:2018,mile:6.5,city:'杭州',source:'个人车源',dealer:'个人车主',tags:['个人一手','可议价'],color:2,vin:'LE4ZG4CB7JL012345'},
+  {id:4,title:'2021款 丰田凯美瑞 2.5G 豪华版',price:16.8,newPrice:23.98,year:2021,mile:2.9,city:'南京',source:'批发车源',dealer:'南京伟业名车',tags:['准新车','包过户'],color:3,vin:'LVGBC51A3MG012345'},
+  {id:5,title:'2019款 大众帕萨特 330TSI 精英版',price:12.5,newPrice:22.29,year:2019,mile:7.1,city:'合肥',source:'全网车源',dealer:'合肥汇众',tags:['支持检测'],color:4,vin:'LSVCH6A4XKN012345'},
+  {id:6,title:'2022款 特斯拉Model 3 后驱版',price:19.9,newPrice:29.59,year:2022,mile:1.8,city:'上海',source:'个人车源',dealer:'个人车主',tags:['新能源','电池健康95%'],color:5,vin:'LRW3E7FS1NC012345'},
+  {id:7,title:'2017款 保时捷Macan 2.0T',price:32.8,newPrice:55.8,year:2017,mile:8.3,city:'南京',source:'批发车源',dealer:'南京伟业名车',tags:['支持检测','可分期'],color:0,vin:'WP1AG2922HLA01234'}
+];
+const tools={
+  price:[
+    {icon:'💰',bg:'#e1251b',name:'精准定价',desc:'十余项变量，一车一况一价',go:'tool-price'},
+    {icon:'📊',bg:'#ff7a1a',name:'车况定价',desc:'基于维保出险记录定价',go:'tool-condition-price'},
+    {icon:'🕒',bg:'#2f6bff',name:'历史估值',desc:'追溯近5年估值走势',go:'tool-history'}
+  ],
+  condition:[
+    {icon:'🔎',bg:'#e1251b',name:'车型识别',desc:'VIN/行驶证识别高低配',go:'tool-vin'},
+    {icon:'📋',bg:'#18a058',name:'综合车况',desc:'维保碰撞事故一站查',go:'tool-report'},
+    {icon:'🚨',bg:'#d4380d',name:'事故车查询',desc:'事故/火烧/泡水排查',go:'tool-accident'},
+    {icon:'🛣️',bg:'#2f6bff',name:'调表车检测',desc:'OBD与多维里程交叉校验',go:'tool-mileage'}
+  ],
+  trade:[
+    {icon:'🚦',bg:'#fa8c16',name:'违章查询',desc:'车牌查询违章记录',go:'tool-violation'},
+    {icon:'🚫',bg:'#722ed1',name:'限迁查询',desc:'查询迁入地排放标准',go:'tool-migrate'},
+    {icon:'⚙️',bg:'#13a8a8',name:'汽配查询',desc:'OE/EPC/故障码查询',go:'tool-parts'}
+  ],
+  biz:[
+    {icon:'📒',bg:'#2f6bff',name:'业务日志',desc:'收车售车全流程记录',go:'view-logs'},
+    {icon:'🏪',bg:'#e1251b',name:'车商店铺',desc:'店铺与车源管理',go:'view-shop'},
+    {icon:'🎓',bg:'#18a058',name:'行业学院',desc:'资讯与知识学习',go:'view-academy'},
+    {icon:'🛡️',bg:'#595959',name:'伽马风控',desc:'金融风控评估',go:'view-risk'}
+  ]
+};
+const quickTools=[
+  {icon:'💰',name:'精准定价',go:'tool-price'},
+  {icon:'🔎',name:'车型识别',go:'tool-vin'},
+  {icon:'📋',name:'综合车况',go:'tool-report'},
+  {icon:'🚦',name:'违章查询',go:'tool-violation'},
+  {icon:'🚨',name:'事故车查询',go:'tool-accident'},
+  {icon:'🚫',name:'限迁查询',go:'tool-migrate'},
+  {icon:'🛣️',name:'调表检测',go:'tool-mileage'},
+  {icon:'⚙️',name:'汽配查询',go:'tool-parts'}
+];
+const news=[
+  {t:'2026年二手车交易量持续攀升，行业加速透明化',s:'行业动态 · 08:30'},
+  {t:'新能源二手车估值新标准发布，电池健康度纳入定价',s:'市场行情 · 昨日'},
+  {t:'二手车管理系统服务生态升级：AI大模型驱动车况核查',s:'平台公告 · 2天前'}
+];
+const peers=[
+  {n:'李强',c:'南京中驰车业',tag:'主营中高端',color:'#e1251b'},
+  {n:'张敏',c:'苏州德宝行',tag:'宝马专营',color:'#2f6bff'},
+  {n:'陈建国',c:'杭州万事达',tag:'综合车商',color:'#18a058'}
+];
+const feed=[
+  {n:'李强',txt:'刚收了一台2021款凯美瑞，车况精品，有同行要的私聊～',t:'10分钟前'},
+  {n:'张敏',txt:'今日 BMW 3系 批发价下调，欢迎询价，支持全国物流。',t:'1小时前'},
+  {n:'陈建国',txt:'分享：如何快速识别调表车？这几个细节一定要注意。',t:'3小时前'}
+];
+
+/* ---------- 渲染函数 ---------- */
+function renderHome(){
+  $('#homeQuickTools').innerHTML=quickTools.map(t=>
+    `<div class="quick-item" data-go="${t.go}"><div class="quick-icon">${t.icon}</div><span>${t.name}</span></div>`).join('');
+  $('#homeCars').innerHTML=cars.slice(0,3).map(carHTML).join('');
+  $('#homeNews').innerHTML=news.map(n=>
+    `<div class="news-item" data-go="view-academy"><b>${n.t}</b><span>${n.s}</span></div>`).join('');
+}
+function carHTML(c){
+  return `<div class="car-item" data-car="${c.id}">
+    <div class="car-thumb" style="background:${COLORS[c.color]}"><span class="source-tag">${c.source}</span>🚗</div>
+    <div class="car-info">
+      <div class="car-title">${c.title}</div>
+      <div class="car-meta">${c.year}年 · ${c.mile}万公里 · ${c.city}</div>
+      <div class="car-price">${c.price}万<small>${c.newPrice}万</small></div>
+      <div class="car-tags">${c.tags.map(t=>`<em>${t}</em>`).join('')}</div>
+    </div></div>`;
+}
+function renderTools(){
+  const map={toolGridPrice:'price',toolGridCondition:'condition',toolGridTrade:'trade',toolGridBiz:'biz'};
+  Object.entries(map).forEach(([id,key])=>{
+    $('#'+id).innerHTML=tools[key].map(t=>
+      `<div class="tool-item" data-go="${t.go}"><div class="tool-icon" style="background:${t.bg}">${t.icon}</div><span>${t.name}</span></div>`).join('');
+  });
+}
+function renderPeers(){
+  $('#peerFeed').innerHTML=feed.map(f=>
+    `<div class="feed-item"><div class="feed-avatar">${f.n[0]}</div><div class="feed-body">
+      <div class="feed-name">${f.n}</div><div class="feed-text">${f.txt}</div><div class="feed-time">${f.t}</div>
+    </div></div>`).join('');
+  $('#peerList').innerHTML=peers.map(p=>
+    `<div class="peer-item"><div class="feed-avatar">${p.n[0]}</div>
+      <div class="feed-body"><div class="feed-name">${p.n} · ${p.c}</div><div class="feed-time">${p.tag}</div></div>
+      <button class="peer-btn" data-toast="已发送好友申请">＋关注</button></div>`).join('');
+}
+let currentSourceTab='all';
+function renderSources(tab){
+  currentSourceTab=tab||currentSourceTab;
+  let list=cars;
+  if(currentSourceTab==='wholesale') list=cars.filter(c=>c.source==='批发车源');
+  if(currentSourceTab==='personal') list=cars.filter(c=>c.source==='个人车源');
+  if(currentSourceTab==='mine') list=cars.filter(c=>c.dealer==='南京伟业名车');
+  $('#sourceList').innerHTML=list.length?list.map(carHTML).join(''):'<div style="text-align:center;color:#9aa0a8;padding:40px 0">暂无车源</div>';
+}
+
+/* ---------- 导航 ---------- */
+function goView(id){
+  $('.view').forEach(v=>v.classList.remove('active'));
+  const v=$('#'+id); if(v) v.classList.add('active');
+  if(id!=='subview'){
+    $('.tabitem').forEach(b=>b.classList.toggle('active',b.dataset.nav===id.replace('view-','')));
+  }
+  $('.app-main').scrollTop=0;
+}
+window.goView=goView;
+
+let subStack=[];
+function openSub(title, html){
+  subStack.push({title:$('#subTitle').textContent, html:$('#subContent').innerHTML});
+  $('#subTitle').textContent=title;
+  $('#subContent').innerHTML=html;
+  $('.sub-scroll').scrollTop=0;
+  goView('subview');
+}
+function backSub(){
+  if(subStack.length){
+    const p=subStack.pop();
+    $('#subTitle').textContent=p.title; $('#subContent').innerHTML=p.html;
+    $('.sub-scroll').scrollTop=0;
+  }else{ goView('view-home'); }
+}
+window.backSub=backSub;
+
+/* ---------- 图表 ---------- */
+function lineChart(values,labels){
+  const w=340,h=130,pad=20;
+  const min=Math.min(...values)*.9,max=Math.max(...values)*1.05;
+  const pts=values.map((v,i)=>{
+    const x=pad+i*(w-2*pad)/(values.length-1);
+    const y=h-30-(v-min)/(max-min)*(h-50);
+    return `${x},${y}`;
+  }).join(' ');
+  return `<div class="chart-wrap"><svg class="chart-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <polyline points="${pts}" fill="none" stroke="#e1251b" stroke-width="2.5" stroke-linejoin="round"/>
+    ${values.map((v,i)=>{const x=pad+i*(w-2*pad)/(values.length-1);const y=h-30-(v-min)/(max-min)*(h-50);return `<circle cx="${x}" cy="${y}" r="3" fill="#fff" stroke="#e1251b" stroke-width="2"/><text x="${x}" y="${h-10}" font-size="9" fill="#9aa0a8" text-anchor="middle">${labels[i]}</text>`}).join('')}
+  </svg></div>`;
+}
+
+/* ---------- 二级页面构建器 ---------- */
+const builders={};
+
+builders['tool-price']=()=>{
+  return `<div class="form-card">
+    <div class="form-row"><span class="form-label">品牌车型</span><input id="pBrand" value="奥迪A6L 45 TFSI"></div>
+    <div class="form-row"><span class="form-label">上牌时间</span><input id="pYear" type="month" value="2019-06"></div>
+    <div class="form-row"><span class="form-label">行驶里程</span><input id="pMile" type="number" value="5.2" style="text-align:right"> 万公里</div>
+    <div class="form-row"><span class="form-label">所在城市</span><select id="pCity"><option>南京</option><option>苏州</option><option>上海</option><option>杭州</option></select></div>
+    <div class="form-row"><span class="form-label">车身颜色</span><select id="pColor"><option>黑色</option><option>白色</option><option>银色</option><option>其他</option></select></div>
+    <div class="form-row"><span class="form-label">过户次数</span><select id="pTrans"><option>0次</option><option>1次</option><option>2次及以上</option></select></div>
+    <div class="form-row"><span class="form-label">事故情况</span><select id="pAcc"><option>无事故</option><option>轻微剐蹭</option><option>疑似事故</option></select></div>
+  </div>
+  <button class="primary-btn" onclick="runPrice()">开始精准定价</button>
+  <div id="priceResult"></div>
+  <div class="note">说明：精准定价纳入颜色、过户次数、事故记录、工况等十余项变量，实现"一车一况一价"。数据基于全网95%真实交易。</div>`;
+};
+window.runPrice=function(){
+  const v=rand(24,31), lo=(v-1.6).toFixed(1), hi=(v+1.8).toFixed(1);
+  $('#priceResult').innerHTML=`<div class="result-box" style="margin-top:12px">
+    <div class="result-title">📊 精准定价结果</div>
+    <div class="price-big">${v}.${rand(0,9)}<small> 万元</small></div>
+    <div class="price-range">合理价格区间：${lo}万 ~ ${hi}万</div>
+    ${lineChart([v*.88,v*.93,v*.97,v,v*1.03,v*1.01],['1月','2月','3月','4月','5月','本月'])}
+    <div class="info-grid">
+      <div class="info-cell"><label>新车指导价</label><b>44.88万</b></div>
+      <div class="info-cell"><label>保值率</label><b>64.2%</b></div>
+      <div class="info-cell"><label>同款近30天成交</label><b>18 台</b></div>
+      <div class="info-cell"><label>市场热度</label><b style="color:#e1251b">较高</b></div>
+    </div>
+    <div class="tag-line"><em class="ok">无重大事故</em><em class="ok">价格合理</em><em>建议收车价 ≤ ${Math.round(v*.92)}万</em></div>
+  </div>`;
+  toast('定价完成，结果基于智眸大模型');
+};
+
+builders['tool-condition-price']=()=>{
+  return `<div class="form-card">
+    <div class="form-row"><span class="form-label">车架号 VIN</span><input id="cpVin" value="LFV3A24K9K3000123"></div>
+    <div class="form-row"><span class="form-label">事故记录</span><select id="cpAcc"><option>无事故</option><option>有出险记录</option></select></div>
+    <div class="form-row"><span class="form-label">维保记录</span><select id="cpMain"><option>4S店全程保养</option><option>部分记录</option></select></div>
+    <div class="form-row"><span class="form-label">里程状态</span><select id="cpMile"><option>里程正常</option><option>疑似调表</option></select></div>
+  </div>
+  <button class="primary-btn" onclick="runCondPrice()">基于车况定价</button><div id="cpResult"></div>
+  <div class="note">车况定价综合出险理赔、维修保养、里程记录、电池健康度等数据，适用于疑似事故车的合理估价。</div>`;
+};
+window.runCondPrice=function(){
+  const v=(rand(18,25)+Math.random()).toFixed(1);
+  $('#cpResult').innerHTML=`<div class="result-box" style="margin-top:12px"><div class="result-title">📋 车况定价结果</div>
+    <div class="price-big">${v}<small> 万元</small></div>
+    <div class="info-grid">
+      <div class="info-cell"><label>基准估值</label><b>28.6万</b></div>
+      <div class="info-cell"><label>车况扣减</label><b style="color:#e1251b">-4.2万</b></div>
+      <div class="info-cell"><label>出险记录</label><b>2次</b></div>
+      <div class="info-cell"><label>维修项目</label><b>后翼子板喷漆</b></div>
+    </div>
+    <div class="tag-line"><em class="warn">历史损伤影响价格约 6%</em><em class="ok">无结构性损伤</em></div>
+  </div>`;
+};
+
+builders['tool-history']=()=>{
+  return `<div class="form-card">
+    <div class="form-row"><span class="form-label">车型</span><input value="奥迪A6L 45 TFSI"></div>
+    <div class="form-row"><span class="form-label">查询日期</span><input type="date" value="2026-06-01"></div>
+  </div><button class="primary-btn" onclick="runHistory()">查询历史估值</button><div id="hisResult"></div>
+  <div class="note">输入历史日期，支持追溯近5年估值，报告可盖章用于交易凭证。</div>`;
+};
+window.runHistory=function(){
+  $('#hisResult').innerHTML=`<div class="result-box" style="margin-top:12px"><div class="result-title">🕒 历史估值（2026-06-01）</div>
+    <div class="price-big">27.3<small> 万元</small></div>
+    ${lineChart([32,31,29.5,28.4,27.3,26.8],['2021','2022','2023','2024','2025','2026'])}
+    <button class="ghost-btn" onclick="toast('盖章报告已生成，可在业务日志查看')">生成盖章报告</button>
+  </div>`;
+};
+
+builders['tool-vin']=()=>{
+  return `<div class="form-card">
+    <div class="form-row"><span class="form-label">车架号 VIN</span><input id="vinInput" value="LFV3A24K9K3000123"></div>
+    <div class="form-row"><span class="form-label">识别方式</span><select><option>手动输入VIN</option><option>拍照识别行驶证</option><option>扫描VIN码</option></select></div>
+  </div>
+  <button class="primary-btn" onclick="runVin()">识别车型配置</button><div id="vinResult"></div>
+  <div class="note">覆盖超2.2亿VIN数据，覆盖99%乘用车与商用车，可核验高低配，防止低配充高配。</div>`;
+};
+window.runVin=function(){
+  const v=$('#vinInput').value||'LFV3A24K9K3000123';
+  $('#vinResult').innerHTML=`<div class="result-box" style="margin-top:12px"><div class="result-title">✅ 车型识别成功</div>
+    <div class="info-grid">
+      <div class="info-cell"><label>品牌车型</label><b>奥迪 A6L</b></div>
+      <div class="info-cell"><label>年款</label><b>2019款</b></div>
+      <div class="info-cell"><label>具体配置</label><b>45 TFSI 臻选动感型</b></div>
+      <div class="info-cell"><label>高低配核验</label><b style="color:#18a058">高配 ✅</b></div>
+      <div class="info-cell"><label>发动机</label><b>2.0T 224马力</b></div>
+      <div class="info-cell"><label>变速箱</label><b>7挡双离合</b></div>
+      <div class="info-cell"><label>驱动形式</label><b>前置前驱</b></div>
+      <div class="info-cell"><label>新车指导价</label><b>44.88万</b></div>
+    </div>
+    <div class="note">VIN：${v}</div>
+  </div>`;
+};
+
+function reportRows(){
+  const rows=[
+    ['车身结构件（纵梁/ABC柱）','无切割、无焊接、无变形','ok','正常'],
+    ['安全气囊','气囊未弹出、未更换','ok','正常'],
+    ['发动机舱','无渗油，工况良好','ok','正常'],
+    ['变速箱','换挡平顺，无异常','ok','正常'],
+    ['外观覆盖件','右后翼子板喷漆','warn','轻微'],
+    ['泡水/火烧排查','无泡水、无火烧痕迹','ok','正常'],
+    ['里程校验','OBD与历史里程一致','ok','正常']
+  ];
+  return rows.map(r=>`<div class="report-item"><span class="report-dot ${r[3]==='轻微'?'warn':''}"></span>
+    <div class="report-text">${r[0]}<small>${r[1]}</small></div>
+    <span class="report-status ${r[3]==='轻微'?'warn':''}">${r[3]}</span></div>`).join('');
+}
+builders['tool-report']=()=>{
+  return `<div class="form-card"><div class="form-row"><span class="form-label">车架号 VIN</span><input value="LFV3A24K9K3000123"></div>
+    <div class="form-row"><span class="form-label">查询项目</span><select><option>综合车况（全项）</option><option>维保记录</option><option>出险记录</option></select></div></div>
+    <button class="primary-btn" onclick="runReport()">查询综合车况</button><div id="reportResult"></div>
+    <div class="note">维保、碰撞、事故车数据跨平台覆盖，云端大数据+人工双重验证。</div>`;
+};
+window.runReport=function(){
+  $('#reportResult').innerHTML=`<div class="result-box" style="margin-top:12px"><div class="result-title">📋 综合车况报告</div>
+    <div class="tag-line"><em class="ok">非事故车</em><em class="ok">非泡水车</em><em class="ok">非火烧车</em><em class="ok">里程正常</em></div>
+    <div style="margin-top:8px">${reportRows()}</div>
+    <div class="note">报告由二手车管理系统出具，关键项支持实拍佐证。"三非"认证报告由保险公司承保。</div>
+  </div>`;
+};
+
+builders['tool-accident']=()=>{
+  return `<div class="form-card"><div class="form-row"><span class="form-label">车架号 VIN</span><input value="LBV8A310XLFK01234"></div>
+    <div class="form-row"><span class="form-label">车辆类型</span><select><option>乘用车</option><option>商用货车</option><option>摩托车</option></select></div></div>
+    <button class="primary-btn" onclick="runAccident()">事故车排查</button><div id="accResult"></div>
+    <div class="note">整合全国主流保险公司车损理赔数据，AI推测受损部位，独家事故车库排查。</div>`;
+};
+window.runAccident=function(){
+  $('#accResult').innerHTML=`<div class="result-box" style="margin-top:12px"><div class="result-title">🚨 事故风险排查</div>
+    <div class="info-grid">
+      <div class="info-cell"><label>出险次数</label><b>1 次</b></div>
+      <div class="info-cell"><label>累计理赔</label><b>8,600 元</b></div>
+      <div class="info-cell"><label>事故时间</label><b>2021-08-12</b></div>
+      <div class="info-cell"><label>受损部位</label><b>后保险杠、右后翼子板</b></div>
+    </div>
+    <div class="tag-line"><em class="warn">AI推测：后部轻微碰撞</em><em class="ok">纵梁/气囊未受损</em></div>
+    <div class="note">独家显示历史损伤对价格与安全性影响。支持过户前记录追溯。</div>
+  </div>`;
+};
+
+builders['tool-mileage']=()=>{
+  return `<div class="form-card"><div class="form-row"><span class="form-label">车架号 VIN</span><input value="LSVCH6A4XKN012345"></div>
+    <div class="form-row"><span class="form-label">当前表显里程</span><input type="number" value="7.1"> 万公里</div></div>
+    <button class="primary-btn" onclick="runMileage()">检测里程真实性</button><div id="mileResult"></div>
+    <div class="note">依托OBD底层数据、4S店维保、出险理赔、线下检测多源数据，AI智能比对与多部件里程交叉校验。</div>`;
+};
+window.runMileage=function(){
+  $('#mileResult').innerHTML=`<div class="result-box" style="margin-top:12px"><div class="result-title">🛣️ 调表车检测</div>
+    ${lineChart([3.2,4.6,5.8,6.7,7.1,7.1],['2019','2020','2021','2022','2023','2024'])}
+    <div class="info-grid">
+      <div class="info-cell"><label>发动机ECU里程</label><b>7.0万 km</b></div>
+      <div class="info-cell"><label>变速箱里程</label><b>7.1万 km</b></div>
+      <div class="info-cell"><label>组合仪表里程</label><b>7.1万 km</b></div>
+      <div class="info-cell"><label>检测结论</label><b style="color:#18a058">里程真实</b></div>
+    </div>
+  </div>`;
+};
+
+builders['tool-violation']=()=>{
+  return `<div class="form-card">
+    <div class="form-row"><span class="form-label">车牌号码</span><input id="plateNo" value="苏A·88888"></div>
+    <div class="form-row"><span class="form-label">车架号后6位</span><input value="001234"></div>
+    <div class="form-row"><span class="form-label">城市</span><select><option>南京</option><option>苏州</option><option>上海</option></select></div>
+  </div><button class="primary-btn" onclick="runViolation()">查询违章</button><div id="violResult"></div>
+  <div class="note">免费查询并及时提醒新违章信息。结果以交管部门数据为准。</div>`;
+};
+window.runViolation=function(){
+  const p=$('#plateNo').value||'苏A·88888';
+  $('#violResult').innerHTML=`<div class="result-box" style="margin-top:12px"><div class="result-title">🚦 违章查询 · ${p}</div>
+    <div class="report-item"><span class="report-dot warn"></span><div class="report-text">违反禁止标线<small>2026-09-12 · 南京中山路</small></div><span class="report-status warn">罚100 记1</span></div>
+    <div class="report-item"><span class="report-dot warn"></span><div class="report-text">超速行驶（未达20%）<small>2026-07-03 · 沪宁高速</small></div><span class="report-status warn">罚200 记3</span></div>
+    <div class="tag-line"><em class="warn">未处理 2 条</em><em>累计罚款 300 元</em></div>
+  </div>`;
+};
+
+builders['tool-migrate']=()=>{
+  return `<div class="form-card">
+    <div class="form-row"><span class="form-label">车辆品牌</span><input value="奥迪A6L"></div>
+    <div class="form-row"><span class="form-label">初次登记</span><input type="month" value="2019-06"></div>
+    <div class="form-row"><span class="form-label">迁入城市</span><select id="migCity"><option>南京</option><option>苏州</option><option>上海</option><option>杭州</option></select></div>
+  </div><button class="primary-btn" onclick="runMigrate()">查询限迁政策</button><div id="migResult"></div>
+  <div class="note">一站式查询迁入地排放标准与限迁要求，降低跨 region 交易风险。</div>`;
+};
+window.runMigrate=function(){
+  const c=$('#migCity').value;
+  $('#migResult').innerHTML=`<div class="result-box" style="margin-top:12px"><div class="result-title">🚫 限迁查询 · ${c}</div>
+    <div class="info-grid">
+      <div class="info-cell"><label>迁入要求</label><b>国六B</b></div>
+      <div class="info-cell"><label>车辆排放</label><b style="color:#18a058">国六B ✅</b></div>
+      <div class="info-cell"><label>车龄限制</label><b>无限制</b></div>
+      <div class="info-cell"><label>结论</label><b style="color:#18a058">可迁入</b></div>
+    </div>
+    <div class="tag-line"><em class="ok">符合迁入标准</em><em>可正常办理过户</em></div>
+  </div>`;
+};
+
+builders['tool-parts']=()=>{
+  return `<div class="tabs" style="border-radius:10px;overflow:hidden;margin-bottom:12px">
+    <button class="tab active" data-part="oe">OE配件分解图</button>
+    <button class="tab" data-part="epc">EPC查询</button>
+    <button class="tab" data-part="code">故障码查询</button></div>
+    <div class="form-card"><div class="form-row"><span class="form-label">车型/VIN</span><input id="partVin" value="LFV3A24K9K3000123"></div>
+    <div class="form-row"><span class="form-label">配件/故障码</span><input id="partKey" placeholder="如：P0420 / 前保险杠"></div></div>
+    <button class="primary-btn" onclick="runParts()">查询配件信息</button><div id="partResult"></div>
+    <div class="note">汽配查询工具：OE零配件构造分解图、发动机故障码、汽车零配件EPC查询。</div>`;
+};
+window.runParts=function(){
+  const key=$('#partKey').value||'P0420';
+  $('#partResult').innerHTML=`<div class="result-box" style="margin-top:12px"><div class="result-title">⚙️ 配件/故障码查询</div>
+    <div class="info-grid">
+      <div class="info-cell"><label>查询编码</label><b>${key}</b></div>
+      <div class="info-cell"><label>名称</label><b>三元催化器效率低于阈值</b></div>
+      <div class="info-cell"><label>所属系统</label><b>发动机排放系统</b></div>
+      <div class="info-cell"><label>常见原因</label><b>催化器老化/氧传感器故障</b></div>
+    </div>
+    <div class="note">OE号：8K0254253X · 参考价 ¥2,480 · 适配 2016-2020 奥迪A6L 2.0T</div>
+  </div>`;
+};
+
+/* ---------- 通用二级页 ---------- */
+builders['car-detail']=(id)=>{
+  const c=cars.find(x=>x.id===id)||cars[0];
+  return `<div class="result-box">
+    <div class="car-thumb" style="background:${COLORS[c.color]};width:100%;height:150px;font-size:56px;border-radius:10px">🚗</div>
+    <div class="car-title" style="font-size:16px;margin-top:12px">${c.title}</div>
+    <div class="car-price" style="font-size:24px;margin:8px 0">${c.price}万<small>${c.newPrice}万</small></div>
+    <div class="tag-line">${c.tags.map(t=>`<em class="ok">${t}</em>`).join('')}</div>
+    <div class="info-grid" style="margin-top:12px">
+      <div class="info-cell"><label>上牌时间</label><b>${c.year}年</b></div>
+      <div class="info-cell"><label>行驶里程</label><b>${c.mile}万公里</b></div>
+      <div class="info-cell"><label>所在城市</label><b>${c.city}</b></div>
+      <div class="info-cell"><label>车源类型</label><b>${c.source}</b></div>
+      <div class="info-cell"><label>车架号</label><b style="font-size:11px">${c.vin}</b></div>
+      <div class="info-cell"><label>车商</label><b>${c.dealer}</b></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-head"><h3>车况与定价</h3></div>
+    <div class="quick-grid">
+      <div class="quick-item" data-go="tool-price"><div class="quick-icon">💰</div><span>精准定价</span></div>
+      <div class="quick-item" data-go="tool-report"><div class="quick-icon">📋</div><span>综合车况</span></div>
+      <div class="quick-item" data-go="tool-accident"><div class="quick-icon">🚨</div><span>事故排查</span></div>
+      <div class="quick-item" data-go="tool-vin"><div class="quick-icon">🔎</div><span>车型识别</span></div>
+    </div>
+  </div>
+  <button class="primary-btn" onclick="toast('已向车商发送询价')">立即询价</button>
+  <button class="ghost-btn" onclick="toast('已收藏该车源')">收藏车源</button>`;
+};
+
+builders['view-publish']=()=>{
+  return `<div class="form-card">
+    <div class="form-row"><span class="form-label">车架号 VIN</span><input id="pubVin" placeholder="输入或扫描VIN"></div>
+    <div class="form-row"><span class="form-label">车型</span><input placeholder="自动识别或手动选择"></div>
+    <div class="form-row"><span class="form-label">上牌时间</span><input type="month"></div>
+    <div class="form-row"><span class="form-label">里程</span><input type="number" placeholder="万公里"></div>
+    <div class="form-row"><span class="form-label">售价</span><input type="number" placeholder="万元"></div>
+    <div class="form-row"><span class="form-label">车源类型</span><select><option>批发车源</option><option>零售车源</option><option>个人车源</option></select></div>
+    <div class="form-row"><span class="form-label">发布到</span><select><option>同行批发</option><option>车商店铺</option><option>多平台同步</option></select></div>
+  </div>
+  <button class="primary-btn" onclick="toast('车源发布成功，已同步至同行批发')">发布车源</button>
+  <div class="note">在App中发布车源同行批发，快速获取报价，直接联系买家；支持短视频发班与多平台一键同步。</div>`;
+};
+
+builders['view-logs']=()=>{
+  const logs=[
+    ['09:32','收车登记','奥迪A6L 45 TFSI · 收车价 25.6万','#e1251b'],
+    ['10:15','精准定价','宝马325Li · 估值 24.6万','#ff7a1a'],
+    ['11:02','车况查询','奔驰E200L · 综合车况报告','#18a058'],
+    ['14:20','车源发布','丰田凯美瑞 · 已同步同行批发','#2f6bff'],
+    ['16:45','跟进客户','客户张先生 · 意向奥迪A6L','#722ed1']
+  ];
+  return `<div class="result-box"><div class="result-title">📒 业务日志 · 今日</div>
+    ${logs.map(l=>`<div class="feed-item"><div class="feed-avatar" style="background:${l[3]}20;color:${l[3]}">●</div>
+      <div class="feed-body"><div class="feed-name">${l[1]}</div><div class="feed-text">${l[2]}</div></div>
+      <div class="feed-time">${l[0]}</div></div>`).join('')}
+  </div><div class="note">覆盖收车售车全流程信息记录，支持按日期、类型筛选导出。</div>`;
+};
+
+builders['view-shop']=()=>{
+  return `<div class="result-box"><div class="result-title">🏪 南京伟业名车</div>
+    <div class="shop-mini"><div class="shop-logo">伟</div><div class="shop-info"><b>认证车商</b><span>主营中高端二手车 · 南京</span></div><span class="shop-score">⭐ 4.9</span></div>
+    <div class="info-grid" style="margin-top:14px">
+      <div class="info-cell"><label>在售车源</label><b>28 台</b></div>
+      <div class="info-cell"><label>本月成交</label><b>12 台</b></div>
+      <div class="info-cell"><label>同行关注</label><b>486 人</b></div>
+      <div class="info-cell"><label>信用等级</label><b style="color:#18a058">AAA</b></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-head"><h3>店铺车源</h3><span class="link" data-go="view-publish">发布新车源 ›</span></div>
+    ${cars.filter(c=>c.dealer==='南京伟业名车').map(carHTML).join('')}
+  </div>
+  <button class="ghost-btn" onclick="toast('店铺信息已保存')">编辑店铺资料</button>`;
+};
+
+builders['view-academy']=()=>{
+  const arts=[
+    ['如何快速识别调表车？五个关键细节','检测技巧 · 阅读 2.3w'],
+    ['新能源二手车估值：电池健康度怎么看','行业知识 · 阅读 1.8w'],
+    ['2026二手车金融风控趋势解读','金融风控 · 阅读 9,642'],
+    ['收车定价实战：一车一况一价方法论','定价实务 · 阅读 1.2w'],
+    ['事故车排查全流程指南','车况鉴定 · 阅读 8,315']
+  ];
+  return `<div class="result-box"><div class="result-title">🎓 行业知识学院</div>
+    ${arts.map(a=>`<div class="news-item" onclick="toast('文章详情：${a[0]}')"><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}
+  </div>
+  <div class="card"><div class="card-head"><h3>最新行业资讯</h3></div>
+    ${news.map(n=>`<div class="news-item"><b>${n.t}</b><span>${n.s}</span></div>`).join('')}
+  </div><div class="note">覆盖汽车交易和金融全场景，了解行业资讯、学习行业知识。</div>`;
+};
+
+builders['view-risk']=()=>{
+  return `<div class="result-box"><div class="result-title">🛡️ 二手车管理系统伽马风控系统</div>
+    <div class="form-card" style="box-shadow:none;padding:0">
+      <div class="form-row"><span class="form-label">车架号 VIN</span><input value="LFV3A24K9K3000123"></div>
+      <div class="form-row"><span class="form-label">评估用途</span><select><option>银行车贷审批</option><option>保险承保</option><option>主机厂置换</option></select></div>
+    </div>
+    <button class="primary-btn" onclick="toast('风控评估完成：低风险，建议授信 18万')">开始风控评估</button>
+    <div class="info-grid" style="margin-top:14px">
+      <div class="info-cell"><label>车辆估值</label><b>28.6万</b></div>
+      <div class="info-cell"><label>风险等级</label><b style="color:#18a058">低风险</b></div>
+      <div class="info-cell"><label>建议授信</label><b>18.0万</b></div>
+      <div class="info-cell"><label>残值预测</label><b>3年后 19.2万</b></div>
+    </div>
+    <div class="tag-line"><em class="ok">车况正常</em><em class="ok">无重大事故</em><em class="ok">权属清晰</em></div>
+  </div><div class="note">自研伽马风控系统，服务银行保险机构、汽车主机厂和车贷金融公司。</div>`;
+};
+
+builders['view-member']=()=>{
+  return `<div class="member-card"><div><div class="m-title">专业版会员 · 有效期内</div><div class="m-desc">查询额度剩余 1,280 次</div></div></div>
+    <div class="result-box"><div class="result-title">会员权益</div>
+      <div class="report-item"><span class="report-dot"></span><div class="report-text">精准定价 / 车况定价<small>无限次</small></div><span class="report-status">已开通</span></div>
+      <div class="report-item"><span class="report-dot"></span><div class="report-text">综合车况 / 事故车查询<small>剩余 1,280 次</small></div><span class="report-status">生效中</span></div>
+      <div class="report-item"><span class="report-dot"></span><div class="report-text">同行批发 / 车商店铺<small>全功能开放</small></div><span class="report-status">已开通</span></div>
+      <div class="report-item"><span class="report-dot"></span><div class="report-text">行业学院 / 伽马风控<small>全功能开放</small></div><span class="report-status">已开通</span></div>
+    </div><button class="primary-btn" onclick="toast('续费页面开发中')">立即续费 / 升级</button>`;
+};
+
+builders['view-settings']=()=>{
+  const items=[['消息通知','已开启'],['定位服务','仅使用时允许'],['相机权限','已允许'],['文件读写','已允许'],['版本号','v3.0.1.0'],['隐私政策','查看']];
+  return `<div class="result-box"><div class="result-title">⚙️ 系统设置</div>
+    ${items.map(i=>`<div class="menu-item" onclick="toast('${i[0]}：${i[1]}')"><span>▫️</span>${i[0]}<i style="font-size:12px;color:#9aa0a8">${i[1]}</i></div>`).join('')}
+  </div><div class="note">二手车管理系统专业版 · 南京三百云信息科技有限公司 · 苏ICP备14001955号</div>`;
+};
+
+/* ---------- 事件绑定 ---------- */
+function openByKey(key, extra){
+  if(builders[key]){
+    openSub(titleMap[key]||'详情', builders[key](extra));
+  }else{
+    toast('功能已就绪：'+key);
+  }
+}
+const titleMap={
+  'tool-price':'精准定价','tool-condition-price':'车况定价','tool-history':'历史估值',
+  'tool-vin':'车型识别','tool-report':'综合车况查询','tool-accident':'事故车查询',
+  'tool-mileage':'调表车检测','tool-violation':'违章查询','tool-migrate':'限迁查询',
+  'tool-parts':'汽配查询','view-publish':'发布车源','view-logs':'业务日志',
+  'view-shop':'车商店铺','view-academy':'行业学院','view-risk':'伽马风控系统',
+  'view-member':'会员中心','view-settings':'系统设置','car-detail':'车源详情'
+};
+
+document.addEventListener('click',e=>{
+  const close=e.target.closest('#modalClose');
+  if(close){ closeModal(); return; }
+  if(e.target.id==='modalMask'){ closeModal(); return; }
+
+  const back=e.target.closest('#subBack');
+  if(back){ backSub(); return; }
+
+  const nav=e.target.closest('[data-nav]');
+  if(nav){ goView('view-'+nav.dataset.nav); return; }
+
+  const go=e.target.closest('[data-go]');
+  if(go){
+    const key=go.dataset.go;
+    if(key.startsWith('view-')&&builders[key]) openByKey(key);
+    else if(key==='view-settings') openByKey(key);
+    else if(key.startsWith('tool-')) openByKey(key);
+    else goView(key);
+    return;
+  }
+
+  const t=e.target.closest('[data-toast]');
+  if(t){ toast(t.dataset.toast); return; }
+
+  const car=e.target.closest('[data-car]');
+  if(car){ openByKey('car-detail',+car.dataset.car); return; }
+
+  const tab=e.target.closest('#sourceTabs .tab');
+  if(tab){
+    $('#sourceTabs .tab').forEach(x=>x.classList.remove('active')); tab.classList.add('active');
+    renderSources(tab.dataset.tab); return;
+  }
+
+  const part=e.target.closest('[data-part]');
+  if(part){
+    $('[data-part]').forEach(x=>x.classList.remove('active')); part.classList.add('active');
+    $('#partKey').placeholder=part.dataset.part==='code'?'如：P0420':'如：前保险杠 / 8K0254253';
+    return;
+  }
+
+  const filter=e.target.closest('[data-filter]');
+  if(filter){ toast('筛选：'+filter.textContent); return; }
+});
+
+/* ---------- 初始化 ---------- */
+function init(){
+  renderHome(); renderTools(); renderPeers(); renderSources('all');
+  const now=new Date();
+  $('#sbTime').textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+}
+init();
+})();
+
+</script>
+</body>
+</html>
