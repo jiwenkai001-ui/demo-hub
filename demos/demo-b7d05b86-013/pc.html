@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绿茵 24H 自助桌球 · 管理后台</title>
+<link rel="stylesheet" href="assets/css/common.css">
+<link rel="stylesheet" href="assets/css/pc.css">
+</head>
+<body class="pc-body">
+<div id="loginPage" class="login-wrap">
+  <div class="login-card">
+    <div class="login-deco" id="loginDeco"></div>
+    <div class="login-mark" id="loginMark"></div>
+    <h1>绿茵 24H 自助桌球</h1>
+    <div class="sub">门店运营管理后台 · 无人值守也能轻松经营</div>
+    <div class="field"><label>管理账号</label><input class="input" id="adminUser" value="admin" placeholder="请输入账号"></div>
+    <div class="field"><label>登录密码</label><input class="input" id="adminPwd" type="password" value="123456" placeholder="请输入密码"></div>
+    <button class="btn primary block lg" id="loginBtn">进入管理后台</button>
+    <div class="login-tip">演示版：任意账号密码均可登录。<br>数据保存在本机浏览器，刷新后依然保留。</div>
+  </div>
+</div>
+
+<div id="app" class="app hide">
+  <aside class="sidebar">
+    <div class="side-logo">
+      <div class="mark" id="sideMark"></div>
+      <div><b>绿茵 24H 桌球</b><small>GREEN FELT · BILLIARDS</small></div>
+    </div>
+    <nav class="side-nav" id="sideNav">
+      <div class="side-group">经营概览</div>
+      <button class="side-item active" data-nav="dashboard"><span class="ic-slot" data-ic="home"></span><span>工作台</span></button>
+      <button class="side-item" data-nav="tables"><span class="ic-slot" data-ic="table"></span><span>球桌管理</span></button>
+      <button class="side-item" data-nav="sessions"><span class="ic-slot" data-ic="play"></span><span>开台管理</span></button>
+      <div class="side-group">会员与商品</div>
+      <button class="side-item" data-nav="pricing"><span class="ic-slot" data-ic="tag"></span><span>计费规则</span></button>
+      <button class="side-item" data-nav="members"><span class="ic-slot" data-ic="users"></span><span>会员管理</span></button>
+      <button class="side-item" data-nav="products"><span class="ic-slot" data-ic="cup"></span><span>商品管理</span></button>
+      <button class="side-item" data-nav="sales"><span class="ic-slot" data-ic="receipt"></span><span>销售记录</span></button>
+      <div class="side-group">运营支撑</div>
+      <button class="side-item" data-nav="devices"><span class="ic-slot" data-ic="cpu"></span><span>设备监控</span></button>
+      <button class="side-item" data-nav="staff"><span class="ic-slot" data-ic="staff"></span><span>员工管理</span></button>
+      <button class="side-item" data-nav="reports"><span class="ic-slot" data-ic="chart"></span><span>报表统计</span></button>
+      <button class="side-item" data-nav="settings"><span class="ic-slot" data-ic="settings"></span><span>系统设置</span></button>
+    </nav>
+    <div class="side-foot"><div class="live"><i></i>24H 营业中</div><div style="margin-top:6px" id="sideClock"></div></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">门店运营 / <b id="crumb">工作台</b></div>
+      <div class="top-actions">
+        <div class="clock-chip" id="topClock"></div>
+        <div class="avatar">管</div>
+      </div>
+    </header>
+    <section class="page-area" id="pageArea"></section>
+  </div>
+</div>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/pc.js"></script>
+</body>
+</html>
