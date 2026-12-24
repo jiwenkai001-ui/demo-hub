@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生鲜管理 · 微信小程序功能展示</title>
+<style>
+:root{
+  --brand:#16a34a; --brand-d:#15803d; --brand-dd:#124a2e; --brand-l:#dcfce7; --brand-ll:#f0fdf4;
+  --ink:#142b20; --sub:#607669; --mute:#93a79a; --line:#e2ece5; --bg:#f4f8f5; --card:#fff;
+  --amber:#d97706; --amber-l:#fef3c7; --blue:#2563eb; --blue-l:#dbeafe;
+  --red:#dc2626; --red-l:#fee2e2; --wx:#07c160;
+  --r:16px; --shadow:0 6px 26px rgba(16,64,38,.06); --shadow-lg:0 22px 60px rgba(8,42,24,.2);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.65}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- 顶部导航 ---------- */
+.nav{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;height:62px;padding:0 24px;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap}
+.logo .m{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 10px rgba(22,163,74,.28)}
+.logo small{display:block;font-size:10.5px;color:var(--sub);font-weight:400;line-height:1.1}
+.nav-links{display:flex;gap:22px;font-size:13px;color:var(--sub)}
+.nav-links a:hover{color:var(--brand-d)}
+.nav-cta{margin-left:auto;background:var(--brand);color:#fff;padding:8px 16px;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap}
+.nav-cta:hover{background:var(--brand-d)}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(135deg,#093522 0%,#125234 55%,#0d4028 100%);color:#fff;position:relative;overflow:hidden;padding:66px 0 88px}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px}
+.hero:after{content:"";position:absolute;width:560px;height:560px;right:-120px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.22),transparent 70%)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:999px;font-size:12px;color:#d1fae5}
+.badge i{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block}
+.hero h1{font-size:46px;line-height:1.24;margin:20px 0 14px;font-weight:700;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:#86efac}
+.hero p.lead{font-size:16px;color:#c8e6d4;max-width:540px;margin:0 0 26px}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap}
+.hstat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 18px;min-width:130px}
+.hstat b{display:block;font-size:24px;line-height:1.2}
+.hstat span{font-size:11.5px;color:#b6dcc5}
+.hero-actions{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.btn-w{background:#fff;color:#14532d;padding:10px 20px;border-radius:10px;font-weight:700;font-size:13.5px}
+.btn-w2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px 20px;border-radius:10px;font-weight:600;font-size:13.5px}
+.hero-visual{position:relative;height:440px;display:flex;align-items:center;justify-content:center}
+.hero-visual .glow{position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(74,222,128,.25);filter:blur(60px)}
+.mini-float{position:absolute;background:rgba(255,255,255,.95);color:var(--ink);border-radius:12px;padding:10px 14px;box-shadow:0 12px 30px rgba(0,0,0,.18);font-size:12px;z-index:4;display:flex;align-items:center;gap:8px}
+.mini-float.f1{left:-6px;top:44px;animation:float 4s ease-in-out infinite}
+.mini-float.f2{right:-10px;bottom:60px;animation:float 4.6s ease-in-out infinite .6s}
+.mini-float b{display:block;font-size:13px}
+.mini-float span{color:var(--sub);font-size:11px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- 手机外观 ---------- */
+.phone{width:300px;height:430px;background:#f5f8f6;border:7px solid #1b2d24;border-radius:34px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:3}
+.phone.lg{width:340px;height:480px}
+.phone-status{height:26px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:10px;font-weight:700;color:#1b2d24;flex-shrink:0}
+.phone-head{height:42px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #edf2ee;flex-shrink:0}
+.phone-head .t{font-size:14px;font-weight:700}
+.phone-head .wxcap{font-size:10px;color:var(--mute);display:flex;align-items:center;gap:4px}
+.phone-head .wxcap i{width:6px;height:6px;background:var(--wx);border-radius:50%;display:inline-block}
+.phone-body{flex:1;overflow-y:auto;padding:10px 10px 12px}
+.phone-tabs{display:grid;background:#fff;border-top:1px solid var(--line);padding:5px 2px 8px;flex-shrink:0}
+.phone-tabs .tb{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:9.5px;color:#8b9d91;padding:2px 0}
+.phone-tabs .tb b{font-size:17px;line-height:1.2;font-weight:400}
+.phone-tabs .tb.on{color:var(--brand-d);font-weight:700}
+.mcard{background:#fff;border-radius:11px;padding:11px 12px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+.m-h{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}
+.m-h b{font-size:12.5px}
+.m-h .more{font-size:10px;color:var(--sub)}
+.m-banner{background:linear-gradient(135deg,#16a34a,#0f7a3d);color:#fff;border-radius:12px;padding:13px;margin-bottom:9px}
+.m-banner h4{margin:0 0 3px;font-size:14px}
+.m-banner p{margin:0;font-size:10.5px;opacity:.9}
+.m-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #f1f5f2;font-size:11.5px}
+.m-row:last-child{border-bottom:none}
+.m-row .ic{width:34px;height:34px;border-radius:9px;background:var(--brand-ll);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.m-row .info{flex:1;min-width:0}
+.m-row .info b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-row .info span{display:block;font-size:10px;color:var(--sub)}
+.m-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:8px}
+.m-kpi{background:#fff;border-radius:10px;padding:9px 10px}
+.m-kpi .k{font-size:10px;color:var(--sub)}
+.m-kpi .v{font-size:17px;font-weight:700;color:var(--brand-d);line-height:1.3}
+.m-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:600}
+.m-btn.pri{background:var(--brand);color:#fff}
+.m-btn.soft{background:var(--brand-l);color:var(--brand-d)}
+.m-btn.gray{background:#f1f5f3;color:#52665b}
+.m-btn.out{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.m-btn.wx{background:var(--wx);color:#fff}
+.m-btn.blk{width:100%;padding:9px}
+.tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:600;white-space:nowrap}
+.tag.g{background:var(--brand-l);color:var(--brand-d)}
+.tag.a{background:var(--amber-l);color:#b45309}
+.tag.b{background:var(--blue-l);color:#1d4ed8}
+.tag.n{background:#f1f5f3;color:#64748b}
+.tag.r{background:var(--red-l);color:#b91c1c}
+.progress{height:6px;background:#edf2ee;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.ai-box{background:var(--brand-ll);border:1px solid #bbf7d0;border-radius:9px;padding:9px 10px;font-size:10.5px;color:var(--brand-dd);margin-bottom:8px;line-height:1.6}
+.qr{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}
+.scan-box{background:#17291f;color:#86efac;border-radius:11px;padding:14px;text-align:center;margin-bottom:8px}
+.scan-box .big{font-size:20px;font-weight:700;margin:7px 0}
+
+/* ---------- 通用区块 ---------- */
+.sec{padding:72px 0}
+.sec-h{text-align:center;max-width:680px;margin:0 auto 38px}
+.sec-h .eyebrow{font-size:12px;color:var(--brand-d);font-weight:700;letter-spacing:2px}
+.sec-h h2{font-size:32px;margin:8px 0 10px;letter-spacing:-.6px}
+.sec-h p{margin:0;color:var(--sub);font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* ---------- 小程序矩阵 ---------- */
+.matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mp-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 16px;cursor:pointer;transition:.22s;position:relative;overflow:hidden;text-align:left}
+.mp-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(16,64,38,.1);border-color:#bbf7d0}
+.mp-card.on{background:linear-gradient(160deg,#f0fdf4,#fff);border-color:var(--brand);box-shadow:0 12px 30px rgba(22,163,74,.16)}
+.mp-card.on:after{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--brand)}
+.mp-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:12px}
+.mp-card h3{font-size:15px;margin:0 0 4px}
+.mp-card .role{font-size:11px;color:var(--brand-d);font-weight:600;margin-bottom:8px}
+.mp-card p{margin:0;font-size:11.5px;color:var(--sub);line-height:1.6}
+.mp-card .cnt{margin-top:12px;font-size:10.5px;color:var(--mute);display:flex;align-items:center;gap:5px}
+.mp-card .cnt b{color:var(--brand-d)}
+
+/* ---------- 详情与手机预览 ---------- */
+.detail{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.detail-top{padding:24px 30px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.detail-top .big-ic{width:56px;height:56px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:27px;flex-shrink:0}
+.detail-top h3{font-size:21px;margin:0 0 3px}
+.detail-top p{margin:0;font-size:12.5px;color:var(--sub)}
+.detail-top .chips{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.detail-body{display:grid;grid-template-columns:1fr 380px;gap:0}
+.feat-pane{padding:26px 30px 30px;border-right:1px solid var(--line)}
+.feat-group{margin-bottom:22px}
+.feat-group:last-child{margin-bottom:0}
+.feat-group h4{font-size:13.5px;margin:0 0 10px;display:flex;align-items:center;gap:8px;color:var(--brand-dd)}
+.feat-group h4:before{content:"";width:4px;height:15px;border-radius:3px;background:var(--brand)}
+.feat-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.feat{background:#f8fbf9;border:1px solid #eaf1ec;border-radius:10px;padding:10px 12px;font-size:12px;display:flex;gap:8px;align-items:flex-start}
+.feat .dot{width:16px;height:16px;border-radius:50%;background:var(--brand-l);color:var(--brand-d);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.feat b{display:block;font-size:12.5px;margin-bottom:1px}
+.feat span{color:var(--sub);font-size:11px;line-height:1.5;display:block}
+.phone-pane{background:linear-gradient(180deg,#eff7f1,#f8fbf9);padding:24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.phone-tip{font-size:11.5px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.phone-tip i{width:6px;height:6px;background:var(--wx);border-radius:50%;display:inline-block}
+
+/* ---------- 全链路 ---------- */
+.flow-wrap{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.flow-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative}
+.flow-node{background:#f8fbf9;border:1px solid var(--line);border-radius:13px;padding:16px 12px;cursor:pointer;transition:.2s;text-align:center}
+.flow-node:hover{border-color:var(--brand);transform:translateY(-2px)}
+.flow-node.on{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 8px 20px rgba(22,163,74,.22)}
+.flow-node .n{width:26px;height:26px;border-radius:50%;background:var(--brand-l);color:var(--brand-d);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 9px}
+.flow-node.on .n{background:rgba(255,255,255,.24);color:#fff}
+.flow-node b{display:block;font-size:13.5px;margin-bottom:3px}
+.flow-node span{font-size:10.5px;color:var(--sub)}
+.flow-node.on span{color:#dcfce7}
+.flow-detail{margin-top:18px;background:#f6faf7;border:1px solid #e4f0e8;border-radius:13px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.flow-detail .lbl{font-size:12px;color:var(--brand-d);font-weight:700;white-space:nowrap}
+.flow-detail .txt{font-size:12.5px;color:var(--ink);flex:1;min-width:260px}
+.flow-detail .mp-chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:600;color:var(--brand-d)}
+
+/* ---------- 优势 ---------- */
+.adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.adv{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px 20px;box-shadow:var(--shadow)}
+.adv .ic{width:42px;height:42px;border-radius:12px;background:var(--brand-l);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:12px}
+.adv h4{margin:0 0 6px;font-size:15px}
+.adv p{margin:0;font-size:12px;color:var(--sub);line-height:1.7}
+.hw-bar{margin-top:22px;background:linear-gradient(135deg,#e9f7ee,#f6fbf8);border:1px solid #cbe9d6;border-radius:15px;padding:20px 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hw-bar b{font-size:14px;color:var(--brand-dd)}
+.hw-bar .items{display:flex;gap:9px;flex-wrap:wrap;margin-left:auto}
+.hw-bar .items span{background:#fff;border:1px solid #cbe9d6;border-radius:999px;padding:6px 13px;font-size:11.5px;color:var(--brand-dd);font-weight:600}
+
+/* ---------- 页脚 ---------- */
+.foot{background:#0e3a26;color:#b8dcc7;padding:42px 0 34px;text-align:center}
+.foot h3{color:#fff;font-size:21px;margin:0 0 8px}
+.foot p{margin:0 0 18px;font-size:13px}
+.foot .mini{font-size:11px;opacity:.7;margin-top:24px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#123c28;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.22);animation:up .2s ease}
+@keyframes up{from{transform:translate(-50%,10px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@media(max-width:1020px){.hero-in{grid-template-columns:1fr}.hero-visual{height:460px}.matrix{grid-template-columns:repeat(3,1fr)}.detail-body{grid-template-columns:1fr}.feat-pane{border-right:none;border-bottom:1px solid var(--line)}.flow-grid{grid-template-columns:repeat(3,1fr)}.adv-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.nav-links{display:none}.hero{padding:42px 0 60px}.hero h1{font-size:33px}.matrix{grid-template-columns:repeat(2,1fr)}.feat-list{grid-template-columns:1fr}.flow-grid{grid-template-columns:repeat(2,1fr)}.adv-grid{grid-template-columns:1fr}.detail-top,.feat-pane{padding:20px}.sec{padding:50px 0}.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <a href="#top" class="logo"><span class="m">鲜</span><span>生鲜管理<small>微信小程序矩阵</small></span></a>
+  <div class="nav-links"><a href="#matrix">小程序矩阵</a><a href="#detail">功能详情</a><a href="#flow">业务链路</a><a href="#adv">核心优势</a></div>
+  <a href="#detail" class="nav-cta">查看功能预览</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hero-in">
+  <div>
+    <span class="badge"><i></i>微信生态 · 无需安装 · 扫码即用</span>
+    <h1>一套生鲜系统<br><em>5 个微信小程序</em>全链路协同</h1>
+    <p class="lead">从客户下单、AI 录单、称重分拣、扫码配送到账单在线收款，全部在微信里跑通。与电脑端实时同步，不增加任何安装与登录负担。</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>5 个</b><span>配套小程序</span></div>
+      <div class="hstat"><b>30+</b><span>核心功能点</span></div>
+      <div class="hstat"><b>实时</b><span>多端数据同步</span></div>
+    </div>
+    <div class="hero-actions"><a href="#matrix" class="btn-w">浏览小程序矩阵 ↓</a><a href="#flow" class="btn-w2">看完整业务链路</a></div>
+  </div>
+  <div class="hero-visual">
+    <div class="glow"></div>
+    <div class="mini-float f1"><span style="font-size:20px">✨</span><div><b>AI 语音录单</b><span>手抄单 / 微信图片自动识别</span></div></div>
+    <div class="mini-float f2"><span style="font-size:20px">💬</span><div><b>对账单微信分享</b><span>客户在线收款，欠款实时更新</span></div></div>
+    <div class="phone lg" id="heroPhone"></div>
+  </div>
+</div></header>
+
+<section class="sec" id="matrix"><div class="wrap">
+  <div class="sec-h"><div class="eyebrow">MINI PROGRAM MATRIX</div><h2>按角色拆分，一套系统五个小程序</h2>
+    <p>客户、员工、团长、司机、分拣各用各的入口，权限隔离、数据同源，点击任意卡片查看完整功能与界面预览</p></div>
+  <div class="matrix" id="matrixGrid"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0" id="detail"><div class="wrap">
+  <div class="detail" id="detailBox"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0" id="flow"><div class="wrap">
+  <div class="sec-h"><div class="eyebrow">END-TO-END FLOW</div><h2>一笔订单，在小程序之间如何流转</h2>
+    <p>点击任意环节，查看该步骤使用的小程序和具体能力</p></div>
+  <div class="flow-wrap">
+    <div class="flow-grid" id="flowGrid"></div>
+    <div class="flow-detail" id="flowDetail"></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0" id="adv"><div class="wrap">
+  <div class="sec-h"><div class="eyebrow">WHY WECHAT MINI PROGRAMS</div><h2>为什么附带小程序，而不是只做 APP</h2>
+    <p>生鲜配送的现场是菜市场、仓库、货车和食堂后厨，微信是最轻、最快、最容易被接受的执行入口</p></div>
+  <div class="adv-grid">
+    <div class="adv"><div class="ic">📲</div><h4>零安装门槛</h4><p>客户、团长、司机无需下载 APP，微信扫码或群内转发即可进入，注册即审核开通。</p></div>
+    <div class="adv"><div class="ic">🔄</div><h4>与电脑端同源</h4><p>小程序下单、称重、签收、收款实时回写后台，多端同步且无登录设备数量限制。</p></div>
+    <div class="adv"><div class="ic">✨</div><h4>贴合真实录单场景</h4><p>直接从微信聊天记录选图识别手抄单，语音、文字、表格都行，告别手工建单。</p></div>
+    <div class="adv"><div class="ic">💬</div><h4>微信内完成闭环</h4><p>采购单分享供应商、对账单转发客户、账单在线收款、消息提醒都在微信里完成。</p></div>
+  </div>
+  <div class="hw-bar"><b>🔌 同时联动现场硬件</b>
+    <div class="items"><span>三合一智能分拣秤</span><span>蓝牙分拣秤</span><span>蓝牙标签机</span><span>云打印机</span><span>溯源码 / 检测报告 PDF</span></div>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <h3>生鲜管理 · 微信小程序矩阵</h3>
+  <p>让接单更省事、分拣更准确、配送可追溯、账目算得清</p>
+  <a href="#matrix" class="btn-w">返回浏览全部功能 ↑</a>
+  <div class="mini">本页面为生鲜配送管理系统配套小程序的功能展示原型 · 界面与数据为演示样例</div>
+</div></footer>
+
+<div id="toastRoot"></div>
+
+<script>
+const MP = [
+  {id:'shop', name:'客户下单小程序', icon:'🛒', bg:'#dcfce7', role:'食堂 · 餐厅 · 团餐客户',
+   desc:'微信一键登录自助下单，价格体系、库存、账期自动匹配，欠款与订单随时可查。', count:'14 项功能',
+   chips:['微信一键登录','隐藏价格','余额抵扣','自助导出'],
+   tabs:[['home','首页','🏠'],['order','下单','🥬'],['orders','订单','📋'],['me','我的','👤']],
+   groups:[
+     ['注册与准入',[
+       ['微信一键登录 / 手机号注册','无需下载 APP，首次下单自动进入注册审核'],
+       ['注册审核','支持上传门头照与营业执照，后台审核后开通'],
+       ['客户价格体系自动绑定','一客一价、协议价与生效日期自动同步']
+     ]],
+     ['商品与下单',[
+       ['分类浏览与常购清单','按历史订单快速复购，支持起送金额与开放下单时间'],
+       ['隐藏商品与隐藏价格','按客户单独配置，保护渠道价格体系'],
+       ['限售同步库存','库存不足自动限售，避免超卖'],
+       ['多退少补与余额抵扣','实称重量结算，账户余额自动抵扣']
+     ]],
+     ['支付与订单',[
+       ['在线支付 / 余额 / 货到付款','按客户结算方式开放对应支付渠道'],
+       ['欠款订单查询','实时查看未结订单与应收欠款'],
+       ['订单多天查询与自助导出','客户可自行导出订单表格用于内部核销'],
+       ['自提点匹配','社区团购订单自动匹配最近自提点']
+     ]],
+     ['溯源与服务',[
+       ['溯源与检测报告查看','查看产地、批次农残检测 PDF 与总溯源码'],
+       ['24 小时退换货与客服','异常品一键发起售后，直连客服']
+     ]]
+   ]},
+  {id:'staff', name:'员工端小程序', icon:'✨', bg:'#fef3c7', role:'业务员 · 采购 · 仓管 · 财务',
+   desc:'把办公室搬进微信：AI 录单、手机仓库、对账分享收款、云打印与经营报表一屏搞定。', count:'16 项功能',
+   chips:['AI 语音录单','微信选图','分享对账','手机仓库'],
+   tabs:[['ai','录单','✨'],['ware','仓库','📦'],['bill','对账','💰'],['report','报表','📈']],
+   groups:[
+     ['多样化 AI 录单',[
+       ['AI 语音录单','口述客户与品项数量，自动结构化成单'],
+       ['AI 图片识别','手抄单、微信聊天记录直接选图识别，无需固定格式'],
+       ['AI 文字录单','粘贴一段文字即可解析品名、数量与客户'],
+       ['客户表格一键导入','Excel / 微信表格自动匹配商品库与价格体系']
+     ]],
+     ['单据识别与移动办公',[
+       ['AI 识别采购单 / 入库单','自动核对数量、单价与供应商'],
+       ['订单批量操作与多天查询','批量确认、批量打印、跨日检索'],
+       ['客户审核与资料维护','审核注册申请，维护商品、生产日期与市场价'],
+       ['手机云打印','分拣标签、采购汇总单、配送单远程打印']
+     ]],
+     ['结算与财务',[
+       ['订单结算','货到付款、账期结算与余额抵扣一屏完成'],
+       ['客户对账 / 集团对账','一键生成对账单并微信分享，客户在线支付'],
+       ['收款记录与欠款提醒','实时回写客户余额与应收欠款']
+     ]],
+     ['手机仓储与报表',[
+       ['手机仓库管理','入出库、报损报溢、盘点与多仓调拨'],
+       ['手机端报表','采购报表、销售毛利与耗损统计随时查']
+     ]]
+   ]},
+  {id:'group', name:'社区团购团长小程序', icon:'👥', bg:'#dbeafe', role:'团长 · 自提点',
+   desc:'自提点定位、菜品提成、扫码核销与提成自查，把社区团购跑成标准化流程。', count:'9 项功能',
+   chips:['自提点定位','按菜品提成','扫码核销','提成自查'],
+   tabs:[['home','团购','🛍️'],['verify','核销','📷'],['money','提成','💵']],
+   groups:[
+     ['自提点管理',[
+       ['自提点开发与定位','地图定位与地址建档，便于客户选择'],
+       ['绑定路线排序','自提点纳入配送路线与装车顺序'],
+       ['订单自动匹配','客户下单自动归属最近自提点']
+     ]],
+     ['团长经营',[
+       ['团长开发与管理','按自提点绑定团长与结算账户'],
+       ['按菜品设置提成','不同菜品配置差异化佣金比例'],
+       ['团购活动与商品推广','活动商品一键转发微信群']
+     ]],
+     ['核销与结算',[
+       ['团长扫码核销','到货后扫码核销，防止漏提与错提'],
+       ['核销进度查询','实时查看已核销 / 待核销订单'],
+       ['团长自查提成','提成明细与结算记录随时自查']
+     ]]
+   ]},
+  {id:'driver', name:'司机配送小程序', icon:'🚚', bg:'#ede9fe', role:'配送司机',
+   desc:'分线任务、扫码点货防错漏、周转筐押金与送达凭证上传，签收差异实时回传。', count:'10 项功能',
+   chips:['扫码点货','防漏拿错拿','送达凭证','差异提醒'],
+   tabs:[['route','路线','🗺️'],['load','扫码','📷'],['proof','凭证','📸']],
+   groups:[
+     ['装车与核验',[
+       ['分线配送任务','按路线自动分配客户与订单顺序'],
+       ['扫码点货','扫码自动判别漏拿、错拿，装车即校验'],
+       ['周转筐选择与押金','投放与回收扫码核销，押金计入客户余额']
+     ]],
+     ['在途与签收',[
+       ['导航与客户联系方式','按路线权限控制司机可见的客户电话'],
+       ['送达凭证上传','拍照上传签收凭证，管理端与客户端可查'],
+       ['收货变更提醒','现场差异一键上报，管理员及时收到提示']
+     ]],
+     ['配送统计',[
+       ['今日签收统计','按路线查看已完成 / 待送达单量'],
+       ['异常与差异记录','差异单留痕，便于对账与补货'],
+       ['冷链温度登记','温控记录随配送单归档']
+     ]]
+   ]},
+  {id:'sort', name:'分拣称重小程序', icon:'⚖️', bg:'#e0f2fe', role:'分拣员 · 库管',
+   desc:'对接蓝牙分拣秤，称重数据自动同步；语音录量、打印框标签、缺货上报一步到位。', count:'12 项功能',
+   chips:['蓝牙秤联动','语音录量','框标签','分拣绩效'],
+   tabs:[['task','任务','📋'],['weigh','称重','⚖️'],['perf','绩效','📊']],
+   groups:[
+     ['分拣执行',[
+       ['按批次 / 入库分拣','支持当日批次与采购入库分拣两种作业模式'],
+       ['多维分拣视图','按订单、客户、商品、路线自由切换'],
+       ['快速检索','支持商品缩写与客户名称模糊搜索']
+     ]],
+     ['称重与标签',[
+       ['蓝牙 / 三合一秤联动','称重数据自动同步到分拣明细，无需手输'],
+       ['语音录入分拣量与售价','边称边录，支持分拣改价'],
+       ['框标签打印','自动打印含保质期、单价、框号、溯源码的标签'],
+       ['小数位向下取整','按斤两规则统一精度，减少争议']
+     ]],
+     ['异常与绩效',[
+       ['缺货上报与需补货','实时推送采购，避免漏配'],
+       ['数量预警','实称不足自动提示'],
+       ['分拣绩效统计','按斤 / 包 / 件多维度核算岗位绩效']
+     ]]
+   ]}
+];
+
+const FLOW = [
+  {t:'下单与录单', s:'客户自助 / AI 代客', mp:['客户下单小程序','员工端小程序'],
+   d:'客户在小程序自助下单，或业务员用语音、手抄单图片、文字、表格 AI 录单；系统自动接单并按客户价格体系计算金额。'},
+  {t:'采购汇总', s:'自动合并 · 供应商拆单', mp:['员工端小程序'],
+   d:'订单商品自动汇总成采购单，按供应商拆分并微信分享，AI 识别采购单数量与单价，验收入库后转入待分拣。'},
+  {t:'称重分拣', s:'蓝牙秤同步 · 打标签', mp:['分拣称重小程序'],
+   d:'按批次或订单称重，蓝牙秤读数自动回传；语音录量、缺货上报、打印含保质期与框号的分拣标签。'},
+  {t:'装车配送', s:'扫码核验 · 防错漏', mp:['司机配送小程序'],
+   d:'按路线分线，装车扫码自动判别漏拿错拿；周转筐与押金扫码登记，导航至客户并开始配送。'},
+  {t:'签收核销', s:'凭证上传 · 团购核销', mp:['司机配送小程序','社区团购团长小程序'],
+   d:'司机拍照上传送达凭证，收货差异即时提醒管理员；社区团购由团长扫码核销并查看提成。'},
+  {t:'对账收款', s:'微信分享 · 在线支付', mp:['员工端小程序','客户下单小程序'],
+   d:'财务一键生成账期对账单并微信分享，客户在线支付或余额抵扣；毛利、耗损与岗位绩效报表自动更新。'}
+];
+
+/* ================= 渲染视图 ================= */
+const UI={mp:'shop',mpTab:{},flow:0};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const r=document.getElementById('toastRoot');r.innerHTML=`<div class="toast">✓ ${esc(msg)}</div>`;clearTimeout(window._t);window._t=setTimeout(()=>r.innerHTML='',2400)}
+function renderMatrix(){
+  document.getElementById('matrixGrid').innerHTML=MP.map(m=>`
+    <button class="mp-card ${UI.mp===m.id?'on':''}" data-act="mp" data-id="${m.id}">
+      <div class="mp-ic" style="background:${m.bg}">${m.icon}</div>
+      <h3>${m.name}</h3>
+      <div class="role">${m.role}</div>
+      <p>${m.desc}</p>
+      <div class="cnt"><b>${m.count}</b><span>· 微信内即用</span></div>
+    </button>`).join('');
+}
+function renderDetail(){
+  const m=MP.find(x=>x.id===UI.mp);
+  document.getElementById('detailBox').innerHTML=`
+    <div class="detail-top">
+      <div class="big-ic" style="background:${m.bg}">${m.icon}</div>
+      <div><h3>${m.name}</h3><p>${m.role} ｜ ${m.desc}</p></div>
+      <div class="chips">${m.chips.map(c=>`<span class="tag g">${c}</span>`).join('')}</div>
+    </div>
+    <div class="detail-body">
+      <div class="feat-pane">${m.groups.map(g=>`
+        <div class="feat-group"><h4>${g[0]}</h4><div class="feat-list">
+          ${g[1].map((x,i)=>`<div class="feat"><span class="dot">${i+1}</span><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}
+        </div></div>`).join('')}
+      </div>
+      <div class="phone-pane">
+        <div class="phone" id="demoPhone">${phoneFrame(m)}</div>
+        <div class="phone-tip"><i></i>真实界面演示 · 可点击手机内按钮体验</div>
+      </div>
+    </div>`;
+}
+function phoneFrame(m){
+  const cur=UI.mpTab[m.id]||m.tabs[0][0];
+  return `<div class="phone-status"><span>09:41</span><span>${m.name}</span><span>●●● 5G ▰</span></div>
+    <div class="phone-head"><span class="t">${m.name.replace('小程序','')}</span><span class="wxcap"><i></i>微信小程序</span></div>
+    <div class="phone-body">${phoneView(m.id,cur)}</div>
+    <div class="phone-tabs" style="grid-template-columns:repeat(${m.tabs.length},1fr)">
+      ${m.tabs.map(([id,t,ic])=>`<button class="tb ${cur===id?'on':''}" data-act="tab" data-id="${id}"><b>${ic}</b>${t}</button>`).join('')}
+    </div>`;
+}
+function tip(msg,act='tip'){return `data-act="${act}" data-msg="${msg}"`}
+function phoneView(id,tab){
+  const fn={shop:{home:vShopHome,order:vShopOrder,orders:vShopOrders,me:vShopMe},
+            staff:{ai:vStaffAi,ware:vStaffWare,bill:vStaffBill,report:vStaffReport},
+            group:{home:vGroupHome,verify:vGroupVerify,money:vGroupMoney},
+            driver:{route:vDriverRoute,load:vDriverLoad,proof:vDriverProof},
+            sort:{task:vSortTask,weigh:vSortWeigh,perf:vSortPerf}}[id];
+  return (fn&&fn[tab]?fn[tab]():'');
+}
+
+/* ---- 客户下单小程序 ---- */
+function vShopHome(){
+  return `<div class="m-banner"><h4>今日鲜达 · 新鲜直供</h4><p>05:00–22:00 开放下单 · 满 ¥200 起送</p></div>
+    <div class="mcard" style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:4px">
+      ${[['常购清单','📝','home'],['优惠券','🎟️','coupon'],['自提点','📍','spot'],['溯源查询','🔍','trace']].map(x=>`<button ${tip(x[0]+'已打开',x[2])} style="color:var(--ink)"><div style="font-size:19px">${x[1]}</div><div style="font-size:10px">${x[0]}</div></button>`).join('')}
+    </div>
+    <div class="mcard"><div class="m-h"><b>今日热销</b><span class="more" ${tip('已打开分类下单','gotab')} data-goto="order">全部 ›</span></div>
+      ${[['🥬','上海青','¥2.90/斤 · 协议价B'],['🍅','本地番茄','¥4.50/斤 · 当日现摘'],['🥓','带皮五花肉','¥24.90/斤 · 检疫合格']].map(x=>`<div class="m-row"><div class="ic">${x[0]}</div><div class="info"><b>${x[1]}</b><span>${x[2]}</span></div>
+        <button class="m-btn soft" ${tip('已加入购物车：'+x[1])}>＋ 加购</button></div>`).join('')}
+    </div>
+    <div class="mcard" style="font-size:10.5px;color:var(--sub)">支持隐藏价格 · 限售同步库存 · 多退少补与余额抵扣</div>`;
+}
+function vShopOrder(){
+  return `<div class="mcard" style="display:flex;gap:6px;overflow-x:auto;padding:9px">
+    ${['全部','蔬菜','肉禽','水产','粮油','蛋品'].map((c,i)=>`<span class="tag ${i===0?'g':'n'}" style="padding:5px 10px">${c}</span>`).join('')}
+  </div>
+  ${[['🥬','上海青','库存 320 斤 · 溯源合格','¥2.90/斤'],['🍚','东北大米','库存 38 袋 · 苏粮贸易','¥63.90/袋'],['🥚','土鸡蛋','库存 70 盒 · 六合生态农场','¥16.90/盒'],['🦐','基围虾','库存 45 斤 · 冷链直达','¥39.50/斤']].map(x=>`<div class="mcard"><div class="m-row" style="border:none;padding:0">
+    <div class="ic">${x[0]}</div><div class="info"><b>${x[1]}</b><span>${x[2]}</span><span style="color:var(--brand-d)">● ${x[3]}</span></div>
+    <button class="m-btn pri" ${tip('已加入购物车：'+x[1])}>＋</button></div></div>`).join('')}
+  <button class="m-btn pri blk" ${tip('订单已提交，后台自动接单')}>结算下单 · 余额抵扣</button>`;
+}
+function vShopOrders(){
+  return `<div class="mcard"><div class="m-h"><b class="mono" style="font-size:11px">CGJ20261224002</b><span class="tag b">待分拣</span></div>
+    <div style="font-size:10px;color:var(--sub);margin-bottom:6px">江宁软件园食堂 · 06:12 · B线·江宁</div>
+    <div style="font-size:11px">上海青 60斤 / 五花肉 30斤 / 东北大米 6袋</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><span class="mini muted">3 品项</span><b style="color:var(--red)">¥462.00</b></div>
+    <button class="m-btn out blk" style="margin-top:7px" ${tip('已导出订单表格 Excel')}>自助导出订单表格</button></div>
+  <div class="mcard"><div class="m-h"><b class="mono" style="font-size:11px">CGJ20261223018</b><span class="tag g">已送达</span></div>
+    <div style="font-size:10px;color:var(--sub);margin-bottom:6px">江宁软件园食堂 · 昨日 05:48</div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px">实称结算 · 多退少补</span><b style="color:var(--red)">¥586.40</b></div></div>`;
+}
+function vShopMe(){
+  return `<div class="m-banner"><h4>江宁软件园食堂</h4><p>● 注册审核通过 · 协议价B · B线·江宁</p></div>
+    <div class="m-kpis"><div class="m-kpi"><div class="k">账户余额</div><div class="v">¥3,500</div></div>
+      <div class="m-kpi"><div class="k">当前欠款</div><div class="v" style="color:var(--red)">¥5,220</div></div></div>
+    <div class="mcard">
+      ${[['隐藏价格模式','已关闭','toggle-price'],['自提点自动匹配','已绑定','spot'],['溯源与检测报告','可查询','trace'],['欠款订单查询','2 笔','debt'],['24 小时退换货','客服在线','service']].map(x=>`<div class="m-row"><span class="info" style="font-size:11.5px">${x[0]}</span>
+        <span class="tag n">${x[1]}</span><button class="m-btn gray" ${tip(x[0]+'：操作成功',x[2])}>查看</button></div>`).join('')}
+    </div>`;
+}
+
+/* ---- 员工端小程序 ---- */
+function vStaffAi(){
+  return `<div class="m-banner"><h4>AI 多样化代客下单</h4><p>语音 / 图片 / 文字 / 表格，无需固定格式</p></div>
+    <div class="mcard" style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:4px">
+      ${[['语音','🎙️'],['图片','🖼️'],['文字','✏️'],['表格','📥']].map((x,i)=>`<button ${tip('已切换：'+x[0]+'录单')} style="color:${i===0?'var(--brand-d)':'var(--sub)'};font-weight:${i===0?700:400}">
+        <div style="font-size:18px">${x[1]}</div><div style="font-size:10px">${x[0]}</div></button>`).join('')}
+    </div>
+    <div class="ai-box">🎙️ 语音 12 秒：「鼓楼区实验幼儿园，上海青30斤，五花肉12斤，土鸡蛋5盒」</div>
+    <div class="mcard"><div class="m-h"><b>AI 识别结果</b><span class="tag g">置信度 98.6%</span></div>
+      <div class="m-row" style="padding:5px 0"><span class="info">鼓楼区实验幼儿园 · 协议价A</span><span class="tag g">已匹配</span></div>
+      <div class="m-row" style="padding:5px 0"><span class="info">上海青 30斤 / 五花肉 12斤 / 土鸡蛋 5盒</span></div>
+      <div class="m-row" style="padding:5px 0"><span class="info">合计金额</span><b style="color:var(--red)">¥488.30</b></div>
+      <button class="m-btn pri blk" style="margin-top:8px" ${tip('AI 录单成功，已同步订单池')}>识别并生成订单</button>
+    </div>
+    <div class="mcard"><div class="m-h"><b>微信聊天记录选图</b></div><div style="font-size:10.5px;color:var(--sub)">直接从群聊选择手抄单照片，自动识别品名与数量</div>
+      <button class="m-btn soft blk" style="margin-top:8px" ${tip('已从微信聊天记录选图并识别 3 个品项')}>从聊天记录选图识别</button></div>`;
+}
+function vStaffWare(){
+  return `<div class="mcard"><div class="m-h"><b>手机仓库管理</b><span class="more">与电脑端实时同步</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px">
+      ${[['入库','📥'],['出库','📤'],['报损','⚠️'],['报溢','➕'],['盘点','📋'],['调拨','🔁']].map(x=>`<button class="m-btn out" style="flex-direction:column;padding:10px 4px" ${tip('手机端'+x[0]+'已提交')}><span style="font-size:17px">${x[1]}</span>${x[0]}</button>`).join('')}
+    </div></div>
+    <div class="mcard"><div class="m-h"><b>库存快查</b></div>
+      ${[['🥬','上海青','320 斤'],['🍅','本地番茄','180 斤'],['🥓','带皮五花肉','96 斤']].map(x=>`<div class="m-row" style="padding:6px 0"><span class="ic">${x[0]}</span><span class="info">${x[1]}</span><b>${x[2]}</b><span class="tag g">正常</span></div>`).join('')}
+    </div>`;
+}
+function vStaffBill(){
+  return `<div class="m-banner"><h4>订单结算与对账</h4><p>客户对账 / 集团对账 · 微信分享在线收款</p></div>
+    ${[['DZ2026121801','江宁软件园食堂','12-01 ~ 12-15','¥12,480','待收款'],
+       ['DZ2026121502','秦淮商务楼餐厅','12-01 ~ 12-15','¥3,980','已收款']].map((x,i)=>`<div class="mcard"><div class="m-h"><b class="mono" style="font-size:11px">${x[0]}</b><span class="tag ${i?'g':'a'}">${x[4]}</span></div>
+      <div style="font-size:10.5px;color:var(--sub)">${x[1]} · ${x[2]}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px"><b style="color:var(--red);font-size:15px">${x[3]}</b>
+        ${i?'':`<button class="m-btn wx" ${tip('对账单已分享至客户微信，可在线支付')}>微信分享收款</button>`}</div></div>`).join('')}`;
+}
+function vStaffReport(){
+  return `<div class="m-kpis"><div class="m-kpi"><div class="k">今日销售</div><div class="v">¥12,480</div></div>
+    <div class="m-kpi"><div class="k">今日毛利</div><div class="v">¥3,295</div></div></div>
+    <div class="mcard"><div class="m-h"><b>手机端报表</b></div>
+      ${['采购报表与供应商对账','销售毛利（多成本法）','库存统计与耗损报表','业务员 / 分拣员绩效'].map(x=>`<div class="m-row" style="padding:7px 0"><span class="info" style="font-size:11.5px">${x}</span><button class="m-btn gray" ${tip(x+'已打开')}>查看</button></div>`).join('')}
+    </div>
+    <div class="mcard"><div class="m-h"><b>手机云打印</b><span class="tag g">在线</span></div>
+      <div style="font-size:10.5px;color:var(--sub)">分拣框标签 · 采购汇总单 · 配送单总溯源码</div>
+      <button class="m-btn soft blk" style="margin-top:8px" ${tip('已发送至云打印机')}>🖨️ 一键云打印</button></div>`;
+}
+
+/* ---- 社区团购团长小程序 ---- */
+function vGroupHome(){
+  return `<div class="m-banner"><h4>周末生鲜惠民团</h4><p>张团长 · 建邺社区团购自提点 · C线·河西</p></div>
+    <div class="m-kpis"><div class="m-kpi"><div class="k">今日团购订单</div><div class="v">46 <small style="font-size:10px">单</small></div></div>
+      <div class="m-kpi"><div class="k">已核销</div><div class="v">38 <small style="font-size:10px">单</small></div></div></div>
+    <div class="mcard"><div class="m-h"><b>团购商品与提成</b><span class="more">按菜品设提成</span></div>
+      ${[['🥬','上海青 5斤装','提成 8%','¥12.90'],['🍎','时令苹果 3斤装','提成 6%','¥24.90'],['🥗','净菜·手撕包菜','提成 10%','¥7.50']].map(x=>`<div class="m-row"><div class="ic">${x[0]}</div><div class="info"><b>${x[1]}</b><span>${x[2]}</span></div>
+        <button class="m-btn soft" ${tip('已转发至微信群：'+x[1])}>转发</button></div>`).join('')}
+    </div>
+    <button class="m-btn pri blk" ${tip('已打开扫码核销','gotab')} data-goto="verify">📷 去扫码核销</button>`;
+}
+function vGroupVerify(){
+  return `<div class="scan-box"><div style="font-size:10px;opacity:.8">团长扫码核销</div><div class="big">[ 扫描框 ]</div>
+      <div style="font-size:10px;color:#86efac">对准客户提货码或配送单</div></div>
+    <button class="m-btn wx blk" style="margin-bottom:9px" ${tip('核销成功：订单已确认自提')}>模拟扫码核销</button>
+    <div class="mcard"><div class="m-h"><b>待核销订单</b><span class="tag a">8 单</span></div>
+      ${[['CGJ20261224004','王女士 · 上海青 5斤装'],['CGJ20261224011','陈先生 · 时令苹果 3斤装']].map(x=>`<div class="m-row"><span class="info"><b class="mono" style="font-size:10.5px">${x[0]}</b><span>${x[1]}</span></span>
+        <button class="m-btn pri" ${tip('核销成功：'+x[0])}>核销</button></div>`).join('')}
+    </div>`;
+}
+function vGroupMoney(){
+  return `<div class="m-banner"><h4>我的提成</h4><p>提成明细实时可查，支持按月结算</p></div>
+    <div class="m-kpis"><div class="m-kpi"><div class="k">本月预估提成</div><div class="v">¥262.40</div></div>
+      <div class="m-kpi"><div class="k">待结算</div><div class="v">¥86.20</div></div></div>
+    <div class="mcard"><div class="m-h"><b>提成明细</b></div>
+      ${[['12-24','周末生鲜惠民团','¥32.80'],['12-23','周末生鲜惠民团','¥28.40'],['12-22','幼儿园家长团','¥25.00']].map(x=>`<div class="m-row" style="padding:6px 0"><span class="info"><b>${x[1]}</b><span>${x[0]}</span></span><b style="color:var(--brand-d)">+${x[2]}</b></div>`).join('')}
+    </div>
+    <button class="m-btn wx blk" ${tip('结算申请已提交')}>申请提现结算</button>`;
+}
+
+/* ---- 司机配送小程序 ---- */
+function vDriverRoute(){
+  return `<div class="m-banner"><h4>A线·城北 · 王师傅</h4><p>今日 3 家客户 · 车辆 苏A·8F326 · 冷藏 4℃</p></div>
+    <div class="m-kpis"><div class="m-kpi"><div class="k">待送达</div><div class="v">2 <small style="font-size:10px">单</small></div></div>
+      <div class="m-kpi"><div class="k">已送达</div><div class="v">1 <small style="font-size:10px">单</small></div></div></div>
+    <div class="mcard"><div class="m-h"><b>配送顺序</b><span class="more">按路线排序</span></div>
+      ${[['1','鼓楼区实验幼儿园','中山北路 88 号','王老师 138****2210'],['2','秦淮商务楼餐厅','中山东路 210 号','陈经理 137****5502']].map(x=>`<div class="m-row"><div class="ic" style="background:var(--brand-l);color:var(--brand-d);font-weight:700">${x[0]}</div>
+        <div class="info"><b>${x[1]}</b><span>${x[2]} · ${x[3]}</span></div>
+        <button class="m-btn gray" ${tip('已拨号：'+x[3])}>拨号</button></div>`).join('')}
+    </div>
+    <button class="m-btn pri blk" ${tip('已打开装车扫码','gotab')} data-goto="load">📷 装车扫码点货</button>`;
+}
+function vDriverLoad(){
+  return `<div class="scan-box"><div style="font-size:10px;opacity:.8">装车扫码核验</div><div class="big">[ 扫描框 ]</div>
+      <div style="font-size:10px;color:#86efac">自动判别漏拿、错拿</div></div>
+    <button class="m-btn pri blk" style="margin-bottom:9px" ${tip('核验通过：品项齐全，无漏拿错拿')}>模拟扫码核验</button>
+    <div class="mcard"><div class="m-h"><b>装车清单</b><span class="tag g">核验通过</span></div>
+      ${['上海青 40斤','本地番茄 25斤','带皮五花肉 18斤'].map(x=>`<div class="m-row" style="padding:6px 0"><span class="info" style="font-size:11.5px">${x}</span><span class="tag g">● 已核对</span></div>`).join('')}
+    </div>
+    <div class="mcard"><div class="m-h"><b>周转筐与押金</b><span class="tag b">8 只 · ¥80</span></div>
+      <div style="font-size:10.5px;color:var(--sub)">投放与回收扫码核销，押金退回客户余额</div></div>`;
+}
+function vDriverProof(){
+  return `<div class="mcard"><div class="m-h"><b>当前待送达</b><span class="tag a">配送中</span></div>
+    <div style="font-size:11px">鼓楼区实验幼儿园 · CGJ20261224001</div>
+    <div class="m-row" style="padding:7px 0"><span class="info" style="font-size:11px">收货是否一致</span><span class="tag g">无差异</span></div>
+    <button class="m-btn gray blk" style="margin-bottom:8px" ${tip('收货差异已上报，管理员已收到提醒')}>⚠️ 上报收货变更 / 差异</button>
+    <button class="m-btn wx blk" ${tip('送达凭证已上传，订单状态已更新')}>📸 拍照上传凭证并确认送达</button></div>
+  <div class="mcard"><div class="m-h"><b>历史凭证</b></div>
+    ${[['鼓楼区实验幼儿园','09:41 正常签收'],['建邺社区团购自提点','08:20 正常签收']].map(x=>`<div class="m-row" style="padding:6px 0"><span class="info"><b>${x[0]}</b><span>${x[1]}</span></span><span class="tag g">已归档</span></div>`).join('')}
+  </div>`;
+}
+
+/* ---- 分拣称重小程序 ---- */
+function vSortTask(){
+  return `<div class="m-banner"><h4>今日分拣任务</h4><p>批次 02 · 蓝牙分拣秤已连接</p></div>
+    <div class="m-kpis"><div class="m-kpi"><div class="k">待分拣订单</div><div class="v">3 <small style="font-size:10px">单</small></div></div>
+      <div class="m-kpi"><div class="k">品项完成度</div><div class="v">68%</div></div></div>
+    ${[['江宁软件园食堂','4 品项 · B线·江宁',75],['秦淮商务楼餐厅','3 品项 · A线·城北',33]].map(x=>`<div class="mcard"><div class="m-h"><b>${x[0]}</b><span class="tag b">待分拣</span></div>
+      <div style="font-size:10px;color:var(--sub);margin-bottom:7px">${x[1]}</div><div class="progress"><i style="width:${x[2]}%"></i></div>
+      <button class="m-btn pri blk" style="margin-top:9px" ${tip('已进入称重分拣','gotab')} data-goto="weigh">开始称重 →</button></div>`).join('')}`;
+}
+function vSortWeigh(){
+  return `<div class="mcard" style="padding:9px 11px"><div class="m-h" style="margin-bottom:2px"><b>江宁软件园食堂</b><span style="font-size:10px;color:var(--sub)">4 品项</span></div>
+    <div style="font-size:10px;color:var(--sub)">按商品缩写 / 客户名快速搜索 · 硅胶蓝牙秤联动</div></div>
+    <div class="scan-box" style="background:#1e293b;border-color:#334155"><div style="font-size:10px;color:#94a3b8">智能分拣秤实时读数（斤）</div>
+      <div class="big" style="font-size:34px;color:#86efac;font-family:monospace">18.50</div>
+      <div style="font-size:10px;color:#86efac">● 蓝牙已连接 · 数据自动同步</div></div>
+    <div class="mcard"><div class="m-h"><b>分拣明细</b><span class="more" ${tip('框标签已打印：含保质期/单价/框号')}>🖨️ 打印标签</span></div>
+      ${[['🥬','上海青','40 斤','● 已分拣'],['🥓','带皮五花肉','18 斤','称重确认'],['🥚','土鸡蛋','8 盒','称重确认']].map((x,i)=>`<div class="m-row"><div class="ic">${x[0]}</div><div class="info"><b>${x[1]}</b><span>框 #0${i+1} · 保质期 3 天</span></div>
+        ${i===0?`<span class="tag g">${x[3]}</span>`:`<button class="m-btn pri" ${tip('称重已确认：'+x[1]+' '+x[2])}>${x[3]}</button>`}</div>`).join('')}
+    </div>
+    <div style="display:flex;gap:7px"><button class="m-btn out" style="flex:1" ${tip('缺货已上报，采购已收到补货提醒')}>⚠️ 缺货上报</button>
+      <button class="m-btn pri" style="flex:1" ${tip('分拣完成，已转入司机配送')}>完成分拣</button></div>`;
+}
+function vSortPerf(){
+  return `<div class="m-banner"><h4>分拣绩效</h4><p>按斤 / 包 / 件多维度核算</p></div>
+    <div class="m-kpis"><div class="m-kpi"><div class="k">今日分拣量</div><div class="v">428 <small style="font-size:10px">斤</small></div></div>
+      <div class="m-kpi"><div class="k">完成品项</div><div class="v">55 <small style="font-size:10px">项</small></div></div></div>
+    <div class="mcard"><div class="m-h"><b>岗位排行</b></div>
+      ${[['李阿姨','186 斤 · 24 项'],['周师傅','152 斤 · 19 项'],['王大姐','90 斤 · 12 项']].map((x,i)=>`<div class="m-row" style="padding:6px 0"><span class="info"><b>${['🥇','🥈','🥉'][i]} ${x[0]}</b></span><b>${x[1]}</b></div>`).join('')}
+    </div>
+    <div class="ai-box">⚠️ 数量预警：当前 2 个商品低于安全库存，已自动提醒采购补货。</div>`;
+}
+
+/* ---- 全链路 ---- */
+function renderFlow(){
+  document.getElementById('flowGrid').innerHTML=FLOW.map((f,i)=>`
+    <button class="flow-node ${UI.flow===i?'on':''}" data-act="flow" data-id="${i}">
+      <div class="n">${i+1}</div><b>${f.t}</b><span>${f.s}</span>
+    </button>`).join('');
+  const f=FLOW[UI.flow];
+  document.getElementById('flowDetail').innerHTML=`
+    <span class="lbl">STEP 0${UI.flow+1} · ${f.t}</span>
+    <span class="txt">${f.d}</span>
+    ${f.mp.map(x=>`<span class="mp-chip">📱 ${x}</span>`).join('')}`;
+}
+
+/* ================= 初始化与交互 ================= */
+function renderHero(){
+  document.getElementById('heroPhone').innerHTML=phoneFrame(MP.find(x=>x.id===UI.mp));
+}
+function renderAll(){renderMatrix();renderDetail();renderHero();renderFlow()}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const a=el.dataset.act;
+  if(a==='mp'){
+    UI.mp=el.dataset.id;renderAll();
+    document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'});return;
+  }
+  if(a==='tab'){UI.mpTab[UI.mp]=el.dataset.id;renderAll();return;}
+  if(a==='flow'){UI.flow=Number(el.dataset.id);renderFlow();return;}
+  if(el.dataset.goto){UI.mpTab[UI.mp]=el.dataset.goto;renderAll();}
+  toast(el.dataset.msg||'功能演示已触发');
+});
+renderAll();
+</script>
+</body>
+</html>
