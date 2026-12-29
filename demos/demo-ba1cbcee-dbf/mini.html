@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绿茵 24H 自助桌球 · 自助客户端</title>
+<link rel="stylesheet" href="assets/css/common.css">
+<link rel="stylesheet" href="assets/css/mini.css">
+</head>
+<body class="mini-body">
+<div class="mini-hint">自助客户端预览 · 手机端界面（与 PC 管理端共享数据）</div>
+<div class="phone" id="phone">
+  <div class="phone-notch"></div>
+  <div class="phone-screen" id="screen">
+    <section class="mini-page active" id="page-home"></section>
+    <section class="mini-page" id="page-tables"></section>
+    <section class="mini-page" id="page-orders"></section>
+    <section class="mini-page" id="page-shop"></section>
+    <section class="mini-page" id="page-me"></section>
+  </div>
+  <nav class="mini-tabbar" id="tabbar">
+    <button class="active" data-tab="home"><span class="tb-ic"></span><span>首页</span></button>
+    <button data-tab="tables"><span class="tb-ic"></span><span>开台</span></button>
+    <button data-tab="orders"><span class="tb-ic"></span><span>订单</span><i class="mini-badge hide" id="orderBadge">0</i></button>
+    <button data-tab="shop"><span class="tb-ic"></span><span>商品</span></button>
+    <button data-tab="me"><span class="tb-ic"></span><span>我的</span></button>
+  </nav>
+  <div id="sheetRoot"></div>
+  <div id="mToastRoot"></div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/mini.js"></script>
+</body>
+</html>
