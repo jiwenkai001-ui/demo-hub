@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>明眸视光 · 视光门诊管理系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">明眸视光</div>
+        <div class="brand-sub">视光门诊管理系统</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-group-label">总览</div>
+      <div class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>工作台</span>
+      </div>
+      <div class="nav-group-label">诊疗流程</div>
+      <div class="nav-item" data-page="appointment">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>预约管理</span><span class="nav-badge" id="badge-appointment">4</span>
+      </div>
+      <div class="nav-item" data-page="examination">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span>检查管理</span>
+      </div>
+      <div class="nav-item" data-page="consultation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        <span>就诊管理</span>
+      </div>
+      <div class="nav-item" data-page="glasses">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M10 15h4M2 13l2-6h4M22 13l-2-6h-4"/></svg>
+        <span>配镜管理</span>
+      </div>
+      <div class="nav-item" data-page="processing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>加工管理</span><span class="nav-badge" id="badge-processing">2</span>
+      </div>
+      <div class="nav-item" data-page="pickup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+        <span>取镜管理</span><span class="nav-badge" id="badge-pickup">1</span>
+      </div>
+      <div class="nav-group-label">增值业务</div>
+      <div class="nav-item" data-page="training">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+        <span>视力训练</span>
+      </div>
+      <div class="nav-item" data-page="payment">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+        <span>收费管理</span>
+      </div>
+      <div class="nav-group-label">数据中心</div>
+      <div class="nav-item" data-page="patients">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>患者档案</span>
+      </div>
+    </nav>
+    <div class="sidebar-foot">明眸视光 v1.0 · 演示系统</div>
+  </aside>
+
+  <!-- 主区域 -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="pageTitle">工作台</div>
+        <div class="topbar-sub" id="pageSubtitle">门诊运营总览与今日待办</div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-date">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        2026年12月16日 星期三
+      </div>
+      <button class="icon-btn" title="消息通知" onclick="App.toast('暂无新消息')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="notif-dot"></span>
+      </button>
+      <div class="user-chip">
+        <div class="avatar" style="background:#1a6fd4">陈</div>
+        <div>
+          <div class="user-name">陈明远</div>
+          <div class="user-role">门诊主任</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <div class="page active" id="page-dashboard"></div>
+      <div class="page" id="page-appointment"></div>
+      <div class="page" id="page-examination"></div>
+      <div class="page" id="page-consultation"></div>
+      <div class="page" id="page-glasses"></div>
+      <div class="page" id="page-processing"></div>
+      <div class="page" id="page-pickup"></div>
+      <div class="page" id="page-training"></div>
+      <div class="page" id="page-payment"></div>
+      <div class="page" id="page-patients"></div>
+    </main>
+  </div>
+</div>
+
+<!-- 抽屉 -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)App.closeDrawer()">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h3 id="drawerTitle">详情</h3>
+      <button class="drawer-close" onclick="App.closeDrawer()">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
