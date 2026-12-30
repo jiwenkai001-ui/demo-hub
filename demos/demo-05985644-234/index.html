@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#087f8c" />
+  <title>臻于至善 · 净水业务管理 Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4C17 13 10 20 10 29a14 14 0 0 0 28 0C38 20 31 13 24 4Z" fill="currentColor"/><path d="M18 30c1.8 3.6 5 5.5 9.5 5" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <strong>臻于至善</strong>
+          <span>净水业务中台</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="mainNav">
+        <button class="nav-item active" data-page="dashboard"><span data-icon="grid"></span>经营概览</button>
+        <button class="nav-item" data-page="customers"><span data-icon="users"></span>客户管理<span class="nav-badge">328</span></button>
+        <button class="nav-item" data-page="followups"><span data-icon="message"></span>跟进管理<span class="dot danger"></span></button>
+        <button class="nav-item" data-page="orders"><span data-icon="file"></span>报价与订单</button>
+        <button class="nav-item" data-page="workorders"><span data-icon="tool"></span>安装工单<span class="nav-badge orange">6</span></button>
+        <button class="nav-item" data-page="archives"><span data-icon="archive"></span>安装档案</button>
+        <button class="nav-item" data-page="reminders"><span data-icon="bell"></span>售后提醒<span class="nav-badge red">18</span></button>
+        <button class="nav-item" data-page="sms"><span data-icon="send"></span>短信触达</button>
+        <button class="nav-item" data-page="permissions"><span data-icon="lock"></span>权限管理</button>
+      </nav>
+
+      <div class="sidebar-tip">
+        <div class="tip-icon" data-icon="sparkles"></div>
+        <strong>今日服务提示</strong>
+        <p>有 8 位客户滤芯即将到期，建议优先联系。</p>
+        <button class="text-btn" data-goto="reminders">立即查看 →</button>
+      </div>
+      <div class="sidebar-footer">DEMO · 数据仅供演示</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单"><span data-icon="menu"></span></button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">经营概览</h1>
+          <p id="pageSubtitle">掌握客户、订单、安装与售后全流程</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="role-switcher">
+            <span class="role-avatar" id="roleAvatar">董</span>
+            <select id="roleSelect" aria-label="切换演示角色">
+              <option value="老板">老板视角</option>
+              <option value="销售">销售视角</option>
+              <option value="售后">售后视角</option>
+              <option value="师傅">师傅视角</option>
+            </select>
+          </label>
+          <button class="icon-btn notification-btn" aria-label="通知"><span data-icon="bell"></span><i>3</i></button>
+          <button class="primary-btn global-add"><span data-icon="plus"></span><span>新增客户</span></button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">2026年7月31日 · 星期五</span>
+              <h2>下午好，董总</h2>
+              <p>本月新增客户 46 位，完成安装 28 单，滤芯复购机会正在增长。</p>
+            </div>
+            <div class="banner-actions">
+              <button class="secondary-btn" data-goto="workorders"><span data-icon="tool"></span>查看待安装</button>
+              <button class="white-btn global-add"><span data-icon="plus"></span>录入新客户</button>
+            </div>
+            <div class="water-rings"><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-icon teal" data-icon="users"></div>
+              <div class="kpi-head"><span>客户总数</span><b class="up">+12.5%</b></div>
+              <strong>12,680</strong>
+              <p>本月新增 <b>46</b> 位</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-icon blue" data-icon="wallet"></div>
+              <div class="kpi-head"><span>本月销售额</span><b class="up">+8.2%</b></div>
+              <strong>¥ 428,600</strong>
+              <p>已回款 <b>¥ 362,800</b></p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-icon orange" data-icon="tool"></div>
+              <div class="kpi-head"><span>待安装工单</span><b class="neutral">本周</b></div>
+              <strong>18</strong>
+              <p>其中 <b class="warn-text">6 单</b> 等待派单</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-icon purple" data-icon="refresh"></div>
+              <div class="kpi-head"><span>滤芯到期</span><b class="down">需跟进</b></div>
+              <strong>32</strong>
+              <p>未来 30 天到期</p>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel sales-panel">
+              <div class="panel-header">
+                <div><h3>销售趋势</h3><p>近 6 个月订单金额与回款情况</p></div>
+                <div class="segmented"><button class="active">销售额</button><button>订单数</button></div>
+              </div>
+              <div class="chart-legend"><span><i class="legend teal"></i>销售金额</span><span><i class="legend light"></i>回款金额</span></div>
+              <div class="bar-chart" id="salesChart" aria-label="销售趋势柱状图"></div>
+            </article>
+
+            <article class="panel funnel-panel">
+              <div class="panel-header"><div><h3>客户转化漏斗</h3><p>本月客户阶段分布</p></div><button class="more-btn">•••</button></div>
+              <div class="funnel-list">
+                <div><span>新增线索</span><b>46</b><i style="--w:100%;--c:#78d7d3"></i></div>
+                <div><span>持续跟进</span><b>35</b><i style="--w:76%;--c:#38b9b2"></i></div>
+                <div><span>已出报价</span><b>22</b><i style="--w:48%;--c:#149b9a"></i></div>
+                <div><span>成交客户</span><b>12</b><i style="--w:26%;--c:#087f8c"></i></div>
+              </div>
+              <div class="conversion"><span>本月转化率</span><strong>26.1%</strong><em>较上月 +3.2%</em></div>
+            </article>
+
+            <article class="panel task-panel">
+              <div class="panel-header"><div><h3>今日待办</h3><p>优先处理即将超时的事项</p></div><button class="text-btn" data-goto="reminders">查看全部</button></div>
+              <div class="task-list" id="todayTasks"></div>
+            </article>
+
+            <article class="panel channel-panel">
+              <div class="panel-header"><div><h3>客户渠道分布</h3><p>全部有效客户来源</p></div><button class="more-btn">•••</button></div>
+              <div class="donut-wrap">
+                <div class="donut"><div><strong>328</strong><span>活跃客户</span></div></div>
+                <div class="donut-legend">
+                  <div><i style="--c:#087f8c"></i><span>门店到店</span><b>36%</b></div>
+                  <div><i style="--c:#36b7b2"></i><span>老客转介绍</span><b>27%</b></div>
+                  <div><i style="--c:#f3a44d"></i><span>设计师/装修公司</span><b>22%</b></div>
+                  <div><i style="--c:#8390f5"></i><span>经销商渠道</span><b>15%</b></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-customers">
+          <div class="page-actions-row">
+            <div class="tabs" id="customerTabs">
+              <button class="active" data-filter="全部">全部客户 <b>328</b></button>
+              <button data-filter="意向">意向客户 <b>86</b></button>
+              <button data-filter="已成交">成交客户 <b>242</b></button>
+              <button data-filter="渠道">渠道客户 <b>43</b></button>
+            </div>
+            <button class="primary-btn global-add"><span data-icon="plus"></span>新增客户</button>
+          </div>
+          <div class="filter-bar">
+            <label class="search-box"><span data-icon="search"></span><input id="customerSearch" placeholder="搜索姓名、手机号、小区或渠道" /></label>
+            <select id="channelFilter"><option value="全部">全部来源</option><option>到店</option><option>转介绍</option><option>设计师</option><option>装修公司</option><option>经销商</option></select>
+            <select id="progressFilter"><option value="全部">全部装修进度</option><option>毛坯</option><option>水电阶段</option><option>硬装阶段</option><option>已入住</option></select>
+            <button class="filter-btn"><span data-icon="filter"></span>更多筛选</button>
+            <button class="text-btn reset-filter">重置</button>
+          </div>
+          <article class="panel table-panel">
+            <div class="bulk-toolbar"><label><input type="checkbox" id="checkAllCustomers" /> 已选择 <b id="selectedCustomerCount">0</b> 项</label><button>批量分配</button><button>添加标签</button><button>导出客户</button></div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th></th><th>客户信息</th><th>客户类型</th><th>装修进度</th><th>归属销售</th><th>最近跟进</th><th>客户状态</th><th>操作</th></tr></thead>
+                <tbody id="customerTableBody"></tbody>
+              </table>
+            </div>
+            <div class="pagination"><span>共 328 条记录</span><div><button>‹</button><button class="active">1</button><button>2</button><button>3</button><button>…</button><button>33</button><button>›</button></div></div>
+          </article>
+        </section>
+
+        <section class="page" id="page-followups">
+          <div class="page-actions-row">
+            <div><h2 class="content-title">跟进工作台</h2><p class="content-subtitle">集中处理今日待跟进客户与销售过程记录</p></div>
+            <button class="primary-btn" id="addFollowupBtn"><span data-icon="plus"></span>记录跟进</button>
+          </div>
+          <div class="mini-kpi-grid">
+            <div><span class="mini-icon red" data-icon="clock"></span><p>今日待跟进<strong>12</strong></p><em>3 项即将超时</em></div>
+            <div><span class="mini-icon teal" data-icon="check"></span><p>今日已完成<strong>8</strong></p><em>完成率 40%</em></div>
+            <div><span class="mini-icon blue" data-icon="message"></span><p>本周跟进次数<strong>67</strong></p><em>较上周 +12</em></div>
+            <div><span class="mini-icon purple" data-icon="x-circle"></span><p>本月丢单<strong>6</strong></p><em>主要原因：价格</em></div>
+          </div>
+          <div class="split-layout">
+            <article class="panel followup-list-panel">
+              <div class="panel-header"><div><h3>待跟进客户</h3><p>按计划时间排序</p></div><div class="segmented"><button class="active">今天</button><button>本周</button><button>逾期</button></div></div>
+              <div id="followupList" class="followup-list"></div>
+            </article>
+            <article class="panel reason-panel">
+              <div class="panel-header"><div><h3>丢单原因分析</h3><p>本月共 6 个丢单客户</p></div></div>
+              <div class="reason-chart">
+                <div><span>价格超预算</span><b>3</b><i style="--w:75%;--c:#f0a34a"></i></div>
+                <div><span>暂缓装修</span><b>1</b><i style="--w:25%;--c:#8390f5"></i></div>
+                <div><span>选择其他品牌</span><b>1</b><i style="--w:25%;--c:#e36a78"></i></div>
+                <div><span>无法联系</span><b>1</b><i style="--w:25%;--c:#90a1ae"></i></div>
+              </div>
+              <div class="insight-box"><span data-icon="sparkles"></span><p><strong>销售建议</strong>针对价格敏感客户，可优先提供分阶段安装或基础套餐方案。</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-orders">
+          <div class="page-actions-row">
+            <div class="tabs"><button class="active">销售订单 <b>56</b></button><button>报价方案 <b>18</b></button><button>待收尾款 <b>9</b></button></div>
+            <div class="action-group"><button class="secondary-btn" id="newQuoteBtn"><span data-icon="file"></span>新建报价</button><button class="primary-btn" id="newOrderBtn"><span data-icon="plus"></span>新建订单</button></div>
+          </div>
+          <div class="mini-kpi-grid order-kpis">
+            <div><span>本月订单金额</span><strong>¥428,600</strong><em class="up">↑ 8.2%</em></div>
+            <div><span>已收款</span><strong>¥362,800</strong><em>回款率 84.6%</em></div>
+            <div><span>待收尾款</span><strong>¥65,800</strong><em class="warn-text">涉及 9 笔订单</em></div>
+            <div><span>平均客单价</span><strong>¥18,635</strong><em>共 23 笔成交</em></div>
+          </div>
+          <article class="panel table-panel">
+            <div class="filter-bar inner"><label class="search-box"><span data-icon="search"></span><input placeholder="搜索订单号、客户、手机号" /></label><select><option>全部付款状态</option><option>已付全款</option><option>已付定金</option><option>待收尾款</option></select><select><option>全部订单状态</option><option>待安装</option><option>安装中</option><option>已完成</option></select></div>
+            <div class="table-scroll"><table><thead><tr><th>订单编号</th><th>客户</th><th>商品方案</th><th>订单金额</th><th>收款进度</th><th>订单状态</th><th>下单时间</th><th>操作</th></tr></thead><tbody id="orderTableBody"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="page" id="page-workorders">
+          <div class="page-actions-row">
+            <div><h2 class="content-title">安装工单</h2><p class="content-subtitle">从创建、派单到现场验收，全过程可追踪</p></div>
+            <button class="primary-btn" id="newWorkorderBtn"><span data-icon="plus"></span>创建工单</button>
+          </div>
+          <div class="workorder-summary">
+            <div><i class="status-dot gray"></i><span>待派单</span><strong id="count-pending">3</strong></div>
+            <div><i class="status-dot blue"></i><span>待预约</span><strong id="count-assigned">2</strong></div>
+            <div><i class="status-dot orange"></i><span>待安装</span><strong id="count-booked">3</strong></div>
+            <div><i class="status-dot teal"></i><span>安装中</span><strong id="count-installing">1</strong></div>
+            <div><i class="status-dot green"></i><span>待验收</span><strong id="count-review">1</strong></div>
+          </div>
+          <div class="filter-bar"><label class="search-box"><span data-icon="search"></span><input id="workorderSearch" placeholder="搜索工单号、客户或安装地址" /></label><select><option>全部安装师傅</option><option>张师傅</option><option>李师傅</option></select><input type="date" value="2026-07-31" /><button class="filter-btn"><span data-icon="filter"></span>筛选</button></div>
+          <div class="kanban" id="workorderKanban"></div>
+        </section>
+
+        <section class="page" id="page-archives">
+          <div class="page-actions-row">
+            <div><h2 class="content-title">安装档案</h2><p class="content-subtitle">一户一档，完整保存设备、序列号与现场验收资料</p></div>
+            <button class="secondary-btn"><span data-icon="download"></span>导出档案</button>
+          </div>
+          <div class="filter-bar"><label class="search-box"><span data-icon="search"></span><input id="archiveSearch" placeholder="搜索客户、序列号、设备型号或地址" /></label><select><option>全部设备品牌</option><option>怡口</option><option>滨特尔</option></select><select><option>全部安装年份</option><option>2026年</option><option>2025年</option></select></div>
+          <div class="archive-grid" id="archiveGrid"></div>
+        </section>
+
+        <section class="page" id="page-reminders">
+          <div class="page-actions-row">
+            <div><h2 class="content-title">售后提醒中心</h2><p class="content-subtitle">主动维护客户，让滤芯更换和设备维保不再遗漏</p></div>
+            <button class="primary-btn" data-goto="sms"><span data-icon="send"></span>批量触达客户</button>
+          </div>
+          <div class="reminder-hero">
+            <div><span data-icon="bell"></span><p>未来 30 天共有<strong>32</strong>位客户需要服务</p></div>
+            <div class="reminder-types"><span><i class="red"></i>已逾期 5</span><span><i class="orange"></i>7天内 8</span><span><i class="blue"></i>30天内 19</span></div>
+          </div>
+          <div class="tabs reminder-tabs" id="reminderTabs"><button class="active" data-reminder="全部">全部提醒 <b>32</b></button><button data-reminder="滤芯更换">滤芯更换 <b>24</b></button><button data-reminder="客户回访">客户回访 <b>5</b></button><button data-reminder="设备维保">设备维保 <b>3</b></button></div>
+          <article class="panel table-panel">
+            <div class="table-scroll"><table><thead><tr><th><input type="checkbox" /></th><th>客户</th><th>提醒类型</th><th>设备信息</th><th>服务到期日</th><th>状态</th><th>归属员工</th><th>操作</th></tr></thead><tbody id="reminderTableBody"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="page" id="page-sms">
+          <div class="page-actions-row"><div><h2 class="content-title">短信触达</h2><p class="content-subtitle">按服务到期、客户标签和渠道批量筛选客户</p></div><button class="secondary-btn"><span data-icon="clock"></span>发送记录</button></div>
+          <div class="sms-layout">
+            <article class="panel audience-panel">
+              <div class="step-title"><span>1</span><div><h3>选择发送客户</h3><p>已选择 <b id="smsAudienceCount">24</b> 位客户</p></div></div>
+              <div class="audience-options">
+                <label class="radio-card active"><input type="radio" name="audience" checked value="24" /><span data-icon="refresh"></span><div><strong>滤芯到期客户</strong><small>未来30天到期，共24人</small></div><i data-icon="check"></i></label>
+                <label class="radio-card"><input type="radio" name="audience" value="8" /><span data-icon="clock"></span><div><strong>7天内待服务</strong><small>需优先联系，共8人</small></div><i data-icon="check"></i></label>
+                <label class="radio-card"><input type="radio" name="audience" value="242" /><span data-icon="users"></span><div><strong>全部成交客户</strong><small>历史成交客户，共242人</small></div><i data-icon="check"></i></label>
+                <label class="radio-card"><input type="radio" name="audience" value="0" /><span data-icon="filter"></span><div><strong>自定义筛选</strong><small>按标签、渠道、时间筛选</small></div><i data-icon="check"></i></label>
+              </div>
+              <button class="outline-dashed"><span data-icon="eye"></span>预览客户名单</button>
+            </article>
+            <article class="panel compose-panel">
+              <div class="step-title"><span>2</span><div><h3>编辑短信内容</h3><p>请选择模板或直接编辑</p></div></div>
+              <div class="template-chips"><button class="active">滤芯到期提醒</button><button>节日问候</button><button>新品活动</button><button>上门回访</button></div>
+              <label class="field-label">短信签名<select><option>【臻于至善净水】</option></select></label>
+              <label class="field-label">短信内容<textarea id="smsContent" maxlength="240">尊敬的{客户姓名}，您好！您家中的净水设备滤芯即将到期，为保障家人饮水品质，建议及时预约更换。回复1或致电029-88886666预约服务。</textarea></label>
+              <div class="variable-row"><span>插入变量：</span><button>{客户姓名}</button><button>{设备型号}</button><button>{到期日期}</button></div>
+              <div class="sms-preview"><div class="phone-dot"></div><p><b>臻于至善净水</b><span id="smsPreviewText">尊敬的王女士，您好！您家中的净水设备滤芯即将到期，为保障家人饮水品质，建议及时预约更换。回复1或致电029-88886666预约服务。</span><small>今天 14:30</small></p></div>
+              <div class="send-summary"><div><span>预计发送</span><strong><b id="smsSendCount">24</b> 条</strong></div><div><span>预计费用</span><strong>¥ <b id="smsCost">1.20</b></strong></div><button class="primary-btn" id="sendSmsBtn"><span data-icon="send"></span>确认发送</button></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-permissions">
+          <div class="page-actions-row"><div><h2 class="content-title">角色与权限</h2><p class="content-subtitle">控制不同岗位可查看的数据与可执行的操作</p></div><button class="primary-btn"><span data-icon="plus"></span>新增角色</button></div>
+          <div class="role-cards" id="roleCards">
+            <button class="active" data-role="老板"><span class="role-big teal">董</span><div><strong>老板</strong><small>2 人 · 全部数据权限</small></div><i data-icon="chevron"></i></button>
+            <button data-role="销售"><span class="role-big blue">销</span><div><strong>销售</strong><small>7 人 · 负责客户数据</small></div><i data-icon="chevron"></i></button>
+            <button data-role="售后"><span class="role-big orange">售</span><div><strong>售后</strong><small>2 人 · 工单及档案</small></div><i data-icon="chevron"></i></button>
+            <button data-role="师傅"><span class="role-big purple">装</span><div><strong>安装师傅</strong><small>2 人 · 被派工单</small></div><i data-icon="chevron"></i></button>
+          </div>
+          <article class="panel permission-panel">
+            <div class="panel-header"><div><h3 id="permissionTitle">老板权限设置</h3><p>勾选该角色可以查看和操作的功能</p></div><button class="primary-btn small" id="savePermissionBtn">保存设置</button></div>
+            <div class="table-scroll"><table class="permission-table"><thead><tr><th>功能模块</th><th>查看</th><th>新增</th><th>编辑</th><th>删除</th><th>查看全部数据</th><th>查看敏感信息</th></tr></thead><tbody id="permissionBody"></tbody></table></div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="customer-drawer" id="customerDrawer">
+    <button class="drawer-close" id="drawerClose"><span data-icon="x"></span></button>
+    <div id="customerDrawerContent"></div>
+  </aside>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header"><div><h3 id="modalTitle">新增客户</h3><p id="modalSubtitle">建立统一客户档案</p></div><button class="icon-btn" id="modalClose"><span data-icon="x"></span></button></div>
+      <form id="dynamicForm"><div class="modal-body" id="modalBody"></div><div class="modal-footer"><button type="button" class="secondary-btn" id="modalCancel">取消</button><button type="submit" class="primary-btn" id="modalSubmit">保存客户</button></div></form>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+  <script src="app.js"></script>
+</body>
+</html>
